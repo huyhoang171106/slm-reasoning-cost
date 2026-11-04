@@ -1,0 +1,18 @@
+# local-only material (old v1 code, Kaggle logs, private notes) - never commit
+_archive/
+.pi/
+*.db
+
+# regenerated
+__pycache__/
+*.pyc
+.venv/
+experiments/v2/results_raw/
+experiments/v3/kaggle_out/
+experiments/v3/kaggle/
+experiments/v2/kaggle/
+unsloth_compiled_cache/
+
+# credentials
+kaggle.json
+.env

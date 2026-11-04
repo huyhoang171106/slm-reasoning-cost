@@ -1,0 +1,1819 @@
+[
+ {
+  "model": "Qwen2.5-Coder-1.5B-Instruct",
+  "lr_router_train_n": 202,
+  "dev_selected_cascade": "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT)",
+  "dev_cascade_scores": {
+   "Cascade CoT+PoT, disagree->PoT": 67.81609195402298,
+   "Cascade CoT+PoT, disagree->CoT": 64.22413793103449,
+   "Cascade CoT+PoT, disagree->SC@3": 72.27011494252874,
+   "Cascade CoT+PoT, disagree->SC@5": 76.29310344827587,
+   "Cascade CoT+PoT, disagree->PoT-SC@4": 72.27011494252874,
+   "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT)": 76.86781609195403
+  },
+  "math": {
+   "n_test": 1623,
+   "rows": [
+    {
+     "method": "Direct",
+     "n": 1623,
+     "acc": 27.664818237831177,
+     "ci": [
+      25.54310770895622,
+      29.892012710880607
+     ],
+     "gen_tokens": 7.300061614294516,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 9.534127843987,
+      "SVAMP": 51.57142857142857
+     }
+    },
+    {
+     "method": "CoT",
+     "n": 1623,
+     "acc": 67.59088108441158,
+     "ci": [
+      65.27459301634943,
+      69.82409145299289
+     ],
+     "gen_tokens": 258.29882932840417,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 60.23835319609967,
+      "SVAMP": 77.28571428571429
+     }
+    },
+    {
+     "method": "PoT",
+     "n": 1623,
+     "acc": 68.88478126925446,
+     "ci": [
+      66.59000935228123,
+      71.0903646927395
+     ],
+     "gen_tokens": 99.67406038200862,
+     "no_answer_pct": 1.5403573629081946,
+     "per_dataset": {
+      "GSM8K": 62.08017334777898,
+      "SVAMP": 77.85714285714286
+     }
+    },
+    {
+     "method": "PoT (fallback CoT on exec failure)",
+     "n": 1623,
+     "acc": 69.43930991990142,
+     "ci": [
+      67.15438090593426,
+      71.63243152866292
+     ],
+     "gen_tokens": 104.63832409118916,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 62.8385698808234,
+      "SVAMP": 78.14285714285714
+     }
+    },
+    {
+     "method": "Self-reflection (no external feedback)",
+     "n": 1623,
+     "acc": 70.24029574861368,
+     "ci": [
+      67.970258470365,
+      72.41474274917599
+     ],
+     "gen_tokens": 366.5113986444855,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 65.00541711809318,
+      "SVAMP": 77.14285714285714
+     }
+    },
+    {
+     "method": "CoT-SC@3",
+     "n": 1623,
+     "acc": 68.69993838570548,
+     "ci": [
+      66.40196918897426,
+      70.90959205952097
+     ],
+     "gen_tokens": 769.128157732594,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 61.21343445287107,
+      "SVAMP": 78.57142857142857
+     }
+    },
+    {
+     "method": "CoT-SC@5",
+     "n": 1623,
+     "acc": 74.7381392483056,
+     "ci": [
+      72.56743371901749,
+      76.79201221597704
+     ],
+     "gen_tokens": 1283.150955021565,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 68.68905742145179,
+      "SVAMP": 82.71428571428571
+     }
+    },
+    {
+     "method": "CoT-SC@8",
+     "n": 1623,
+     "acc": 78.55822550831793,
+     "ci": [
+      76.4952608185986,
+      80.48631624458936
+     ],
+     "gen_tokens": 2051.014171287739,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 73.45612134344529,
+      "SVAMP": 85.28571428571429
+     }
+    },
+    {
+     "method": "ESC (w=2, max 8)",
+     "n": 1623,
+     "acc": 77.3875539125077,
+     "ci": [
+      75.28906164985517,
+      79.35670103533802
+     ],
+     "gen_tokens": 1122.4171287738754,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 72.04767063921993,
+      "SVAMP": 84.42857142857143
+     }
+    },
+    {
+     "method": "Adaptive-Consistency (max 8)",
+     "n": 1623,
+     "acc": 78.55822550831793,
+     "ci": [
+      76.4952608185986,
+      80.48631624458936
+     ],
+     "gen_tokens": 1737.9642637091806,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 73.45612134344529,
+      "SVAMP": 85.28571428571429
+     }
+    },
+    {
+     "method": "PoT-SC@4",
+     "n": 1623,
+     "acc": 73.19778188539742,
+     "ci": [
+      70.98993187977723,
+      75.29607408417158
+     ],
+     "gen_tokens": 345.47935921133706,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 65.00541711809318,
+      "SVAMP": 84.0
+     }
+    },
+    {
+     "method": "Mixed-SC (4 CoT + 4 PoT)",
+     "n": 1623,
+     "acc": 80.52988293284042,
+     "ci": [
+      78.5322575833581,
+      82.38332264276843
+     ],
+     "gen_tokens": 1373.9704251386322,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 75.40628385698808,
+      "SVAMP": 87.28571428571429
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->PoT",
+     "n": 1623,
+     "acc": 69.43930991990142,
+     "ci": [
+      67.15438090593426,
+      71.63243152866292
+     ],
+     "gen_tokens": 357.9728897104128,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 62.8385698808234,
+      "SVAMP": 78.14285714285714
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->CoT",
+     "n": 1623,
+     "acc": 67.59088108441158,
+     "ci": [
+      65.27459301634943,
+      69.82409145299289
+     ],
+     "gen_tokens": 357.9728897104128,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 60.23835319609967,
+      "SVAMP": 77.28571428571429
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->SC@3",
+     "n": 1623,
+     "acc": 74.06038200862601,
+     "ci": [
+      71.87291349287287,
+      76.13421885486154
+     ],
+     "gen_tokens": 748.5933456561922,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 67.6056338028169,
+      "SVAMP": 82.57142857142857
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->SC@5",
+     "n": 1623,
+     "acc": 77.07948243992607,
+     "ci": [
+      74.9720226257895,
+      79.05905206519455
+     ],
+     "gen_tokens": 1007.7689463955637,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 71.5059588299025,
+      "SVAMP": 84.42857142857143
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->PoT-SC@4",
+     "n": 1623,
+     "acc": 75.78558225508318,
+     "ci": [
+      73.64212329108327,
+      77.8072618242224
+     ],
+     "gen_tokens": 531.720887245841,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 68.5807150595883,
+      "SVAMP": 85.28571428571429
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT)",
+     "n": 1623,
+     "acc": 77.88046826863832,
+     "ci": [
+      75.79665140090142,
+      79.83261207502642
+     ],
+     "gen_tokens": 748.5933456561922,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 72.26435536294692,
+      "SVAMP": 85.28571428571429
+     }
+    },
+    {
+     "method": "Cascade + LR router (dev-trained)",
+     "n": 1623,
+     "acc": 75.35428219346889,
+     "ci": [
+      73.19940357379554,
+      77.38941834961727
+     ],
+     "gen_tokens": 748.5933456561922,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 68.36403033586132,
+      "SVAMP": 84.57142857142857
+     }
+    }
+   ],
+   "tests_vs_cot": {
+    "Direct": {
+     "vs": "CoT",
+     "gained": 58,
+     "lost": 706,
+     "p": 1.7191729527634157e-142,
+     "diff_ci": [
+      -42.5754775107825,
+      -37.215033887861985
+     ],
+     "p_holm": 3.094511314974148e-141
+    },
+    "PoT": {
+     "vs": "CoT",
+     "gained": 239,
+     "lost": 218,
+     "p": 0.3495107205065121,
+     "diff_ci": [
+      -1.2322858903265557,
+      3.8200862600123227
+     ],
+     "p_holm": 1.0
+    },
+    "PoT (fallback CoT on exec failure)": {
+     "vs": "CoT",
+     "gained": 239,
+     "lost": 209,
+     "p": 0.17057940631484625,
+     "diff_ci": [
+      -0.6777572396796057,
+      4.313000616142945
+     ],
+     "p_holm": 0.8528970315742312
+    },
+    "Self-reflection (no external feedback)": {
+     "vs": "CoT",
+     "gained": 57,
+     "lost": 14,
+     "p": 2.6659171387086086e-07,
+     "diff_ci": [
+      1.6019716574245224,
+      3.6968576709796674
+     ],
+     "p_holm": 1.866141997096026e-06
+    },
+    "CoT-SC@3": {
+     "vs": "CoT",
+     "gained": 183,
+     "lost": 165,
+     "p": 0.36215955793672816,
+     "diff_ci": [
+      -1.1090573012939002,
+      3.203943314849045
+     ],
+     "p_holm": 1.0
+    },
+    "CoT-SC@5": {
+     "vs": "CoT",
+     "gained": 228,
+     "lost": 112,
+     "p": 3.030269538431321e-10,
+     "diff_ci": [
+      5.052372150338878,
+      9.365372766481824
+     ],
+     "p_holm": 2.4242156307450568e-09
+    },
+    "CoT-SC@8": {
+     "vs": "CoT",
+     "gained": 250,
+     "lost": 72,
+     "p": 3.616481696177193e-24,
+     "diff_ci": [
+      8.872458410351202,
+      13.000616142945164
+     ],
+     "p_holm": 5.42472254426579e-23
+    },
+    "ESC (w=2, max 8)": {
+     "vs": "CoT",
+     "gained": 245,
+     "lost": 86,
+     "p": 7.835317959954408e-19,
+     "diff_ci": [
+      7.763401109057301,
+      11.829944547134936
+     ],
+     "p_holm": 8.618849755949848e-18
+    },
+    "Adaptive-Consistency (max 8)": {
+     "vs": "CoT",
+     "gained": 250,
+     "lost": 72,
+     "p": 3.616481696177193e-24,
+     "diff_ci": [
+      8.872458410351202,
+      13.000616142945164
+     ],
+     "p_holm": 5.42472254426579e-23
+    },
+    "PoT-SC@4": {
+     "vs": "CoT",
+     "gained": 266,
+     "lost": 175,
+     "p": 1.7080172920524693e-05,
+     "diff_ci": [
+      3.0807147258163896,
+      8.133086876155268
+     ],
+     "p_holm": 0.00010248103752314816
+    },
+    "Mixed-SC (4 CoT + 4 PoT)": {
+     "vs": "CoT",
+     "gained": 297,
+     "lost": 87,
+     "p": 5.987134372690451e-28,
+     "diff_ci": [
+      10.659272951324708,
+      15.218730745532964
+     ],
+     "p_holm": 1.0178128433573765e-26
+    },
+    "Cascade CoT+PoT, disagree->PoT": {
+     "vs": "CoT",
+     "gained": 239,
+     "lost": 209,
+     "p": 0.17057940631484625,
+     "diff_ci": [
+      -0.6777572396796057,
+      4.313000616142945
+     ],
+     "p_holm": 0.8528970315742312
+    },
+    "Cascade CoT+PoT, disagree->CoT": {
+     "vs": "CoT",
+     "gained": 0,
+     "lost": 0,
+     "p": 1.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ],
+     "p_holm": 1.0
+    },
+    "Cascade CoT+PoT, disagree->SC@3": {
+     "vs": "CoT",
+     "gained": 174,
+     "lost": 69,
+     "p": 1.2149511432274118e-11,
+     "diff_ci": [
+      4.621072088724584,
+      8.256315465187924
+     ],
+     "p_holm": 1.0934560289046706e-10
+    },
+    "Cascade CoT+PoT, disagree->SC@5": {
+     "vs": "CoT",
+     "gained": 215,
+     "lost": 61,
+     "p": 2.709387933172953e-21,
+     "diff_ci": [
+      7.640172520024645,
+      11.398644485520641
+     ],
+     "p_holm": 3.2512655198075437e-20
+    },
+    "Cascade CoT+PoT, disagree->PoT-SC@4": {
+     "vs": "CoT",
+     "gained": 257,
+     "lost": 124,
+     "p": 8.386575272055789e-12,
+     "diff_ci": [
+      5.85335797905114,
+      10.536044362292051
+     ],
+     "p_holm": 8.386575272055789e-11
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT)": {
+     "vs": "CoT",
+     "gained": 218,
+     "lost": 51,
+     "p": 9.203532536886871e-26,
+     "diff_ci": [
+      8.502772643253234,
+      12.138016019716574
+     ],
+     "p_holm": 1.4725652059018994e-24
+    },
+    "Cascade + LR router (dev-trained)": {
+     "vs": "CoT",
+     "gained": 155,
+     "lost": 29,
+     "p": 5.261731401550501e-22,
+     "diff_ci": [
+      6.223043746149107,
+      9.365372766481824
+     ],
+     "p_holm": 6.840250822015652e-21
+    }
+   },
+   "extra_tests": {
+    "Cascade CoT+PoT, disagree->PoT vs PoT": {
+     "gained": 9,
+     "lost": 0,
+     "p": 0.00390625,
+     "diff_ci": [
+      0.24645717806531114,
+      0.9242144177449169
+     ]
+    },
+    "Cascade CoT+PoT, disagree->PoT vs PoT (fallback CoT on exec failure)": {
+     "gained": 0,
+     "lost": 0,
+     "p": 1.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT) vs CoT-SC@3": {
+     "gained": 183,
+     "lost": 34,
+     "p": 7.071313855496987e-26,
+     "diff_ci": [
+      7.5169439309919905,
+      10.967344423906347
+     ]
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT) vs CoT-SC@5": {
+     "gained": 110,
+     "lost": 59,
+     "p": 0.00010742609168386572,
+     "diff_ci": [
+      1.6019716574245224,
+      4.74430067775724
+     ]
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT) vs Mixed-SC (4 CoT + 4 PoT)": {
+     "gained": 64,
+     "lost": 107,
+     "p": 0.0012521567557723815,
+     "diff_ci": [
+      -4.18977202711029,
+      -1.0474430067775724
+     ]
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT) vs PoT-SC@4": {
+     "gained": 186,
+     "lost": 110,
+     "p": 1.176427270654417e-05,
+     "diff_ci": [
+      2.649414664202095,
+      6.839186691312385
+     ]
+    }
+   }
+  },
+  "arc": {
+   "n_test": 820,
+   "rows": [
+    {
+     "method": "Direct",
+     "n": 820,
+     "acc": 60.853658536585364,
+     "ci": [
+      57.469756685131195,
+      64.13633846714079
+     ],
+     "gen_tokens": 5.0,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 60.853658536585364
+     }
+    },
+    {
+     "method": "CoT",
+     "n": 820,
+     "acc": 52.80487804878049,
+     "ci": [
+      49.38283031981294,
+      56.20076730380792
+     ],
+     "gen_tokens": 238.8439024390244,
+     "no_answer_pct": 5.2439024390243905,
+     "per_dataset": {
+      "ARC-Challenge": 52.80487804878049
+     }
+    },
+    {
+     "method": "Self-reflection (no external feedback)",
+     "n": 820,
+     "acc": 46.58536585365854,
+     "ci": [
+      43.19490254340822,
+      50.00767426261858
+     ],
+     "gen_tokens": 359.409756097561,
+     "no_answer_pct": 3.6585365853658534,
+     "per_dataset": {
+      "ARC-Challenge": 46.58536585365854
+     }
+    },
+    {
+     "method": "CoT-SC@3",
+     "n": 820,
+     "acc": 57.4390243902439,
+     "ci": [
+      54.027838366631734,
+      60.78083359166704
+     ],
+     "gen_tokens": 725.2743902439024,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 57.4390243902439
+     }
+    },
+    {
+     "method": "CoT-SC@5",
+     "n": 820,
+     "acc": 60.36585365853659,
+     "ci": [
+      56.97702785465523,
+      63.65800684133487
+     ],
+     "gen_tokens": 1218.8390243902438,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 60.36585365853659
+     }
+    },
+    {
+     "method": "CoT-SC@8",
+     "n": 820,
+     "acc": 61.34146341463415,
+     "ci": [
+      57.962833158273575,
+      64.61432245028031
+     ],
+     "gen_tokens": 1952.0536585365853,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 61.34146341463415
+     }
+    },
+    {
+     "method": "ESC (w=2, max 8)",
+     "n": 820,
+     "acc": 61.09756097560975,
+     "ci": [
+      57.71625132118802,
+      64.37537405922492
+     ],
+     "gen_tokens": 998.090243902439,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 61.09756097560975
+     }
+    },
+    {
+     "method": "Adaptive-Consistency (max 8)",
+     "n": 820,
+     "acc": 61.34146341463415,
+     "ci": [
+      57.962833158273575,
+      64.61432245028031
+     ],
+     "gen_tokens": 1684.5634146341463,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 61.34146341463415
+     }
+    }
+   ],
+   "tests_vs_cot": {
+    "Direct": {
+     "vs": "CoT",
+     "gained": 168,
+     "lost": 102,
+     "p": 7.06626780859317e-05,
+     "diff_ci": [
+      4.146341463414634,
+      11.951219512195122
+     ],
+     "p_holm": 0.00024349875452678345
+    },
+    "Self-reflection (no external feedback)": {
+     "vs": "CoT",
+     "gained": 60,
+     "lost": 111,
+     "p": 0.00011821832487370873,
+     "diff_ci": [
+      -9.390243902439025,
+      -3.1707317073170733
+     ],
+     "p_holm": 0.00024349875452678345
+    },
+    "CoT-SC@3": {
+     "vs": "CoT",
+     "gained": 141,
+     "lost": 103,
+     "p": 0.017670994240751255,
+     "diff_ci": [
+      0.975609756097561,
+      8.414634146341463
+     ],
+     "p_holm": 0.017670994240751255
+    },
+    "CoT-SC@5": {
+     "vs": "CoT",
+     "gained": 148,
+     "lost": 86,
+     "p": 6.087468863169586e-05,
+     "diff_ci": [
+      3.902439024390244,
+      11.21951219512195
+     ],
+     "p_holm": 0.00024349875452678345
+    },
+    "CoT-SC@8": {
+     "vs": "CoT",
+     "gained": 140,
+     "lost": 70,
+     "p": 1.5545621545346564e-06,
+     "diff_ci": [
+      5.0,
+      11.951219512195122
+     ],
+     "p_holm": 1.0881935081742595e-05
+    },
+    "ESC (w=2, max 8)": {
+     "vs": "CoT",
+     "gained": 144,
+     "lost": 76,
+     "p": 5.3262521348636385e-06,
+     "diff_ci": [
+      4.634146341463414,
+      11.829268292682928
+     ],
+     "p_holm": 2.6631260674318194e-05
+    },
+    "Adaptive-Consistency (max 8)": {
+     "vs": "CoT",
+     "gained": 140,
+     "lost": 70,
+     "p": 1.5545621545346564e-06,
+     "diff_ci": [
+      5.0,
+      11.951219512195122
+     ],
+     "p_holm": 1.0881935081742595e-05
+    }
+   },
+   "extra_tests": {}
+  },
+  "diagnostics": {
+   "agree_rate": 57.17806531115219,
+   "acc_given_agree": 94.71982758620689,
+   "cot_acc_given_disagree": 31.366906474820144,
+   "pot_acc_given_disagree": 34.388489208633096,
+   "oracle_cot_pot": 82.31669747381393,
+   "pot_exec_status": {
+    "ok": 85.8287122612446,
+    "ok_stdout": 12.630930375847196,
+    "error": 1.478743068391867,
+    "no_code": 0.061614294516327786
+   },
+   "cot_truncated_pct": 0.43130006161429446,
+   "cot_parse_modes": {
+    "final_answer": 527,
+    "boxed": 1082,
+    "last_number": 14
+   },
+   "final_answer_identity_cascadePoT_vs_PoTfb": 100.0,
+   "per_dataset_agree": {
+    "GSM8K": {
+     "agree_rate": 48.104008667388946,
+     "acc_given_agree": 94.14414414414415
+    },
+    "SVAMP": {
+     "agree_rate": 69.14285714285714,
+     "acc_given_agree": 95.24793388429752
+    }
+   }
+  },
+  "selective_math": {
+   "CoT/PoT agreement (binary)": {
+    "aurc": 0.23192789968736785
+   },
+   "agreement + SC@3 share (tie-break)": {
+    "aurc": 0.1283892324430876
+   },
+   "Mixed 4+4 vote share": {
+    "aurc": 0.1526281174128736
+   },
+   "SC@8 vote share (for SC@8 answers)": {
+    "aurc": 0.07811119639435553
+   }
+  },
+  "risk_coverage_agreement": {
+   "coverage": 57.17806531115219,
+   "accuracy_on_covered": 94.71982758620689
+  },
+  "n_items_loaded": 3491,
+  "latency_bs1": {
+   "direct": {
+    "n": 40,
+    "p50": 0.27620567949998076,
+    "p95": 0.37320411829991823
+   },
+   "cot": {
+    "n": 40,
+    "p50": 7.281990483500294,
+    "p95": 15.709269090750002
+   },
+   "pot": {
+    "n": 40,
+    "p50": 3.013720549999789,
+    "p95": 5.706217766749791
+   }
+  },
+  "throughput": [
+   {
+    "phase": "direct",
+    "n_items": 1746,
+    "wall_s": 27.634827136993408,
+    "gen_tokens": 11389,
+    "throughput_tok_s": 412.1248865984074
+   },
+   {
+    "phase": "cot",
+    "n_items": 1746,
+    "wall_s": 194.61778807640076,
+    "gen_tokens": 437404,
+    "throughput_tok_s": 2247.502678574731
+   },
+   {
+    "phase": "pot",
+    "n_items": 1160,
+    "wall_s": 74.24151396751404,
+    "gen_tokens": 115878,
+    "throughput_tok_s": 1560.8248513184267
+   },
+   {
+    "phase": "cot_samples",
+    "n_items": 1746,
+    "wall_s": 1444.3975789546967,
+    "gen_tokens": 3503471,
+    "throughput_tok_s": 2425.5586211487866
+   },
+   {
+    "phase": "pot_samples",
+    "n_items": 1160,
+    "wall_s": 161.21992588043213,
+    "gen_tokens": 397679,
+    "throughput_tok_s": 2466.6864088185753
+   },
+   {
+    "phase": "reflect",
+    "n_items": 1746,
+    "wall_s": 260.294766664505,
+    "gen_tokens": 197259,
+    "throughput_tok_s": 757.8292968688377
+   },
+   {
+    "phase": "direct",
+    "n_items": 1745,
+    "wall_s": 27.188313007354736,
+    "gen_tokens": 11435,
+    "throughput_tok_s": 420.5851240901452
+   },
+   {
+    "phase": "cot",
+    "n_items": 1745,
+    "wall_s": 177.8880274295807,
+    "gen_tokens": 447065,
+    "throughput_tok_s": 2513.1820643577407
+   },
+   {
+    "phase": "pot",
+    "n_items": 1159,
+    "wall_s": 57.31307291984558,
+    "gen_tokens": 115471,
+    "throughput_tok_s": 2014.7410375550862
+   },
+   {
+    "phase": "cot_samples",
+    "n_items": 1745,
+    "wall_s": 1469.9212746620178,
+    "gen_tokens": 3556895,
+    "throughput_tok_s": 2419.786053384284
+   },
+   {
+    "phase": "pot_samples",
+    "n_items": 1159,
+    "wall_s": 162.04407954216003,
+    "gen_tokens": 402268,
+    "throughput_tok_s": 2482.4603350925845
+   },
+   {
+    "phase": "reflect",
+    "n_items": 1745,
+    "wall_s": 272.2631824016571,
+    "gen_tokens": 201832,
+    "throughput_tok_s": 741.3121312239961
+   }
+  ]
+ },
+ {
+  "model": "SmolLM2-1.7B-Instruct",
+  "lr_router_train_n": 229,
+  "dev_selected_cascade": "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT)",
+  "dev_cascade_scores": {
+   "Cascade CoT+PoT, disagree->PoT": 45.11494252873563,
+   "Cascade CoT+PoT, disagree->CoT": 42.672413793103445,
+   "Cascade CoT+PoT, disagree->SC@3": 51.86781609195402,
+   "Cascade CoT+PoT, disagree->SC@5": 56.46551724137932,
+   "Cascade CoT+PoT, disagree->PoT-SC@4": 49.42528735632184,
+   "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT)": 56.60919540229885
+  },
+  "math": {
+   "n_test": 1623,
+   "rows": [
+    {
+     "method": "Direct",
+     "n": 1623,
+     "acc": 19.71657424522489,
+     "ci": [
+      17.853405756917766,
+      21.722764412323052
+     ],
+     "gen_tokens": 7.388786198398028,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 8.125677139761647,
+      "SVAMP": 35.0
+     }
+    },
+    {
+     "method": "CoT",
+     "n": 1623,
+     "acc": 46.3339494762785,
+     "ci": [
+      43.91942637650474,
+      48.76578649240642
+     ],
+     "gen_tokens": 218.94146642020948,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 45.7204767063922,
+      "SVAMP": 47.142857142857146
+     }
+    },
+    {
+     "method": "PoT",
+     "n": 1623,
+     "acc": 41.52803450400493,
+     "ci": [
+      39.15338411830822,
+      43.94269604094024
+     ],
+     "gen_tokens": 113.72520024645718,
+     "no_answer_pct": 5.483672211953173,
+     "per_dataset": {
+      "GSM8K": 32.82773564463705,
+      "SVAMP": 53.0
+     }
+    },
+    {
+     "method": "PoT (fallback CoT on exec failure)",
+     "n": 1623,
+     "acc": 43.99260628465804,
+     "ci": [
+      41.59464670094614,
+      46.4189374119755
+     ],
+     "gen_tokens": 126.82131854590266,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 35.42795232936078,
+      "SVAMP": 55.285714285714285
+     }
+    },
+    {
+     "method": "Self-reflection (no external feedback)",
+     "n": 1623,
+     "acc": 43.6845348120764,
+     "ci": [
+      41.28915724551358,
+      46.109738873198914
+     ],
+     "gen_tokens": 472.50955021565005,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 42.145178764897075,
+      "SVAMP": 45.714285714285715
+     }
+    },
+    {
+     "method": "CoT-SC@3",
+     "n": 1623,
+     "acc": 45.532963647566234,
+     "ci": [
+      43.12350073959544,
+      47.96352334437194
+     ],
+     "gen_tokens": 650.9186691312384,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 42.36186348862405,
+      "SVAMP": 49.714285714285715
+     }
+    },
+    {
+     "method": "CoT-SC@5",
+     "n": 1623,
+     "acc": 54.34380776340111,
+     "ci": [
+      51.91301064278598,
+      56.754090075563
+     ],
+     "gen_tokens": 1084.7011706715957,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 51.679306608884076,
+      "SVAMP": 57.857142857142854
+     }
+    },
+    {
+     "method": "CoT-SC@8",
+     "n": 1623,
+     "acc": 58.533579790511396,
+     "ci": [
+      56.11928820758205,
+      60.90756923201134
+     ],
+     "gen_tokens": 1727.747997535428,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 56.229685807150595,
+      "SVAMP": 61.57142857142857
+     }
+    },
+    {
+     "method": "ESC (w=2, max 8)",
+     "n": 1623,
+     "acc": 58.28712261244609,
+     "ci": [
+      55.871374272833656,
+      60.663732771392404
+     ],
+     "gen_tokens": 1219.1651263093038,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 55.687973997833154,
+      "SVAMP": 61.714285714285715
+     }
+    },
+    {
+     "method": "Adaptive-Consistency (max 8)",
+     "n": 1623,
+     "acc": 58.533579790511396,
+     "ci": [
+      56.11928820758205,
+      60.90756923201134
+     ],
+     "gen_tokens": 1610.6845348120764,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 56.229685807150595,
+      "SVAMP": 61.57142857142857
+     }
+    },
+    {
+     "method": "PoT-SC@4",
+     "n": 1623,
+     "acc": 47.874306839186694,
+     "ci": [
+      45.45181357675458,
+      50.306839263202306
+     ],
+     "gen_tokens": 437.4128157732594,
+     "no_answer_pct": 0.18484288354898337,
+     "per_dataset": {
+      "GSM8K": 38.136511375948,
+      "SVAMP": 60.714285714285715
+     }
+    },
+    {
+     "method": "Mixed-SC (4 CoT + 4 PoT)",
+     "n": 1623,
+     "acc": 60.62846580406654,
+     "ci": [
+      58.22905932976812,
+      62.97767647044748
+     ],
+     "gen_tokens": 1306.686999383857,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 54.17118093174431,
+      "SVAMP": 69.14285714285714
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->PoT",
+     "n": 1623,
+     "acc": 43.99260628465804,
+     "ci": [
+      41.59464670094614,
+      46.4189374119755
+     ],
+     "gen_tokens": 332.6666666666667,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 35.42795232936078,
+      "SVAMP": 55.285714285714285
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->CoT",
+     "n": 1623,
+     "acc": 46.3339494762785,
+     "ci": [
+      43.91942637650474,
+      48.76578649240642
+     ],
+     "gen_tokens": 332.6666666666667,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 45.7204767063922,
+      "SVAMP": 47.142857142857146
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->SC@3",
+     "n": 1623,
+     "acc": 50.893407270486755,
+     "ci": [
+      48.46198016798882,
+      53.32061501521772
+     ],
+     "gen_tokens": 812.7141096734442,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 48.21235102925244,
+      "SVAMP": 54.42857142857143
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->SC@5",
+     "n": 1623,
+     "acc": 56.931608133086876,
+     "ci": [
+      54.508941225570226,
+      59.321538644135586
+     ],
+     "gen_tokens": 1132.2618607516945,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 54.71289274106176,
+      "SVAMP": 59.857142857142854
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->PoT-SC@4",
+     "n": 1623,
+     "acc": 50.58533579790512,
+     "ci": [
+      48.154415293969734,
+      53.01349189502765
+     ],
+     "gen_tokens": 658.6204559457794,
+     "no_answer_pct": 0.18484288354898337,
+     "per_dataset": {
+      "GSM8K": 42.57854821235103,
+      "SVAMP": 61.142857142857146
+     }
+    },
+    {
+     "method": "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT)",
+     "n": 1623,
+     "acc": 58.1022797288971,
+     "ci": [
+      55.685479124537466,
+      60.4808151231631
+     ],
+     "gen_tokens": 812.7141096734442,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 53.737811484290354,
+      "SVAMP": 63.857142857142854
+     }
+    },
+    {
+     "method": "Cascade + LR router (dev-trained)",
+     "n": 1623,
+     "acc": 54.467036352433766,
+     "ci": [
+      52.03647665562806,
+      56.87649926040457
+     ],
+     "gen_tokens": 812.7141096734442,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "GSM8K": 49.729144095341276,
+      "SVAMP": 60.714285714285715
+     }
+    }
+   ],
+   "tests_vs_cot": {
+    "Direct": {
+     "vs": "CoT",
+     "gained": 131,
+     "lost": 563,
+     "p": 1.2380900488333364e-64,
+     "diff_ci": [
+      -29.636475662353668,
+      -23.65988909426987
+     ],
+     "p_holm": 2.2285620879000054e-63
+    },
+    "PoT": {
+     "vs": "CoT",
+     "gained": 241,
+     "lost": 319,
+     "p": 0.0011199583587239287,
+     "diff_ci": [
+      -7.578558225508318,
+      -2.033271719038817
+     ],
+     "p_holm": 0.007839708511067502
+    },
+    "PoT (fallback CoT on exec failure)": {
+     "vs": "CoT",
+     "gained": 241,
+     "lost": 279,
+     "p": 0.10459323179554293,
+     "diff_ci": [
+      -4.990757855822551,
+      0.36968576709796674
+     ],
+     "p_holm": 0.5229661589777147
+    },
+    "Self-reflection (no external feedback)": {
+     "vs": "CoT",
+     "gained": 43,
+     "lost": 86,
+     "p": 0.0001919424135716924,
+     "diff_ci": [
+      -4.066543438077634,
+      -1.2939001848428835
+     ],
+     "p_holm": 0.0015355393085735392
+    },
+    "CoT-SC@3": {
+     "vs": "CoT",
+     "gained": 208,
+     "lost": 221,
+     "p": 0.5623933025733233,
+     "diff_ci": [
+      -3.3271719038817005,
+      1.6019716574245224
+     ],
+     "p_holm": 1.0
+    },
+    "CoT-SC@5": {
+     "vs": "CoT",
+     "gained": 275,
+     "lost": 145,
+     "p": 2.2312577715184856e-10,
+     "diff_ci": [
+      5.545286506469501,
+      10.351201478743068
+     ],
+     "p_holm": 2.2312577715184854e-09
+    },
+    "CoT-SC@8": {
+     "vs": "CoT",
+     "gained": 313,
+     "lost": 115,
+     "p": 2.9313273143598037e-22,
+     "diff_ci": [
+      9.796672828096119,
+      14.602587800369685
+     ],
+     "p_holm": 4.396990971539706e-21
+    },
+    "ESC (w=2, max 8)": {
+     "vs": "CoT",
+     "gained": 310,
+     "lost": 116,
+     "p": 1.6975078673845676e-21,
+     "diff_ci": [
+      9.550215650030808,
+      14.356130622304375
+     ],
+     "p_holm": 2.2067602275999377e-20
+    },
+    "Adaptive-Consistency (max 8)": {
+     "vs": "CoT",
+     "gained": 313,
+     "lost": 115,
+     "p": 2.9313273143598037e-22,
+     "diff_ci": [
+      9.796672828096119,
+      14.602587800369685
+     ],
+     "p_holm": 4.396990971539706e-21
+    },
+    "PoT-SC@4": {
+     "vs": "CoT",
+     "gained": 276,
+     "lost": 251,
+     "p": 0.29580515306871435,
+     "diff_ci": [
+      -1.2939001848428835,
+      4.251386321626617
+     ],
+     "p_holm": 0.8874154592061431
+    },
+    "Mixed-SC (4 CoT + 4 PoT)": {
+     "vs": "CoT",
+     "gained": 349,
+     "lost": 117,
+     "p": 7.410097291397584e-28,
+     "diff_ci": [
+      11.768330252618608,
+      16.820702402957487
+     ],
+     "p_holm": 1.2597165395375893e-26
+    },
+    "Cascade CoT+PoT, disagree->PoT": {
+     "vs": "CoT",
+     "gained": 241,
+     "lost": 279,
+     "p": 0.10459323179554293,
+     "diff_ci": [
+      -4.990757855822551,
+      0.36968576709796674
+     ],
+     "p_holm": 0.5229661589777147
+    },
+    "Cascade CoT+PoT, disagree->CoT": {
+     "vs": "CoT",
+     "gained": 0,
+     "lost": 0,
+     "p": 1.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ],
+     "p_holm": 1.0
+    },
+    "Cascade CoT+PoT, disagree->SC@3": {
+     "vs": "CoT",
+     "gained": 197,
+     "lost": 123,
+     "p": 4.171318514116094e-05,
+     "diff_ci": [
+      2.402957486136784,
+      6.715958102279729
+     ],
+     "p_holm": 0.00037541866627044846
+    },
+    "Cascade CoT+PoT, disagree->SC@5": {
+     "vs": "CoT",
+     "gained": 258,
+     "lost": 86,
+     "p": 4.240157462953343e-21,
+     "diff_ci": [
+      8.37954405422058,
+      12.692544670363525
+     ],
+     "p_holm": 5.088188955544012e-20
+    },
+    "Cascade CoT+PoT, disagree->PoT-SC@4": {
+     "vs": "CoT",
+     "gained": 264,
+     "lost": 195,
+     "p": 0.001476625576222356,
+     "diff_ci": [
+      1.725200246457178,
+      6.777572396796057
+     ],
+     "p_holm": 0.008859753457334136
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT)": {
+     "vs": "CoT",
+     "gained": 261,
+     "lost": 70,
+     "p": 4.858716494233405e-27,
+     "diff_ci": [
+      9.673444239063462,
+      13.863216266173753
+     ],
+     "p_holm": 7.773946390773448e-26
+    },
+    "Cascade + LR router (dev-trained)": {
+     "vs": "CoT",
+     "gained": 186,
+     "lost": 54,
+     "p": 3.643767041096384e-18,
+     "diff_ci": [
+      6.284658040665434,
+      9.919901417128774
+     ],
+     "p_holm": 4.008143745206023e-17
+    }
+   },
+   "extra_tests": {
+    "Cascade CoT+PoT, disagree->PoT vs PoT": {
+     "gained": 40,
+     "lost": 0,
+     "p": 1.8189894035458565e-12,
+     "diff_ci": [
+      1.725200246457178,
+      3.2655576093653726
+     ]
+    },
+    "Cascade CoT+PoT, disagree->PoT vs PoT (fallback CoT on exec failure)": {
+     "gained": 0,
+     "lost": 0,
+     "p": 1.0,
+     "diff_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT) vs CoT-SC@3": {
+     "gained": 260,
+     "lost": 56,
+     "p": 1.4380369963919386e-32,
+     "diff_ci": [
+      10.536044362292051,
+      14.664202094886013
+     ]
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT) vs CoT-SC@5": {
+     "gained": 164,
+     "lost": 103,
+     "p": 0.00022734740883523043,
+     "diff_ci": [
+      1.8484288354898337,
+      5.730129390018484
+     ]
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT) vs Mixed-SC (4 CoT + 4 PoT)": {
+     "gained": 99,
+     "lost": 140,
+     "p": 0.009526115988763899,
+     "diff_ci": [
+      -4.374614910659273,
+      -0.6161429451632778
+     ]
+    },
+    "Cascade CoT+PoT, disagree->vote(CoT,PoT,3xCoT) vs PoT-SC@4": {
+     "gained": 289,
+     "lost": 123,
+     "p": 1.6834651941160729e-16,
+     "diff_ci": [
+      7.825015403573629,
+      12.630930375847196
+     ]
+    }
+   }
+  },
+  "arc": {
+   "n_test": 820,
+   "rows": [
+    {
+     "method": "Direct",
+     "n": 820,
+     "acc": 52.4390243902439,
+     "ci": [
+      49.01737688553891,
+      55.837925395870535
+     ],
+     "gen_tokens": 5.0060975609756095,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 52.4390243902439
+     }
+    },
+    {
+     "method": "CoT",
+     "n": 820,
+     "acc": 58.170731707317074,
+     "ci": [
+      54.76399296358475,
+      61.501269679136854
+     ],
+     "gen_tokens": 179.00121951219512,
+     "no_answer_pct": 1.2195121951219512,
+     "per_dataset": {
+      "ARC-Challenge": 58.170731707317074
+     }
+    },
+    {
+     "method": "Self-reflection (no external feedback)",
+     "n": 820,
+     "acc": 46.46341463414634,
+     "ci": [
+      43.074097548480765,
+      49.88571414347555
+     ],
+     "gen_tokens": 342.8341463414634,
+     "no_answer_pct": 1.2195121951219512,
+     "per_dataset": {
+      "ARC-Challenge": 46.46341463414634
+     }
+    },
+    {
+     "method": "CoT-SC@3",
+     "n": 820,
+     "acc": 61.951219512195124,
+     "ci": [
+      58.57967124853206,
+      65.21130993037417
+     ],
+     "gen_tokens": 541.1524390243902,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 61.951219512195124
+     }
+    },
+    {
+     "method": "CoT-SC@5",
+     "n": 820,
+     "acc": 63.78048780487805,
+     "ci": [
+      60.43351793979378,
+      66.99893995016954
+     ],
+     "gen_tokens": 900.9280487804878,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 63.78048780487805
+     }
+    },
+    {
+     "method": "CoT-SC@8",
+     "n": 820,
+     "acc": 66.09756097560975,
+     "ci": [
+      62.78909732387019,
+      69.2558977334321
+     ],
+     "gen_tokens": 1442.158536585366,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 66.09756097560975
+     }
+    },
+    {
+     "method": "ESC (w=2, max 8)",
+     "n": 820,
+     "acc": 63.90243902439025,
+     "ci": [
+      60.55728793437554,
+      67.11793506965824
+     ],
+     "gen_tokens": 678.280487804878,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 63.90243902439025
+     }
+    },
+    {
+     "method": "Adaptive-Consistency (max 8)",
+     "n": 820,
+     "acc": 66.09756097560975,
+     "ci": [
+      62.78909732387019,
+      69.2558977334321
+     ],
+     "gen_tokens": 1234.3853658536586,
+     "no_answer_pct": 0.0,
+     "per_dataset": {
+      "ARC-Challenge": 66.09756097560975
+     }
+    }
+   ],
+   "tests_vs_cot": {
+    "Direct": {
+     "vs": "CoT",
+     "gained": 110,
+     "lost": 157,
+     "p": 0.004782898442367545,
+     "diff_ci": [
+      -9.634146341463415,
+      -1.7073170731707317
+     ],
+     "p_holm": 0.00956579688473509
+    },
+    "Self-reflection (no external feedback)": {
+     "vs": "CoT",
+     "gained": 59,
+     "lost": 155,
+     "p": 3.9367833515548387e-11,
+     "diff_ci": [
+      -15.0,
+      -8.414634146341463
+     ],
+     "p_holm": 2.755748346088387e-10
+    },
+    "CoT-SC@3": {
+     "vs": "CoT",
+     "gained": 118,
+     "lost": 87,
+     "p": 0.03588773130337711,
+     "diff_ci": [
+      0.36585365853658536,
+      7.317073170731708
+     ],
+     "p_holm": 0.03588773130337711
+    },
+    "CoT-SC@5": {
+     "vs": "CoT",
+     "gained": 128,
+     "lost": 82,
+     "p": 0.0018324566973564205,
+     "diff_ci": [
+      2.073170731707317,
+      9.146341463414634
+     ],
+     "p_holm": 0.005497370092069262
+    },
+    "CoT-SC@8": {
+     "vs": "CoT",
+     "gained": 129,
+     "lost": 64,
+     "p": 3.3396821899235154e-06,
+     "diff_ci": [
+      4.634146341463414,
+      11.21951219512195
+     ],
+     "p_holm": 2.0038093139541093e-05
+    },
+    "ESC (w=2, max 8)": {
+     "vs": "CoT",
+     "gained": 121,
+     "lost": 74,
+     "p": 0.000938707509567742,
+     "diff_ci": [
+      2.4390243902439024,
+      9.024390243902438
+     ],
+     "p_holm": 0.003754830038270968
+    },
+    "Adaptive-Consistency (max 8)": {
+     "vs": "CoT",
+     "gained": 129,
+     "lost": 64,
+     "p": 3.3396821899235154e-06,
+     "diff_ci": [
+      4.634146341463414,
+      11.21951219512195
+     ],
+     "p_holm": 2.0038093139541093e-05
+    }
+   },
+   "extra_tests": {}
+  },
+  "diagnostics": {
+   "agree_rate": 31.546518792359826,
+   "acc_given_agree": 84.5703125,
+   "cot_acc_given_disagree": 28.71287128712871,
+   "pot_acc_given_disagree": 21.69216921692169,
+   "oracle_cot_pot": 61.182994454713494,
+   "pot_exec_status": {
+    "ok_stdout": 36.41404805914972,
+    "ok": 58.04066543438078,
+    "error": 4.867529266789895,
+    "no_code": 0.5545286506469501,
+    "ok_after_error": 0.061614294516327786,
+    "no_output": 0.061614294516327786
+   },
+   "cot_truncated_pct": 0.8009858287122612,
+   "cot_parse_modes": {
+    "final_answer": 1604,
+    "last_number": 19
+   },
+   "final_answer_identity_cascadePoT_vs_PoTfb": 100.0,
+   "per_dataset_agree": {
+    "GSM8K": {
+     "agree_rate": 26.977248104008666,
+     "acc_given_agree": 85.14056224899599
+    },
+    "SVAMP": {
+     "agree_rate": 37.57142857142857,
+     "acc_given_agree": 84.03041825095056
+    }
+   }
+  },
+  "selective_math": {
+   "CoT/PoT agreement (binary)": {
+    "aurc": 0.5003091723977419
+   },
+   "agreement + SC@3 share (tie-break)": {
+    "aurc": 0.3592674076122454
+   },
+   "Mixed 4+4 vote share": {
+    "aurc": 0.3375398848376579
+   },
+   "SC@8 vote share (for SC@8 answers)": {
+    "aurc": 0.20920509127392264
+   }
+  },
+  "risk_coverage_agreement": {
+   "coverage": 31.546518792359826,
+   "accuracy_on_covered": 84.5703125
+  },
+  "n_items_loaded": 3491,
+  "latency_bs1": {
+   "direct": {
+    "n": 40,
+    "p50": 0.24343063100059226,
+    "p95": 0.3318703696003467
+   },
+   "cot": {
+    "n": 40,
+    "p50": 5.540821453999342,
+    "p95": 9.170600330749766
+   },
+   "pot": {
+    "n": 40,
+    "p50": 3.177693261499371,
+    "p95": 5.91801866840105
+   }
+  },
+  "throughput": [
+   {
+    "phase": "direct",
+    "n_items": 1746,
+    "wall_s": 41.629936933517456,
+    "gen_tokens": 11440,
+    "throughput_tok_s": 274.80224191234186
+   },
+   {
+    "phase": "cot",
+    "n_items": 1746,
+    "wall_s": 541.96732878685,
+    "gen_tokens": 354660,
+    "throughput_tok_s": 654.3936897338032
+   },
+   {
+    "phase": "pot",
+    "n_items": 1160,
+    "wall_s": 188.20577454566956,
+    "gen_tokens": 132262,
+    "throughput_tok_s": 702.7520824973711
+   },
+   {
+    "phase": "cot_samples",
+    "n_items": 1746,
+    "wall_s": 3761.345738172531,
+    "gen_tokens": 2819173,
+    "throughput_tok_s": 749.51179610777
+   },
+   {
+    "phase": "pot_samples",
+    "n_items": 1160,
+    "wall_s": 603.2585833072662,
+    "gen_tokens": 500058,
+    "throughput_tok_s": 828.9281144720959
+   },
+   {
+    "phase": "reflect",
+    "n_items": 1746,
+    "wall_s": 1416.5038611888885,
+    "gen_tokens": 396456,
+    "throughput_tok_s": 279.8834587483932
+   },
+   {
+    "phase": "direct",
+    "n_items": 1745,
+    "wall_s": 37.117085218429565,
+    "gen_tokens": 11559,
+    "throughput_tok_s": 311.41992783045004
+   },
+   {
+    "phase": "cot",
+    "n_items": 1745,
+    "wall_s": 558.768541097641,
+    "gen_tokens": 364274,
+    "throughput_tok_s": 651.9228861460646
+   },
+   {
+    "phase": "pot",
+    "n_items": 1159,
+    "wall_s": 188.59780478477478,
+    "gen_tokens": 133881,
+    "throughput_tok_s": 709.8757069457047
+   },
+   {
+    "phase": "cot_samples",
+    "n_items": 1745,
+    "wall_s": 3819.0157573223114,
+    "gen_tokens": 2860554,
+    "throughput_tok_s": 749.0291168648298
+   },
+   {
+    "phase": "pot_samples",
+    "n_items": 1159,
+    "wall_s": 621.4087002277374,
+    "gen_tokens": 511357,
+    "throughput_tok_s": 822.8996469032296
+   },
+   {
+    "phase": "reflect",
+    "n_items": 1745,
+    "wall_s": 1430.9358117580414,
+    "gen_tokens": 391956,
+    "throughput_tok_s": 273.9158505778429
+   }
+  ]
+ }
+]

@@ -1,0 +1,330 @@
+[
+ {
+  "job": "Qwen3-1.7B-dev",
+  "n": 300,
+  "methods": {
+   "vanilla": {
+    "n": 300,
+    "acc": 88.66666666666667,
+    "ci": [
+     85.0,
+     92.0
+    ],
+    "mean_tokens": 3260.883333333333,
+    "mean_probe_tokens": 0.0,
+    "mean_probes": 0.0,
+    "wall_s": 4867.454748392105,
+    "exits": {
+     "think_end": 271,
+     "budget": 29
+    },
+    "budget_hit": 9.666666666666666,
+    "errors": 0,
+    "p50_latency": 893.7159006595612,
+    "per_dataset": {
+     "GSM8K-dev": {
+      "n": 150,
+      "acc": 94.66666666666667,
+      "mean_tokens": 1864.42
+     },
+     "MATH-dev": {
+      "n": 150,
+      "acc": 82.66666666666667,
+      "mean_tokens": 4657.346666666666
+     }
+    }
+   },
+   "ours:B": {
+    "n": 300,
+    "acc": 87.66666666666667,
+    "ci": [
+     84.0,
+     91.0
+    ],
+    "mean_tokens": 1804.3133333333333,
+    "mean_probe_tokens": 75.91666666666667,
+    "mean_probes": 4.016666666666667,
+    "wall_s": 1772.2784688472748,
+    "exits": {
+     "probe_conf": 263,
+     "probe_agree": 13,
+     "think_end": 13,
+     "budget": 11
+    },
+    "budget_hit": 3.6666666666666665,
+    "errors": 0,
+    "p50_latency": 248.66320300102234,
+    "per_dataset": {
+     "GSM8K-dev": {
+      "n": 150,
+      "acc": 93.33333333333333,
+      "mean_tokens": 855.8266666666667
+     },
+     "MATH-dev": {
+      "n": 150,
+      "acc": 82.0,
+      "mean_tokens": 2752.8
+     }
+    },
+    "delta_vs_vanilla": [
+     -1.0,
+     -4.0,
+     2.0
+    ],
+    "wins": 8,
+    "losses": 11,
+    "p_mcnemar": 0.6476058959960938,
+    "token_ratio": 0.5533204193137852,
+    "wall_ratio": 0.3641078470082792,
+    "vanilla_acc_paired": 88.66666666666667,
+    "complete": true,
+    "wall_shards": [
+     "shard0",
+     "shard1"
+    ]
+   },
+   "deer": {
+    "n": 300,
+    "acc": 88.33333333333333,
+    "ci": [
+     84.66666666666667,
+     91.66666666666666
+    ],
+    "mean_tokens": 1881.5566666666666,
+    "mean_probe_tokens": 125.33,
+    "mean_probes": 6.25,
+    "wall_s": 2068.7816581726074,
+    "exits": {
+     "probe_conf": 276,
+     "think_end": 13,
+     "budget": 11
+    },
+    "budget_hit": 3.6666666666666665,
+    "errors": 0,
+    "p50_latency": 218.26786041259766,
+    "per_dataset": {
+     "GSM8K-dev": {
+      "n": 150,
+      "acc": 92.66666666666667,
+      "mean_tokens": 895.4533333333334
+     },
+     "MATH-dev": {
+      "n": 150,
+      "acc": 84.0,
+      "mean_tokens": 2867.66
+     }
+    },
+    "delta_vs_vanilla": [
+     -0.3333333333333333,
+     -3.3333333333333335,
+     2.666666666666667
+    ],
+    "wins": 9,
+    "losses": 10,
+    "p_mcnemar": 1.0,
+    "token_ratio": 0.5770082748539507,
+    "wall_ratio": 0.4250232955644837,
+    "vanilla_acc_paired": 88.66666666666667,
+    "complete": true,
+    "wall_shards": [
+     "shard0",
+     "shard1"
+    ]
+   },
+   "ours:C": {
+    "n": 300,
+    "acc": 86.0,
+    "ci": [
+     82.0,
+     89.66666666666666
+    ],
+    "mean_tokens": 1807.5,
+    "mean_probe_tokens": 77.10333333333334,
+    "mean_probes": 4.03,
+    "wall_s": 1850.309228181839,
+    "exits": {
+     "probe_conf": 250,
+     "probe_agree": 28,
+     "think_end": 9,
+     "budget": 13
+    },
+    "budget_hit": 4.333333333333333,
+    "errors": 0,
+    "p50_latency": 235.12561225891113,
+    "per_dataset": {
+     "GSM8K-dev": {
+      "n": 150,
+      "acc": 93.33333333333333,
+      "mean_tokens": 832.2733333333333
+     },
+     "MATH-dev": {
+      "n": 150,
+      "acc": 78.66666666666667,
+      "mean_tokens": 2782.7266666666665
+     }
+    },
+    "delta_vs_vanilla": [
+     -2.6666666666666665,
+     -5.666666666666666,
+     0.33333333333333337
+    ],
+    "wins": 5,
+    "losses": 13,
+    "p_mcnemar": 0.09625244140625,
+    "token_ratio": 0.5542976596321038,
+    "wall_ratio": 0.38013896868647057,
+    "vanilla_acc_paired": 88.66666666666667,
+    "complete": true,
+    "wall_shards": [
+     "shard0",
+     "shard1"
+    ]
+   },
+   "ours:A": {
+    "n": 300,
+    "acc": 90.33333333333333,
+    "ci": [
+     87.0,
+     93.33333333333333
+    ],
+    "mean_tokens": 1894.25,
+    "mean_probe_tokens": 80.22333333333333,
+    "mean_probes": 4.35,
+    "wall_s": 1995.5389664173126,
+    "exits": {
+     "probe_conf": 275,
+     "think_end": 14,
+     "budget": 11
+    },
+    "budget_hit": 3.6666666666666665,
+    "errors": 0,
+    "p50_latency": 247.01896739006042,
+    "per_dataset": {
+     "GSM8K-dev": {
+      "n": 150,
+      "acc": 94.66666666666667,
+      "mean_tokens": 884.0
+     },
+     "MATH-dev": {
+      "n": 150,
+      "acc": 86.0,
+      "mean_tokens": 2904.5
+     }
+    },
+    "delta_vs_vanilla": [
+     1.6666666666666667,
+     -1.0,
+     4.333333333333334
+    ],
+    "wins": 12,
+    "losses": 7,
+    "p_mcnemar": 0.359283447265625,
+    "token_ratio": 0.5809008806407262,
+    "wall_ratio": 0.4099758640954003,
+    "vanilla_acc_paired": 88.66666666666667,
+    "complete": true,
+    "wall_shards": [
+     "shard0",
+     "shard1"
+    ]
+   },
+   "ours:D": {
+    "n": 300,
+    "acc": 88.33333333333333,
+    "ci": [
+     84.66666666666667,
+     91.66666666666666
+    ],
+    "mean_tokens": 1782.0133333333333,
+    "mean_probe_tokens": 74.53,
+    "mean_probes": 3.9233333333333333,
+    "wall_s": 1740.0998542308807,
+    "exits": {
+     "probe_conf": 276,
+     "probe_agree": 5,
+     "think_end": 7,
+     "budget": 12
+    },
+    "budget_hit": 4.0,
+    "errors": 0,
+    "p50_latency": 227.99672412872314,
+    "per_dataset": {
+     "GSM8K-dev": {
+      "n": 150,
+      "acc": 93.33333333333333,
+      "mean_tokens": 835.68
+     },
+     "MATH-dev": {
+      "n": 150,
+      "acc": 83.33333333333333,
+      "mean_tokens": 2728.346666666667
+     }
+    },
+    "delta_vs_vanilla": [
+     -0.3333333333333333,
+     -3.3333333333333335,
+     2.3333333333333335
+    ],
+    "wins": 9,
+    "losses": 10,
+    "p_mcnemar": 1.0,
+    "token_ratio": 0.546481781521367,
+    "wall_ratio": 0.35749687345438563,
+    "vanilla_acc_paired": 88.66666666666667,
+    "complete": true,
+    "wall_shards": [
+     "shard0",
+     "shard1"
+    ]
+   },
+   "nowait": {
+    "n": 300,
+    "acc": 86.33333333333333,
+    "ci": [
+     82.33333333333334,
+     90.0
+    ],
+    "mean_tokens": 2846.9066666666668,
+    "mean_probe_tokens": 0.0,
+    "mean_probes": 0.0,
+    "wall_s": 4352.652114391327,
+    "exits": {
+     "think_end": 270,
+     "budget": 30
+    },
+    "budget_hit": 10.0,
+    "errors": 0,
+    "p50_latency": 572.4574637413025,
+    "per_dataset": {
+     "GSM8K-dev": {
+      "n": 150,
+      "acc": 93.33333333333333,
+      "mean_tokens": 1510.9466666666667
+     },
+     "MATH-dev": {
+      "n": 150,
+      "acc": 79.33333333333333,
+      "mean_tokens": 4182.866666666667
+     }
+    },
+    "delta_vs_vanilla": [
+     -2.3333333333333335,
+     -5.0,
+     0.33333333333333337
+    ],
+    "wins": 6,
+    "losses": 13,
+    "p_mcnemar": 0.1670684814453125,
+    "token_ratio": 0.8730476915764134,
+    "wall_ratio": 0.8942357637385666,
+    "vanilla_acc_paired": 88.66666666666667,
+    "complete": true,
+    "wall_shards": [
+     "shard0",
+     "shard1"
+    ]
+   }
+  },
+  "selected": "ours:D"
+ }
+]

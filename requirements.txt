@@ -1,0 +1,12 @@
+# Analysis / reproduction from raw outputs (CPU)
+math-verify==0.9.0
+numpy
+pandas
+pyarrow
+scipy
+matplotlib
+transformers>=4.51   # tokenizer for test_engine_mock.py (tested with 5.16.1)
+jinja2
+
+# GPU runs (installed inside the generated Kaggle notebooks, 2x T4)
+# vllm==0.28.0
