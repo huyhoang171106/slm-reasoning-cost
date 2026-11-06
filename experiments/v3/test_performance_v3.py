@@ -16,11 +16,15 @@ class PerformanceTest(unittest.TestCase):
             performance([{}], [0])
 
     def test_incomplete_test_timings(self):
-        walls = {c: {"vanilla": 1, "deer": 2} for c in ("MATH-A", "MATH-B", "GSM8K300")}
-        validate_test_walls(walls, ["vanilla", "deer"])
+        walls = {c: {"shard0": {"vanilla": 1, "deer": 2}, "shard1": {"vanilla": 3, "deer": 1}}
+                 for c in ("MATH-A", "MATH-B", "GSM8K300")}
+        self.assertEqual(validate_test_walls(walls, ["vanilla", "deer"])["MATH-A"], {"vanilla": 3, "deer": 2})
         with self.assertRaises(ValueError):
             validate_test_walls({"MATH-A": walls["MATH-A"]}, ["vanilla"])
-        del walls["MATH-B"]["deer"]
+        del walls["MATH-B"]["shard1"]["deer"]
+        with self.assertRaises(ValueError):
+            validate_test_walls(walls, ["vanilla", "deer"])
+        del walls["MATH-B"]["shard1"]
         with self.assertRaises(ValueError):
             validate_test_walls(walls, ["vanilla", "deer"])
 
