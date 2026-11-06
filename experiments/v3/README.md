@@ -40,6 +40,8 @@ All methods share a thinking budget of 8192 tokens with budget forcing and a con
 | `raw/v3_raw_outputs.tar.gz` | every per-item output (`*.jsonl.gz`), plus `timings.jsonl` and `driver.log` |
 
 ## Reproduce the analysis (CPU only)
+Use Linux and install the root `requirements.txt` first. For the Ubuntu 22.04 / Python 3.10.12 environment used for the CPU tests and R1 report, install `requirements-linux-tested.txt` instead. This version snapshot has no hashes and does not pin the Hugging Face tokenizer revision. The full test suite (`python ../../run_tests.py` from this directory) needs network access on the first run to fetch the Qwen3 tokenizer; analysis of the included raw outputs does not. Record `python --version` and `pip freeze` alongside independently reproduced results. On Windows with Python 3.14, the grader test currently fails in math-verify's multiprocessing; use Linux for v3 grading.
+
 ```bash
 cd experiments/v3
 tar xzf raw/v3_raw_outputs.tar.gz            # -> kaggle_out/...
@@ -52,9 +54,10 @@ python report_test_v3.py kaggle_out/test-r1/results_v3 DeepSeek-R1-Distill-Qwen-
 
 ## Re-run on Kaggle (needs GPU quota)
 ```bash
-python build_kaggle_v3.py test <slug> model=qwen3 chunks=MATH-A,GSM8K300 report=results_devfix/report.json
+python build_kaggle_v3.py test <slug> owner=<your-kaggle-username> model=qwen3 chunks=MATH-A,GSM8K300 report=results_devfix/report.json
 cd kaggle/<slug> && kaggle kernels push -p .
 ```
+`owner` defaults to the original author's `hoang1711`; set it to the account that will own the notebook. Check the generated `kernel-metadata.json` before pushing. The `dev2` stage additionally references an original private dataset and requires access to it.
 Estimated cost:
 - Qwen3 test: about 6–7 GPU-hours. Use two kernels: [MATH-A, GSM8K300] and [MATH-B].
 - R1 test: about 3 GPU-hours.

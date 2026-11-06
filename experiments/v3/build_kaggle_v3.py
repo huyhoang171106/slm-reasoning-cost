@@ -1,11 +1,14 @@
 """Build a self-contained Kaggle notebook for v3. Usage: python3 build_kaggle_v3.py <stage> <slug>
 stage: smoke | dev | test"""
-import base64, gzip, json, os, sys
+import base64, gzip, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 stage = sys.argv[1]
 slug = sys.argv[2]
 opt = dict(a.split("=", 1) for a in sys.argv[3:])  # test: model=qwen3|r1 chunks=MATH-A,GSM8K300 [report=results_dev/report.json]
+owner = opt.get("owner", "hoang1711")
+if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", owner):
+    raise SystemExit("owner must be a Kaggle username, not a URL or path")
 FILES = ["grader_v3.py", "engine_v3.py", "kaggle_driver.py", "quick_eval.py", "analyze_v3.py", "data/test_v3.jsonl",
          "data/dev_v3.jsonl", "data/sysbench_v3.jsonl"]
 if stage == "test":
@@ -155,7 +158,7 @@ nb = {"cells": [{"cell_type": "code", "execution_count": None, "metadata": {}, "
 kdir = os.path.join(HERE, "kaggle", slug)
 os.makedirs(kdir, exist_ok=True)
 json.dump(nb, open(os.path.join(kdir, "notebook.ipynb"), "w"))
-meta = {"id": f"hoang1711/{slug}", "title": slug.replace("-", " ").title(), "code_file": "notebook.ipynb",
+meta = {"id": f"{owner}/{slug}", "title": slug.replace("-", " ").title(), "code_file": "notebook.ipynb",
         "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False,
         "enable_internet": True, "dataset_sources": PRIOR_DS, "kernel_sources": [], "competition_sources": [], "model_sources": [],
         "machine_shape": "NvidiaTeslaT4"}

@@ -1,4 +1,11 @@
 from common import *
+os.environ.pop("SLM_POT_TRUSTED_LOCAL", None)
+try:
+    run_pot("```python\nanswer=1\n```")
+    raise AssertionError("PoT must reject local execution without opt-in")
+except RuntimeError as exc:
+    assert "SLM_POT_TRUSTED_LOCAL" in str(exc)
+os.environ["SLM_POT_TRUSTED_LOCAL"] = "1"  # The examples below are fixed, trusted code.
 N={"answer_type":"numeric","gold":"18"}; M={"answer_type":"mcq","gold":"C","n_choices":4}
 cases=[("so 16-3-4=9, 9*2=18\nFinal Answer: 18",18,"final_answer"),("Final Answer: $1,234.50 dollars",1234.5,"final_answer"),
 ("The answer is \\boxed{42}.",42,"boxed"),("we get 7 then 9",9,"last_number"),("Final answer: -3/4",-0.75,"final_answer"),("no numbers",None,"none"),

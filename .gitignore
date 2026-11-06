@@ -7,6 +7,7 @@ _archive/
 __pycache__/
 *.pyc
 .venv/
+.venv-linux/
 experiments/v2/results_raw/
 experiments/v3/kaggle_out/
 experiments/v3/kaggle/
