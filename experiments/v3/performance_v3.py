@@ -2,6 +2,17 @@
 from statistics import median
 
 
+def validate_test_walls(walls, methods):
+    """Reject missing test chunks or method timings before pooling walls."""
+    expected = {"MATH-A", "MATH-B", "GSM8K300"}
+    if set(walls) != expected:
+        raise ValueError(f"expected timing chunks {sorted(expected)}, got {sorted(walls)}")
+    for chunk, timings in walls.items():
+        missing = set(methods) - timings.keys()
+        if missing:
+            raise ValueError(f"{chunk} missing timings for {sorted(missing)}")
+
+
 def performance(records, chunk_walls):
     """Median item latency and aggregate generated-token throughput.
 

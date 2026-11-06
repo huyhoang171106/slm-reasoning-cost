@@ -1,6 +1,6 @@
 """Check pooled metrics use item medians, probe tokens and chunk wall times."""
 import unittest
-from performance_v3 import performance
+from performance_v3 import performance, validate_test_walls
 
 
 class PerformanceTest(unittest.TestCase):
@@ -14,6 +14,15 @@ class PerformanceTest(unittest.TestCase):
             performance([], [1])
         with self.assertRaises(ValueError):
             performance([{}], [0])
+
+    def test_incomplete_test_timings(self):
+        walls = {c: {"vanilla": 1, "deer": 2} for c in ("MATH-A", "MATH-B", "GSM8K300")}
+        validate_test_walls(walls, ["vanilla", "deer"])
+        with self.assertRaises(ValueError):
+            validate_test_walls({"MATH-A": walls["MATH-A"]}, ["vanilla"])
+        del walls["MATH-B"]["deer"]
+        with self.assertRaises(ValueError):
+            validate_test_walls(walls, ["vanilla", "deer"])
 
 
 if __name__ == "__main__":
