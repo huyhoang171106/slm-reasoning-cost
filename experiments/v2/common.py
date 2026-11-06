@@ -138,8 +138,13 @@ def answer_key(ans):
 CODE_RE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
 
 _RUNNER = r'''
-import sys, io, contextlib, json, math, resource
-resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
+import sys, io, contextlib, json, math
+try:
+    import resource
+except ImportError:  # Windows does not provide POSIX resource limits.
+    resource = None
+if resource is not None:
+    resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
 src = sys.stdin.read()
 ns = {"__name__": "__main__", "input": lambda *a, **k: (_ for _ in ()).throw(RuntimeError("input disabled"))}
 buf = io.StringIO()

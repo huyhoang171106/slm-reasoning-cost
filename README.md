@@ -73,6 +73,8 @@ experiments/v3/           code v3 (xem experiments/v3/README.md), data/, results
 ## Tái lập
 Chỉ cần CPU để tái lập toàn bộ bảng từ output thô. Đã kiểm tra: báo cáo sinh lại khớp từng byte với file trong repo.
 
+Chạy toàn bộ kiểm thử CPU bằng `python run_tests.py` sau khi cài dependencies. Test engine tải tokenizer Qwen3 từ Hugging Face nếu chưa có trong cache, nên lần đầu cần mạng. PoT v2 dùng giới hạn bộ nhớ POSIX trên Linux; Windows không có giới hạn này, vì vậy chỉ chạy mã sinh ra trong môi trường tin cậy.
+
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
