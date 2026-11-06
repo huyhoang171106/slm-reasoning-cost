@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parent
 TESTS = (
     "experiments/v2/test_common.py",
     "experiments/v3/test_grader_v3.py",
+    "experiments/v3/test_performance_v3.py",
     "experiments/v3/test_engine_mock.py",
 )
 

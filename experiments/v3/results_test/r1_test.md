@@ -7,6 +7,15 @@
 | nowait | 83.4 (80.8–86.0) | -1.1 [-3.2, +1.0] | +32/−41 | 0.698 | no | 2368 | 0.74 | 0.67 | 6.8 | 0.00 | 0 |
 | ours:A | 83.6 (81.0–86.2) | -0.9 [-3.0, +1.2] | +31/−38 | 0.698 | no | 1901 | 0.59 | 0.63 | 4.5 | 4.40 | 0 |
 
+| Method | p50 item latency (s) | Throughput (tokens/s) |
+|---|---|---|
+| vanilla | 226.7 | 786.5 |
+| deer | 78.0 | 680.3 |
+| nowait | 135.2 | 875.1 |
+| ours:A | 79.8 | 737.2 |
+
+Latency is the median per-item elapsed time, including time queued during continuous batching. Throughput is total generated tokens (including probes) divided by the sum of chunk wall times (the maximum shard wall per chunk).
+
 | Method | GSM8K acc / tok | MATH-500 acc / tok |
 |---|---|---|
 | vanilla | 86.0 / 2014 | 83.6 / 3907 |
