@@ -71,7 +71,7 @@ experiments/v3/           code v3 (xem experiments/v3/README.md), data/, results
 ```
 
 ## Tái lập
-Chỉ cần CPU để phân tích output thô. Các báo cáo ban đầu đã được kiểm tra sinh lại từ dữ liệu trong repo; kết quả có thể phụ thuộc phiên bản thư viện. `requirements.txt` chỉ khóa `math-verify`, không phải lockfile đầy đủ.
+Chỉ cần CPU để phân tích output thô. Các báo cáo ban đầu đã được kiểm tra sinh lại từ dữ liệu trong repo; kết quả có thể phụ thuộc phiên bản thư viện. `requirements.txt` chỉ khóa `math-verify`. Snapshot `requirements-linux-tested.txt` ghi lại các phiên bản đã dùng để chạy test và sinh lại báo cáo R1 trên Ubuntu 22.04, Python 3.10.12; không có hash và không khóa phiên bản tokenizer từ Hugging Face.
 
 Các lệnh bên dưới dành cho Linux. Chạy toàn bộ kiểm thử CPU bằng `python run_tests.py` sau khi cài dependencies. Test engine tải tokenizer Qwen3 từ Hugging Face nếu chưa có trong cache, nên lần đầu cần mạng; tái tạo các bảng từ output thô không cần tải mô hình. PoT v2 dùng giới hạn bộ nhớ POSIX trên Linux; Windows không có giới hạn này, vì vậy chỉ chạy mã sinh ra trong môi trường tin cậy. Trên Windows với Python 3.14, test grader v3 chưa chạy được do xử lý multiprocessing của thư viện chấm toán; dùng Linux để phân tích v3.
 
