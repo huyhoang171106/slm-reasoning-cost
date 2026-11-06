@@ -13,7 +13,7 @@ import argparse, json, os, sys, time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (prompt_direct, prompt_cot, prompt_pot, prompt_reflect, extract, run_pot)
+from common import (prompt_direct, prompt_cot, prompt_pot, prompt_reflect, extract, run_pot, require_trusted_pot)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="debug: only first N items of the shard")
     ap.add_argument("--max_model_len", type=int, default=3072)
     args = ap.parse_args()
+    require_trusted_pot()  # Fail before allocating a GPU or generating any code.
 
     os.makedirs(args.out, exist_ok=True)
     tasks = [json.loads(l) for l in open(args.tasks)]

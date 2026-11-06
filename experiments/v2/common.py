@@ -134,7 +134,7 @@ def answer_key(ans):
         return ans
     return round(float(ans), 4)
 
-# ----------------------------------------------------------------------------- PoT sandbox
+# ----------------------------------------------------------------------------- PoT execution (not a sandbox)
 CODE_RE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
 
 _RUNNER = r'''
@@ -175,10 +175,11 @@ def extract_code(text):
 
 
 def run_pot(text, timeout=5.0):
-    """Execute generated code in a separate, isolated interpreter. Returns (value or None, status)."""
+    """Execute trusted code locally; a subprocess is not a security sandbox."""
     code = extract_code(text)
     if code is None:
         return None, "no_code"
+    require_trusted_pot()
     try:
         p = subprocess.run([sys.executable, "-I", "-c", _RUNNER], input=code, capture_output=True,
                            text=True, timeout=timeout)
@@ -197,3 +198,9 @@ def run_pot(text, timeout=5.0):
     if nums:
         v = to_float(nums[-1])
     return (v, "ok_stdout") if v is not None else (None, "no_output")
+
+
+def require_trusted_pot():
+    if os.environ.get("SLM_POT_TRUSTED_LOCAL") != "1":
+        raise RuntimeError("PoT executes arbitrary code with local permissions; use an isolated environment "
+                           "and explicitly set SLM_POT_TRUSTED_LOCAL=1 to enable it")

@@ -75,6 +75,8 @@ Chỉ cần CPU để phân tích output thô. Các báo cáo ban đầu đã đ
 
 Các lệnh bên dưới dành cho Linux. Chạy toàn bộ kiểm thử CPU bằng `python run_tests.py` sau khi cài dependencies. Test engine tải tokenizer Qwen3 từ Hugging Face nếu chưa có trong cache, nên lần đầu cần mạng; tái tạo các bảng từ output thô không cần tải mô hình. PoT v2 dùng giới hạn bộ nhớ POSIX trên Linux; Windows không có giới hạn này, vì vậy chỉ chạy mã sinh ra trong môi trường tin cậy. Trên Windows với Python 3.14, test grader v3 chưa chạy được do xử lý multiprocessing của thư viện chấm toán; dùng Linux để phân tích v3.
 
+**Chạy lại PoT v2:** subprocess Python không phải sandbox: mã có thể đọc/ghi file và truy cập mạng với quyền của tiến trình. Mặc định việc thực thi bị chặn. Chỉ chạy trong VM hoặc môi trường cô lập, dùng tài khoản không có dữ liệu/credential nhạy cảm và tắt mạng; sau khi tự thiết lập môi trường đó, đặt `SLM_POT_TRUSTED_LOCAL=1` để bật. Với notebook v2, đặt biến môi trường này trong một cell trước cell đầu tiên. Việc phân tích output thô không cần bật PoT.
+
 ```bash
 python -m venv .venv && . .venv/bin/activate
 python -m pip install --upgrade pip
