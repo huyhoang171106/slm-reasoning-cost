@@ -71,13 +71,15 @@ experiments/v3/           code v3 (xem experiments/v3/README.md), data/, results
 ```
 
 ## Tái lập
-Chỉ cần CPU để tái lập toàn bộ bảng từ output thô. Đã kiểm tra: báo cáo sinh lại khớp từng byte với file trong repo.
+Chỉ cần CPU để phân tích output thô. Các báo cáo ban đầu đã được kiểm tra sinh lại từ dữ liệu trong repo; kết quả có thể phụ thuộc phiên bản thư viện. `requirements.txt` chỉ khóa `math-verify`, không phải lockfile đầy đủ.
 
-Chạy toàn bộ kiểm thử CPU bằng `python run_tests.py` sau khi cài dependencies. Test engine tải tokenizer Qwen3 từ Hugging Face nếu chưa có trong cache, nên lần đầu cần mạng. PoT v2 dùng giới hạn bộ nhớ POSIX trên Linux; Windows không có giới hạn này, vì vậy chỉ chạy mã sinh ra trong môi trường tin cậy.
+Các lệnh bên dưới dành cho Linux. Chạy toàn bộ kiểm thử CPU bằng `python run_tests.py` sau khi cài dependencies. Test engine tải tokenizer Qwen3 từ Hugging Face nếu chưa có trong cache, nên lần đầu cần mạng; tái tạo các bảng từ output thô không cần tải mô hình. PoT v2 dùng giới hạn bộ nhớ POSIX trên Linux; Windows không có giới hạn này, vì vậy chỉ chạy mã sinh ra trong môi trường tin cậy. Trên Windows với Python 3.14, test grader v3 chưa chạy được do xử lý multiprocessing của thư viện chấm toán; dùng Linux để phân tích v3.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+python run_tests.py
 
 # v2
 cd experiments/v2 && mkdir -p results_raw && tar xzf raw/v2_raw_outputs.tar.gz -C results_raw
