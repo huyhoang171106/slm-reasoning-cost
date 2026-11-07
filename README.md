@@ -7,7 +7,7 @@ Repo có hai giai đoạn:
 | Giai đoạn | Câu hỏi | Mô hình | Trạng thái |
 |---|---|---|---|
 | **v2** | Các phương pháp prompting / agentic (CoT, PoT, Self-Consistency, self-reflection, cascade) đổi chi phí lấy độ chính xác như thế nào? | Qwen2.5-Coder-1.5B-Instruct, SmolLM2-1.7B-Instruct | xong |
-| **v3** | Với mô hình có chế độ *thinking*, dừng sớm không cần huấn luyện (NoWait, DEER, phương pháp kết hợp của đồ án) có giảm token **và thời gian thật** mà không giảm độ chính xác không? | DeepSeek-R1-Distill-Qwen-1.5B, Qwen3-1.7B (Qwen3.5-2B chỉ thăm dò) | test R1 xong; test Qwen3 **chưa chạy** (hết quota GPU) |
+| **v3** | Với mô hình có chế độ *thinking*, dừng sớm không cần huấn luyện (NoWait, DEER, phương pháp kết hợp của đồ án) có giảm token **và thời gian thật** mà không giảm độ chính xác không? | DeepSeek-R1-Distill-Qwen-1.5B, Qwen3-1.7B (Qwen3.5-2B chỉ thăm dò) | đã test R1 và Qwen3, mỗi mô hình 800 câu |
 
 Quy tắc chung:
 - Chỉ dùng dữ liệu chính thức.
@@ -47,6 +47,19 @@ Nguồn: `reports/v3_test_results.md`. Thời gian thật đo bằng vLLM, 2×T4
 - **Chưa đạt tiêu chí "không giảm độ chính xác":** không phương pháp nào đạt tiêu chí đã đăng ký trước. Tiêu chí yêu cầu cận dưới CI ≥ −2 điểm.
 - **Token không phản ánh đúng tốc độ:** DEER dùng ít token hơn NoWait (0.63× so với 0.74×) nhưng chậm hơn khi chạy thật (0.73× so với 0.67×). Lý do là các lần probe tốn thời gian trong continuous batching, nên chỉ số token phóng đại mức tăng tốc của các phương pháp dựa trên probe.
 
+### v3 trên Qwen3-1.7B (MATH-500 + GSM8K-300, n = 800)
+
+| Phương pháp | Acc % | Δ so với vanilla (95% CI) | Token | Thời gian thật |
+|---|---|---|---|---|
+| vanilla | 84.5 | – | 1.00× | 1.00× |
+| NoWait | 85.8 | +1.2 [−0.5, +3.0] | 0.86× | 0.81× |
+| DEER | 86.5 | +2.0 [−0.1, +4.1] | 0.57× | 1.03× |
+| **ours:D** (chọn trên dev) | 85.6 | +1.1 [−1.2, +3.4] | **0.53×** | **0.71×** |
+
+- Cả ba phương pháp đạt tiêu chí phi kém hơn đã đăng ký trước (cận dưới CI ≥ −2 điểm). Chưa có bằng chứng cho thấy phương pháp nào cải thiện độ chính xác so với vanilla sau hiệu chỉnh Holm.
+- ours:D giảm khoảng 47% token và 29% tổng thời gian, nhanh nhất khi gộp ba phần test. Riêng MATH-A, NoWait nhanh hơn ours:D.
+- Xem [kết quả theo bộ đề và nguồn dữ liệu](reports/v3_test_results.md).
+
 Kết quả dev, n = 300 (`reports/v3_dev_results.md`):
 - **Qwen3-1.7B**, sau khi sửa DEER theo đúng code gốc (xem phần trung thực): DEER −0.3 điểm với 0.58× token; ours:D (cấu hình được chọn) −0.3 điểm với 0.55× token.
 - **Qwen3.5-2B:** vanilla chạm budget ở 71% số bài và chỉ đạt 51.3%. Các phương pháp dựa trên probe tăng 22–26 điểm.
@@ -58,7 +71,7 @@ Kết quả dev, n = 300 (`reports/v3_dev_results.md`):
   - Cả số trước và sau khi sửa đều được báo cáo.
 - **Ngân sách token:** thinking 8192 và kết luận 512 token. Mức này thấp hơn 16k của bài DEER, nên số tuyệt đối không so trực tiếp được. Các bài chạm budget thường mất đáp án vì kết luận bị cắt.
 - **Phiên Kaggle:** thời gian thật được so trong cùng một phiên ở test. Ở dev, một số method chạy ở các phiên khác nhau.
-- **Phạm vi test:** bỏ ARC-Challenge vì thiếu thời gian GPU. Test Qwen3 chưa chạy.
+- **Phạm vi test:** test R1 và Qwen3 trên MATH-500 và GSM8K-300. ARC-Challenge được bỏ vì thiếu thời gian GPU.
 - **Grader:** sửa 2 lỗi chấm sai (đáp án bọc `\text{}`, câu MATH trắc nghiệm trả lời bằng chữ cái). Đã kiểm tra: gold tự chấm đúng 2875/2875.
 
 ## Cấu trúc repo
@@ -67,7 +80,7 @@ data/                     GSM8K test, SVAMP (nguồn cho experiments/v2/build_ta
 docs/                     preregistration_v3.md (thiết kế + luật chọn + amendment), plan_v2.md, plan_v3.md (nhật ký kiểm chứng)
 reports/                  v3_dev_results.md, v3_test_results.md
 experiments/v2/           code v2, data/tasks_v2.jsonl, results/ (báo cáo + hình), raw/v2_raw_outputs.tar.gz
-experiments/v3/           code v3 (xem experiments/v3/README.md), data/, results_*/, raw/v3_raw_outputs.tar.gz
+experiments/v3/           code v3 (xem experiments/v3/README.md), data/, results_*/, raw/ (output thô)
 ```
 
 ## Tái lập
@@ -93,6 +106,10 @@ python test_grader_v3.py && python test_engine_mock.py
 python analyze_v3.py kaggle_out/dev2/results_v3 data/dev_v3.jsonl --select-dev --out results_dev
 python analyze_v3.py kaggle_out/devfix_merged data/dev_v3.jsonl --select-dev --out results_devfix
 python report_test_v3.py kaggle_out/test-r1/results_v3 DeepSeek-R1-Distill-Qwen-1.5B --out results_test/r1_test.md
+mkdir -p kaggle_out/test-qwen3-pooled
+tar xzf raw/v3_qwen3_test_ag.tar.gz -C kaggle_out/test-qwen3-pooled
+tar xzf raw/v3_qwen3_test_b.tar.gz -C kaggle_out/test-qwen3-pooled
+python report_test_v3.py kaggle_out/test-qwen3-pooled/results_v3 Qwen3-1.7B --out results_test/qwen3_test.md
 ```
 
 Chạy lại trên GPU: notebook Kaggle được sinh bởi `experiments/v2/build_kaggle_notebook.py` và `experiments/v3/build_kaggle_v3.py`, dùng vLLM 0.28.0 trên 2×T4. Ước tính chi phí GPU ghi trong `experiments/v3/README.md`.

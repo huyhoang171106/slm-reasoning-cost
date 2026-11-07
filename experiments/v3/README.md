@@ -37,7 +37,8 @@ All methods share a thinking budget of 8192 tokens with budget forcing and a con
 | `analyze_v3.py` | dev analysis plus the pre-registered selection rule |
 | `report_test_v3.py` | test report: pooled, Holm, non-inferiority margin 2 pt, wall-clock ratio summed over chunks |
 | `results_dev/`, `results_devfix/`, `results_test/` | analysis outputs (tracked) |
-| `raw/v3_raw_outputs.tar.gz` | every per-item output (`*.jsonl.gz`), plus `timings.jsonl` and `driver.log` |
+| `raw/v3_qwen3_test_ag.tar.gz`, `raw/v3_qwen3_test_b.tar.gz` | original Qwen3 test archives from both Kaggle notebooks |
+| `raw/v3_raw_outputs.tar.gz` | earlier per-item outputs (`*.jsonl.gz`), plus `timings.jsonl` and `driver.log` |
 
 ## Reproduce the analysis (CPU only)
 Use Linux and install the root `requirements.txt` first. For the Ubuntu 22.04 / Python 3.10.12 environment used for the CPU tests and R1 report, install `requirements-linux-tested.txt` instead. This version snapshot has no hashes and does not pin the Hugging Face tokenizer revision. The full test suite (`python ../../run_tests.py` from this directory) needs network access on the first run to fetch the Qwen3 tokenizer; analysis of the included raw outputs does not. Record `python --version` and `pip freeze` alongside independently reproduced results. On Windows with Python 3.14, the grader test currently fails in math-verify's multiprocessing; use Linux for v3 grading.
@@ -49,6 +50,10 @@ python test_grader_v3.py && python test_engine_mock.py
 python analyze_v3.py kaggle_out/dev2/results_v3 data/dev_v3.jsonl --select-dev --out results_dev
 python analyze_v3.py kaggle_out/devfix_merged data/dev_v3.jsonl --select-dev --out results_devfix
 python report_test_v3.py kaggle_out/test-r1/results_v3 DeepSeek-R1-Distill-Qwen-1.5B --out results_test/r1_test.md
+mkdir -p kaggle_out/test-qwen3-pooled
+tar xzf raw/v3_qwen3_test_ag.tar.gz -C kaggle_out/test-qwen3-pooled
+tar xzf raw/v3_qwen3_test_b.tar.gz -C kaggle_out/test-qwen3-pooled
+python report_test_v3.py kaggle_out/test-qwen3-pooled/results_v3 Qwen3-1.7B --out results_test/qwen3_test.md
 ```
 `devfix_merged` combines the Qwen3 vanilla and nowait runs from dev2 with the deer/ours re-run from `qwen3-devfix` (see Amendment 1).
 
