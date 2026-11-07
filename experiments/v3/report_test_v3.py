@@ -30,7 +30,8 @@ for job in jobs:
     for f in glob.glob(os.path.join(job, "shard*", "*.jsonl.gz")):
         for l in gzip.open(f, "rt"):
             r = json.loads(l)
-            assert r["id"] not in recs[r["method"]], f"duplicate {r['id']} {r['method']}"
+            if r["id"] in recs[r["method"]]:
+                raise ValueError(f"duplicate {r['id']} {r['method']}")
             recs[r["method"]][r["id"]] = r
     for tf in glob.glob(os.path.join(job, "shard*", "timings.jsonl")):
         shard = os.path.basename(os.path.dirname(tf))
@@ -45,10 +46,21 @@ ids = sorted(tasks)
 methods = ["vanilla"] + sorted(m for m in recs if m != "vanilla")
 if not {"vanilla", "deer", "nowait"} <= recs.keys() or len([m for m in recs if m.startswith("ours:")]) != 1 or len(recs) != 4:
     raise ValueError(f"expected vanilla, deer, nowait and one ours configuration; got {sorted(recs)}")
-walls = validate_test_walls(shard_walls, methods)
+# Test configurations selected on dev under the pre-registered rule.
+selected_methods = {"Qwen3-1.7B": "ours:D", "DeepSeek-R1-Distill-Qwen-1.5B": "ours:A"}
+selected = selected_methods.get(a.model)
+if selected is not None and selected not in recs:
+    raise ValueError(f"{a.model}: expected {selected}; got {sorted(recs)}")
+
 for m in methods:
-    miss = [i for i in ids if i not in recs[m]]
-    assert not miss, f"{m}: {len(miss)} missing ids (e.g. {miss[:3]})"
+    missing = sorted(tasks.keys() - recs[m].keys())
+    unexpected = sorted(recs[m].keys() - tasks.keys())
+    if missing or unexpected:
+        raise ValueError(
+            f"{m}: {len(missing)} missing IDs (e.g. {missing[:3]}), "
+            f"{len(unexpected)} unexpected IDs (e.g. {unexpected[:3]})"
+        )
+walls = validate_test_walls(shard_walls, methods)
 C = {m: {i: int(is_correct(tasks[i], recs[m][i]["answer"])) for i in ids} for m in methods}
 tok = lambda m, i: recs[m][i]["gen_tokens"] + recs[m][i]["probe_tokens"]
 
