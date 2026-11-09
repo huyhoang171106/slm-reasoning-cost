@@ -7,7 +7,8 @@ Repo có hai giai đoạn:
 | Giai đoạn | Câu hỏi | Mô hình | Trạng thái |
 |---|---|---|---|
 | **v2** | Các phương pháp prompting / agentic (CoT, PoT, Self-Consistency, self-reflection, cascade) đổi chi phí lấy độ chính xác như thế nào? | Qwen2.5-Coder-1.5B-Instruct, SmolLM2-1.7B-Instruct | xong |
-| **v3** | Với mô hình có chế độ *thinking*, dừng sớm không cần huấn luyện (NoWait, DEER, phương pháp kết hợp của đồ án) có giảm token **và thời gian thật** mà không giảm độ chính xác không? | DeepSeek-R1-Distill-Qwen-1.5B, Qwen3-1.7B (Qwen3.5-2B chỉ thăm dò) | đã test R1 và Qwen3, mỗi mô hình 800 câu |
+| **v3** | Với mô hình có chế độ *thinking*, dừng sớm không cần huấn luyện (NoWait, DEER, phương pháp kết hợp của đồ án) có giảm token **và thời gian thật** mà không giảm độ chính xác không? | DeepSeek-R1-Distill-Qwen-1.5B, Qwen3-1.7B (Qwen3.5-2B chỉ thăm dò) | đã test R1 và Qwen3 (800 câu) + phân tích sâu |
+| **v4** | Cơ chế dừng sớm suy luận (`ours`) có chuyển giao hiệu quả vào **Multi-turn Code-Interpreter Reasoning Agent** (ReAct / Python tool, 1–4 lượt) để giảm token và wall-clock thực tế trên vLLM không? | Qwen3-1.7B, DeepSeek-R1-Distill-Qwen-1.5B | đã pre-register, code + mock test xong, sẵn sàng chạy GPU (200 câu) |
 
 Quy tắc chung:
 - Chỉ dùng dữ liệu chính thức.
@@ -58,7 +59,7 @@ Nguồn: `reports/v3_test_results.md`. Thời gian thật đo bằng vLLM, 2×T4
 
 - Cả ba phương pháp đạt tiêu chí phi kém hơn đã đăng ký trước (cận dưới CI ≥ −2 điểm). Chưa có bằng chứng cho thấy phương pháp nào cải thiện độ chính xác so với vanilla sau hiệu chỉnh Holm.
 - ours:D giảm khoảng 47% token và 29% tổng thời gian, nhanh nhất khi gộp ba phần test. Riêng MATH-A, NoWait nhanh hơn ours:D.
-- Xem [kết quả theo bộ đề và nguồn dữ liệu](reports/v3_test_results.md).
+- Xem [kết quả theo bộ đề và nguồn dữ liệu](reports/v3_test_results.md) và [phân tích sâu theo độ khó MATH Level 1–5, lỗi W/L và nút thắt hệ thống vLLM](reports/v3_deep_analysis.md).
 
 Kết quả dev, n = 300 (`reports/v3_dev_results.md`):
 - **Qwen3-1.7B**, sau khi sửa DEER theo đúng code gốc (xem phần trung thực): DEER −0.3 điểm với 0.58× token; ours:D (cấu hình được chọn) −0.3 điểm với 0.55× token.
@@ -77,10 +78,11 @@ Kết quả dev, n = 300 (`reports/v3_dev_results.md`):
 ## Cấu trúc repo
 ```
 data/                     GSM8K test, SVAMP (nguồn cho experiments/v2/build_tasks.py)
-docs/                     preregistration_v3.md (thiết kế + luật chọn + amendment), plan_v2.md, plan_v3.md (nhật ký kiểm chứng)
-reports/                  v3_dev_results.md, v3_test_results.md
+docs/                     preregistration_v3.md, preregistration_v4.md, plan_v2.md, plan_v3.md
+reports/                  v3_dev_results.md, v3_test_results.md, v3_deep_analysis.md, figures/
 experiments/v2/           code v2, data/tasks_v2.jsonl, results/ (báo cáo + hình), raw/v2_raw_outputs.tar.gz
-experiments/v3/           code v3 (xem experiments/v3/README.md), data/, results_*/, raw/ (output thô)
+experiments/v3/           code v3 (xem experiments/v3/README.md), deep_analysis_v3.py, data/, results_*/, raw/
+experiments/v4/           Multi-turn Code-Interpreter Reasoning Agent (xem experiments/v4/README.md)
 ```
 
 ## Tái lập

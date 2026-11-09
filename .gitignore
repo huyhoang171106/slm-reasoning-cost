@@ -12,6 +12,8 @@ experiments/v2/results_raw/
 experiments/v3/kaggle_out/
 experiments/v3/kaggle/
 experiments/v2/kaggle/
+experiments/v4/kaggle_out/
+experiments/v4/kaggle/
 unsloth_compiled_cache/
 
 # credentials

@@ -1,0 +1,4302 @@
+{
+ "r1": {
+  "model": "DeepSeek-R1-Distill-Qwen-1.5B",
+  "ours_method": "ours:A",
+  "verification": {
+   "vanilla": {
+    "local_acc": 84.5,
+    "official_acc": 84.5,
+    "abs_diff": 0.0
+   },
+   "deer": {
+    "local_acc": 82.875,
+    "official_acc": 82.875,
+    "abs_diff": 0.0
+   },
+   "nowait": {
+    "local_acc": 83.375,
+    "official_acc": 83.375,
+    "abs_diff": 0.0
+   },
+   "ours:A": {
+    "local_acc": 83.625,
+    "official_acc": 83.625,
+    "abs_diff": 0.0
+   }
+  },
+  "official_summary": {
+   "vanilla": {
+    "acc": 84.5,
+    "tok": 3197.0,
+    "tok_ratio": 1.0,
+    "wall_ratio": 1.0,
+    "budget": 12.4,
+    "probes": 0.0
+   },
+   "deer": {
+    "acc": 82.88,
+    "tok": 2010.0,
+    "tok_ratio": 0.629,
+    "wall_ratio": 0.727,
+    "budget": 6.1,
+    "probes": 6.75
+   },
+   "nowait": {
+    "acc": 83.38,
+    "tok": 2368.0,
+    "tok_ratio": 0.741,
+    "wall_ratio": 0.666,
+    "budget": 6.8,
+    "probes": 0.0
+   },
+   "ours:A": {
+    "acc": 83.62,
+    "tok": 1901.0,
+    "tok_ratio": 0.595,
+    "wall_ratio": 0.634,
+    "budget": 4.5,
+    "probes": 4.4
+   }
+  },
+  "by_level": {
+   "1": {
+    "n": 43,
+    "vanilla": {
+     "acc": 93.02,
+     "mean_tok": 2501.6,
+     "tok_ratio": 1.0,
+     "budget_pct": 4.7,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 90.7,
+     "mean_tok": 1384.8,
+     "tok_ratio": 0.554,
+     "budget_pct": 0.0,
+     "mean_probes": 3.93,
+     "delta_vs_vanilla": -2.33,
+     "delta_ci": [
+      -6.98,
+      0.0
+     ]
+    },
+    "nowait": {
+     "acc": 90.7,
+     "mean_tok": 1694.1,
+     "tok_ratio": 0.677,
+     "budget_pct": 2.3,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": -2.33,
+     "delta_ci": [
+      -6.98,
+      0.0
+     ]
+    },
+    "ours:A": {
+     "acc": 90.7,
+     "mean_tok": 1297.1,
+     "tok_ratio": 0.519,
+     "budget_pct": 0.0,
+     "mean_probes": 2.65,
+     "delta_vs_vanilla": -2.33,
+     "delta_ci": [
+      -6.98,
+      0.0
+     ]
+    }
+   },
+   "2": {
+    "n": 90,
+    "vanilla": {
+     "acc": 91.11,
+     "mean_tok": 2684.3,
+     "tok_ratio": 1.0,
+     "budget_pct": 3.3,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 90.0,
+     "mean_tok": 1494.7,
+     "tok_ratio": 0.557,
+     "budget_pct": 3.3,
+     "mean_probes": 4.16,
+     "delta_vs_vanilla": -1.11,
+     "delta_ci": [
+      -6.67,
+      4.44
+     ]
+    },
+    "nowait": {
+     "acc": 92.22,
+     "mean_tok": 1943.7,
+     "tok_ratio": 0.724,
+     "budget_pct": 1.1,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 1.11,
+     "delta_ci": [
+      -4.44,
+      6.67
+     ]
+    },
+    "ours:A": {
+     "acc": 94.44,
+     "mean_tok": 1326.1,
+     "tok_ratio": 0.494,
+     "budget_pct": 0.0,
+     "mean_probes": 2.46,
+     "delta_vs_vanilla": 3.33,
+     "delta_ci": [
+      -1.11,
+      8.89
+     ]
+    }
+   },
+   "3": {
+    "n": 105,
+    "vanilla": {
+     "acc": 96.19,
+     "mean_tok": 3137.5,
+     "tok_ratio": 1.0,
+     "budget_pct": 9.5,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 89.52,
+     "mean_tok": 2260.5,
+     "tok_ratio": 0.72,
+     "budget_pct": 7.6,
+     "mean_probes": 7.62,
+     "delta_vs_vanilla": -6.67,
+     "delta_ci": [
+      -12.38,
+      -1.9
+     ]
+    },
+    "nowait": {
+     "acc": 90.48,
+     "mean_tok": 2392.5,
+     "tok_ratio": 0.763,
+     "budget_pct": 4.8,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": -5.71,
+     "delta_ci": [
+      -11.43,
+      -0.95
+     ]
+    },
+    "ours:A": {
+     "acc": 93.33,
+     "mean_tok": 1976.0,
+     "tok_ratio": 0.63,
+     "budget_pct": 3.8,
+     "mean_probes": 4.56,
+     "delta_vs_vanilla": -2.86,
+     "delta_ci": [
+      -7.62,
+      1.9
+     ]
+    }
+   },
+   "4": {
+    "n": 128,
+    "vanilla": {
+     "acc": 82.81,
+     "mean_tok": 4109.2,
+     "tok_ratio": 1.0,
+     "budget_pct": 18.0,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 77.34,
+     "mean_tok": 2697.4,
+     "tok_ratio": 0.656,
+     "budget_pct": 7.8,
+     "mean_probes": 9.11,
+     "delta_vs_vanilla": -5.47,
+     "delta_ci": [
+      -12.5,
+      0.78
+     ]
+    },
+    "nowait": {
+     "acc": 84.38,
+     "mean_tok": 3339.3,
+     "tok_ratio": 0.813,
+     "budget_pct": 9.4,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 1.56,
+     "delta_ci": [
+      -3.12,
+      6.25
+     ]
+    },
+    "ours:A": {
+     "acc": 80.47,
+     "mean_tok": 2553.9,
+     "tok_ratio": 0.622,
+     "budget_pct": 6.2,
+     "mean_probes": 5.27,
+     "delta_vs_vanilla": -2.34,
+     "delta_ci": [
+      -9.38,
+      3.91
+     ]
+    }
+   },
+   "5": {
+    "n": 134,
+    "vanilla": {
+     "acc": 66.42,
+     "mean_tok": 5589.2,
+     "tok_ratio": 1.0,
+     "budget_pct": 37.3,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 65.67,
+     "mean_tok": 4186.8,
+     "tok_ratio": 0.749,
+     "budget_pct": 20.1,
+     "mean_probes": 15.84,
+     "delta_vs_vanilla": -0.75,
+     "delta_ci": [
+      -8.21,
+      6.72
+     ]
+    },
+    "nowait": {
+     "acc": 63.43,
+     "mean_tok": 4569.8,
+     "tok_ratio": 0.818,
+     "budget_pct": 25.4,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": -2.99,
+     "delta_ci": [
+      -10.45,
+      3.73
+     ]
+    },
+    "ours:A": {
+     "acc": 61.94,
+     "mean_tok": 4031.0,
+     "tok_ratio": 0.721,
+     "budget_pct": 17.2,
+     "mean_probes": 10.13,
+     "delta_vs_vanilla": -4.48,
+     "delta_ci": [
+      -11.19,
+      2.99
+     ]
+    }
+   }
+  },
+  "by_subject": {
+   "Algebra": {
+    "n": 124,
+    "vanilla": {
+     "acc": 99.19,
+     "mean_tok": 2681.3
+    },
+    "deer": {
+     "acc": 94.35,
+     "mean_tok": 1573.5
+    },
+    "nowait": {
+     "acc": 96.77,
+     "mean_tok": 1833.7
+    },
+    "ours:A": {
+     "acc": 94.35,
+     "mean_tok": 1546.9
+    }
+   },
+   "Counting & Probability": {
+    "n": 38,
+    "vanilla": {
+     "acc": 73.68,
+     "mean_tok": 4820.2
+    },
+    "deer": {
+     "acc": 86.84,
+     "mean_tok": 3013.1
+    },
+    "nowait": {
+     "acc": 78.95,
+     "mean_tok": 3541.5
+    },
+    "ours:A": {
+     "acc": 81.58,
+     "mean_tok": 2580.7
+    }
+   },
+   "Geometry": {
+    "n": 41,
+    "vanilla": {
+     "acc": 70.73,
+     "mean_tok": 4989.6
+    },
+    "deer": {
+     "acc": 65.85,
+     "mean_tok": 3858.2
+    },
+    "nowait": {
+     "acc": 60.98,
+     "mean_tok": 4282.0
+    },
+    "ours:A": {
+     "acc": 63.41,
+     "mean_tok": 3539.9
+    }
+   },
+   "Intermediate Algebra": {
+    "n": 97,
+    "vanilla": {
+     "acc": 69.07,
+     "mean_tok": 5654.4
+    },
+    "deer": {
+     "acc": 63.92,
+     "mean_tok": 4314.5
+    },
+    "nowait": {
+     "acc": 64.95,
+     "mean_tok": 4646.3
+    },
+    "ours:A": {
+     "acc": 68.04,
+     "mean_tok": 3941.3
+    }
+   },
+   "Number Theory": {
+    "n": 62,
+    "vanilla": {
+     "acc": 95.16,
+     "mean_tok": 3078.1
+    },
+    "deer": {
+     "acc": 85.48,
+     "mean_tok": 1445.6
+    },
+    "nowait": {
+     "acc": 91.94,
+     "mean_tok": 2514.8
+    },
+    "ours:A": {
+     "acc": 88.71,
+     "mean_tok": 1463.3
+    }
+   },
+   "Prealgebra": {
+    "n": 82,
+    "vanilla": {
+     "acc": 86.59,
+     "mean_tok": 2975.7
+    },
+    "deer": {
+     "acc": 84.15,
+     "mean_tok": 1773.5
+    },
+    "nowait": {
+     "acc": 86.59,
+     "mean_tok": 2231.8
+    },
+    "ours:A": {
+     "acc": 82.93,
+     "mean_tok": 1726.0
+    }
+   },
+   "Precalculus": {
+    "n": 56,
+    "vanilla": {
+     "acc": 73.21,
+     "mean_tok": 4463.8
+    },
+    "deer": {
+     "acc": 71.43,
+     "mean_tok": 3863.9
+    },
+    "nowait": {
+     "acc": 78.57,
+     "mean_tok": 3779.1
+    },
+    "ours:A": {
+     "acc": 80.36,
+     "mean_tok": 3572.8
+    }
+   }
+  },
+  "exit_cond": {
+   "vanilla": {
+    "budget": {
+     "n": 99,
+     "pct": 12.4,
+     "acc": 28.3,
+     "mean_tok": 8556.0,
+     "mean_probes": 0.0
+    },
+    "think_end": {
+     "n": 701,
+     "pct": 87.6,
+     "acc": 92.4,
+     "mean_tok": 2440.0,
+     "mean_probes": 0.0
+    }
+   },
+   "deer": {
+    "budget": {
+     "n": 49,
+     "pct": 6.1,
+     "acc": 20.4,
+     "mean_tok": 9734.0,
+     "mean_probes": 46.35
+    },
+    "probe_conf": {
+     "n": 629,
+     "pct": 78.6,
+     "acc": 86.0,
+     "mean_tok": 1306.0,
+     "mean_probes": 3.68
+    },
+    "think_end": {
+     "n": 122,
+     "pct": 15.2,
+     "acc": 91.8,
+     "mean_tok": 2538.0,
+     "mean_probes": 6.7
+    }
+   },
+   "nowait": {
+    "budget": {
+     "n": 54,
+     "pct": 6.8,
+     "acc": 11.1,
+     "mean_tok": 8559.0,
+     "mean_probes": 0.0
+    },
+    "think_end": {
+     "n": 746,
+     "pct": 93.2,
+     "acc": 88.6,
+     "mean_tok": 1920.0,
+     "mean_probes": 0.0
+    }
+   },
+   "ours:A": {
+    "budget": {
+     "n": 36,
+     "pct": 4.5,
+     "acc": 5.6,
+     "mean_tok": 9241.0,
+     "mean_probes": 26.97
+    },
+    "probe_conf": {
+     "n": 632,
+     "pct": 79.0,
+     "acc": 86.4,
+     "mean_tok": 1343.0,
+     "mean_probes": 3.02
+    },
+    "think_end": {
+     "n": 132,
+     "pct": 16.5,
+     "acc": 91.7,
+     "mean_tok": 2567.0,
+     "mean_probes": 4.87
+    }
+   }
+  },
+  "wl_analysis": {
+   "ours:A": {
+    "wins": 31,
+    "losses": 38,
+    "categories": {
+     "budget_rescue": 22,
+     "early_exit_avoided_overthink": 8,
+     "premature_probe_exit": 22,
+     "normal_sampling_flip": 6,
+     "method_budget_loss": 10,
+     "other_win": 1
+    },
+    "by_dataset": {
+     "GSM8K": {
+      "W": 8,
+      "L": 5
+     },
+     "MATH-500": {
+      "L": 33,
+      "W": 23
+     }
+    },
+    "by_math_level": {
+     "1": {
+      "W": 0,
+      "L": 1
+     },
+     "2": {
+      "W": 4,
+      "L": 1
+     },
+     "3": {
+      "W": 2,
+      "L": 5
+     },
+     "4": {
+      "W": 8,
+      "L": 11
+     },
+     "5": {
+      "W": 9,
+      "L": 15
+     }
+    },
+    "premature_probe_loss_median_think_tok": 1293.0,
+    "win_from_vanilla_budget_pct": 71.0
+   },
+   "deer": {
+    "wins": 32,
+    "losses": 45,
+    "categories": {
+     "early_exit_avoided_overthink": 10,
+     "budget_rescue": 17,
+     "premature_probe_exit": 28,
+     "normal_sampling_flip": 8,
+     "other_win": 5,
+     "method_budget_loss": 9
+    },
+    "by_dataset": {
+     "GSM8K": {
+      "W": 9,
+      "L": 5
+     },
+     "MATH-500": {
+      "L": 40,
+      "W": 23
+     }
+    },
+    "by_math_level": {
+     "1": {
+      "W": 0,
+      "L": 1
+     },
+     "2": {
+      "W": 3,
+      "L": 4
+     },
+     "3": {
+      "W": 1,
+      "L": 8
+     },
+     "4": {
+      "W": 6,
+      "L": 13
+     },
+     "5": {
+      "W": 13,
+      "L": 14
+     }
+    },
+    "premature_probe_loss_median_think_tok": 1816.0,
+    "win_from_vanilla_budget_pct": 68.8
+   },
+   "nowait": {
+    "wins": 32,
+    "losses": 41,
+    "categories": {
+     "other_win": 14,
+     "normal_sampling_flip": 25,
+     "budget_rescue": 18,
+     "method_budget_loss": 16
+    },
+    "by_dataset": {
+     "GSM8K": {
+      "W": 11,
+      "L": 12
+     },
+     "MATH-500": {
+      "L": 29,
+      "W": 21
+     }
+    },
+    "by_math_level": {
+     "1": {
+      "W": 0,
+      "L": 1
+     },
+     "2": {
+      "W": 4,
+      "L": 3
+     },
+     "3": {
+      "W": 1,
+      "L": 7
+     },
+     "4": {
+      "W": 6,
+      "L": 4
+     },
+     "5": {
+      "W": 10,
+      "L": 14
+     }
+    },
+    "premature_probe_loss_median_think_tok": null,
+    "win_from_vanilla_budget_pct": 59.4
+   }
+  },
+  "case_studies": {
+   "top_wins": [
+    {
+     "id": "gsm8k_official_0350",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "2640",
+     "vanilla_ans": null,
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8707,
+     "ours_ans": "2640",
+     "ours_exit": "probe_conf",
+     "ours_tok": 794,
+     "ours_probes": 2,
+     "ours_probe_hist": [
+      "320",
+      "2640"
+     ],
+     "category": "budget_rescue"
+    },
+    {
+     "id": "gsm8k_official_0599",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "69",
+     "vanilla_ans": null,
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8538,
+     "ours_ans": "69",
+     "ours_exit": "probe_conf",
+     "ours_tok": 993,
+     "ours_probes": 1,
+     "ours_probe_hist": [
+      "69"
+     ],
+     "category": "budget_rescue"
+    },
+    {
+     "id": "gsm8k_official_0460",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "2",
+     "vanilla_ans": "3",
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8382,
+     "ours_ans": "2",
+     "ours_exit": "probe_conf",
+     "ours_tok": 880,
+     "ours_probes": 1,
+     "ours_probe_hist": [
+      "4502"
+     ],
+     "category": "budget_rescue"
+    },
+    {
+     "id": "gsm8k_official_0351",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "8",
+     "vanilla_ans": null,
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8356,
+     "ours_ans": "8",
+     "ours_exit": "probe_conf",
+     "ours_tok": 1099,
+     "ours_probes": 3,
+     "ours_probe_hist": [
+      "10",
+      "8",
+      "8"
+     ],
+     "category": "budget_rescue"
+    },
+    {
+     "id": "math500_test_prealgebra_805",
+     "dataset": "MATH-500",
+     "level": 3,
+     "subject": "Prealgebra",
+     "gold": "41",
+     "vanilla_ans": "37",
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8250,
+     "ours_ans": "41",
+     "ours_exit": "probe_conf",
+     "ours_tok": 1598,
+     "ours_probes": 5,
+     "ours_probe_hist": [
+      "48",
+      "47",
+      "41",
+      "41",
+      "41"
+     ],
+     "category": "budget_rescue"
+    }
+   ],
+   "top_losses": [
+    {
+     "id": "math500_test_prealgebra_192",
+     "dataset": "MATH-500",
+     "level": 1,
+     "subject": "Prealgebra",
+     "gold": "2",
+     "vanilla_ans": "2",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 2256,
+     "ours_ans": "3",
+     "ours_exit": "probe_conf",
+     "ours_tok": 538,
+     "ours_probes": 1,
+     "ours_probe_hist": [
+      "2"
+     ],
+     "category": "premature_probe_exit"
+    },
+    {
+     "id": "gsm8k_official_1059",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "250",
+     "vanilla_ans": "250",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 2608,
+     "ours_ans": "100",
+     "ours_exit": "probe_conf",
+     "ours_tok": 562,
+     "ours_probes": 2,
+     "ours_probe_hist": [
+      "250",
+      "100"
+     ],
+     "category": "premature_probe_exit"
+    },
+    {
+     "id": "math500_test_geometry_473",
+     "dataset": "MATH-500",
+     "level": 4,
+     "subject": "Geometry",
+     "gold": "864 \\mbox{ inches}^2",
+     "vanilla_ans": "864",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 1592,
+     "ours_ans": "6",
+     "ours_exit": "probe_conf",
+     "ours_tok": 573,
+     "ours_probes": 2,
+     "ours_probe_hist": [
+      "6",
+      "6"
+     ],
+     "category": "premature_probe_exit"
+    },
+    {
+     "id": "gsm8k_official_1121",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "560",
+     "vanilla_ans": "560",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 1120,
+     "ours_ans": "280",
+     "ours_exit": "probe_conf",
+     "ours_tok": 801,
+     "ours_probes": 4,
+     "ours_probe_hist": [
+      "560",
+      "280",
+      "560",
+      "280"
+     ],
+     "category": "premature_probe_exit"
+    },
+    {
+     "id": "math500_test_algebra_1332",
+     "dataset": "MATH-500",
+     "level": 3,
+     "subject": "Algebra",
+     "gold": "9",
+     "vanilla_ans": "9",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 2084,
+     "ours_ans": "90",
+     "ours_exit": "probe_conf",
+     "ours_tok": 801,
+     "ours_probes": 1,
+     "ours_probe_hist": [
+      "90"
+     ],
+     "category": "premature_probe_exit"
+    }
+   ]
+  },
+  "sys_chunks": {
+   "GSM8K300": {
+    "vanilla": {
+     "wall_max_s": 647.0,
+     "wall_min_s": 573.7,
+     "shard_imbalance_ratio": 1.13,
+     "total_requests": 600,
+     "shards": {
+      "shard0": {
+       "n": 150,
+       "wall_s": 647.0,
+       "gen_tokens": 311602,
+       "tok_s": 481.6,
+       "requests": 300,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 127.6,
+       "p90_lat": 380.7,
+       "p95_lat": 593.7,
+       "max_lat": 647.0,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0350",
+         "lat": 647.0,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_1177",
+         "lat": 645.2,
+         "tok": 8635,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_0202",
+         "lat": 642.6,
+         "tok": 8560,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 150,
+       "wall_s": 573.7,
+       "gen_tokens": 292615,
+       "tok_s": 510.1,
+       "requests": 300,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 136.0,
+       "p90_lat": 306.7,
+       "p95_lat": 459.5,
+       "max_lat": 573.6,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0599",
+         "lat": 573.6,
+         "tok": 8538,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_0424",
+         "lat": 572.6,
+         "tok": 8499,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_0157",
+         "lat": 570.0,
+         "tok": 8426,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "deer": {
+     "wall_max_s": 311.2,
+     "wall_min_s": 233.2,
+     "shard_imbalance_ratio": 1.33,
+     "total_requests": 1860,
+     "shards": {
+      "shard0": {
+       "n": 150,
+       "wall_s": 233.2,
+       "gen_tokens": 134457,
+       "tok_s": 576.7,
+       "requests": 951,
+       "req_per_item": 6.34,
+       "mean_probes": 2.63,
+       "max_probes": 41,
+       "mean_segments": 2.71,
+       "p50_lat": 54.5,
+       "p90_lat": 82.7,
+       "p95_lat": 100.6,
+       "max_lat": 233.1,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_1177",
+         "lat": 233.1,
+         "tok": 7152,
+         "probes": 41,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_0816",
+         "lat": 198.2,
+         "tok": 5548,
+         "probes": 31,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_1140",
+         "lat": 146.7,
+         "tok": 3555,
+         "probes": 21,
+         "exit": "think_end"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 150,
+       "wall_s": 311.2,
+       "gen_tokens": 135640,
+       "tok_s": 435.9,
+       "requests": 909,
+       "req_per_item": 6.06,
+       "mean_probes": 2.51,
+       "max_probes": 51,
+       "mean_segments": 2.55,
+       "p50_lat": 56.6,
+       "p90_lat": 85.9,
+       "p95_lat": 99.3,
+       "max_lat": 311.1,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0424",
+         "lat": 311.1,
+         "tok": 9806,
+         "probes": 51,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_1224",
+         "lat": 233.8,
+         "tok": 6644,
+         "probes": 26,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_1071",
+         "lat": 153.4,
+         "tok": 3759,
+         "probes": 17,
+         "exit": "probe_conf"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "nowait": {
+     "wall_max_s": 319.0,
+     "wall_min_s": 210.5,
+     "shard_imbalance_ratio": 1.52,
+     "total_requests": 600,
+     "shards": {
+      "shard0": {
+       "n": 150,
+       "wall_s": 319.0,
+       "gen_tokens": 184408,
+       "tok_s": 578.0,
+       "requests": 300,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 85.5,
+       "p90_lat": 131.8,
+       "p95_lat": 159.6,
+       "max_lat": 319.0,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0202",
+         "lat": 319.0,
+         "tok": 8643,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_1177",
+         "lat": 244.8,
+         "tok": 5326,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_0460",
+         "lat": 238.5,
+         "tok": 5097,
+         "probes": 0,
+         "exit": "think_end"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 150,
+       "wall_s": 210.5,
+       "gen_tokens": 170997,
+       "tok_s": 812.5,
+       "requests": 300,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 90.4,
+       "p90_lat": 126.7,
+       "p95_lat": 152.5,
+       "max_lat": 210.4,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_1147",
+         "lat": 210.4,
+         "tok": 4694,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_1277",
+         "lat": 190.7,
+         "tok": 3740,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_0173",
+         "lat": 179.0,
+         "tok": 3260,
+         "probes": 0,
+         "exit": "think_end"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "ours:A": {
+     "wall_max_s": 286.0,
+     "wall_min_s": 238.9,
+     "shard_imbalance_ratio": 1.2,
+     "total_requests": 1813,
+     "shards": {
+      "shard0": {
+       "n": 150,
+       "wall_s": 238.9,
+       "gen_tokens": 139137,
+       "tok_s": 582.5,
+       "requests": 953,
+       "req_per_item": 6.35,
+       "mean_probes": 2.36,
+       "max_probes": 32,
+       "mean_segments": 2.99,
+       "p50_lat": 54.7,
+       "p90_lat": 90.6,
+       "p95_lat": 106.2,
+       "max_lat": 238.8,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_1202",
+         "lat": 238.8,
+         "tok": 7224,
+         "probes": 32,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_0816",
+         "lat": 174.9,
+         "tok": 4257,
+         "probes": 15,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_0718",
+         "lat": 169.9,
+         "tok": 4093,
+         "probes": 9,
+         "exit": "think_end"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 150,
+       "wall_s": 286.0,
+       "gen_tokens": 131831,
+       "tok_s": 460.9,
+       "requests": 860,
+       "req_per_item": 5.73,
+       "mean_probes": 2.15,
+       "max_probes": 37,
+       "mean_segments": 2.58,
+       "p50_lat": 56.2,
+       "p90_lat": 83.2,
+       "p95_lat": 99.3,
+       "max_lat": 286.0,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0424",
+         "lat": 286.0,
+         "tok": 9470,
+         "probes": 37,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_0157",
+         "lat": 161.4,
+         "tok": 4077,
+         "probes": 19,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_1071",
+         "lat": 149.5,
+         "tok": 3629,
+         "probes": 13,
+         "exit": "probe_conf"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    }
+   },
+   "MATH-A": {
+    "vanilla": {
+     "wall_max_s": 1272.0,
+     "wall_min_s": 1210.8,
+     "shard_imbalance_ratio": 1.05,
+     "total_requests": 500,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 1272.0,
+       "gen_tokens": 498566,
+       "tok_s": 391.9,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 363.5,
+       "p90_lat": 1258.0,
+       "p95_lat": 1271.8,
+       "max_lat": 1271.9,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_263",
+         "lat": 1271.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_1146",
+         "lat": 1271.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_prealgebra_378",
+         "lat": 1271.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 1210.8,
+       "gen_tokens": 486873,
+       "tok_s": 402.1,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 408.6,
+       "p90_lat": 1194.2,
+       "p95_lat": 1210.6,
+       "max_lat": 1210.6,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_768",
+         "lat": 1210.6,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_956",
+         "lat": 1210.6,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_prealgebra_1003",
+         "lat": 1210.6,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "deer": {
+     "wall_max_s": 984.4,
+     "wall_min_s": 939.5,
+     "shard_imbalance_ratio": 1.05,
+     "total_requests": 5230,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 984.4,
+       "gen_tokens": 358247,
+       "tok_s": 363.9,
+       "requests": 2696,
+       "req_per_item": 21.57,
+       "mean_probes": 10.13,
+       "max_probes": 94,
+       "mean_segments": 10.44,
+       "p50_lat": 144.7,
+       "p90_lat": 821.1,
+       "p95_lat": 929.1,
+       "max_lat": 984.3,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_263",
+         "lat": 984.3,
+         "tok": 10963,
+         "probes": 94,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_183",
+         "lat": 965.7,
+         "tok": 10291,
+         "probes": 66,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_826",
+         "lat": 961.9,
+         "tok": 10195,
+         "probes": 62,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 939.5,
+       "gen_tokens": 331546,
+       "tok_s": 352.9,
+       "requests": 2534,
+       "req_per_item": 20.27,
+       "mean_probes": 9.49,
+       "max_probes": 95,
+       "mean_segments": 9.78,
+       "p50_lat": 144.7,
+       "p90_lat": 806.3,
+       "p95_lat": 884.6,
+       "max_lat": 939.5,
+       "top_stragglers": [
+        {
+         "id": "math500_test_intermediate_algebra_860",
+         "lat": 939.5,
+         "tok": 10855,
+         "probes": 95,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_prealgebra_1804",
+         "lat": 932.2,
+         "tok": 10587,
+         "probes": 89,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_989",
+         "lat": 924.4,
+         "tok": 10435,
+         "probes": 72,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "nowait": {
+     "wall_max_s": 928.0,
+     "wall_min_s": 921.4,
+     "shard_imbalance_ratio": 1.01,
+     "total_requests": 500,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 928.0,
+       "gen_tokens": 397718,
+       "tok_s": 428.6,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 230.2,
+       "p90_lat": 879.2,
+       "p95_lat": 916.4,
+       "max_lat": 927.9,
+       "top_stragglers": [
+        {
+         "id": "math500_test_prealgebra_1139",
+         "lat": 927.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_183",
+         "lat": 927.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_826",
+         "lat": 927.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 921.4,
+       "gen_tokens": 382438,
+       "tok_s": 415.1,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 216.3,
+       "p90_lat": 887.2,
+       "p95_lat": 920.8,
+       "max_lat": 921.3,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_190",
+         "lat": 921.3,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_607",
+         "lat": 921.3,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_989",
+         "lat": 921.3,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "ours:A": {
+     "wall_max_s": 899.7,
+     "wall_min_s": 790.0,
+     "shard_imbalance_ratio": 1.14,
+     "total_requests": 4177,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 899.7,
+       "gen_tokens": 342316,
+       "tok_s": 380.5,
+       "requests": 2379,
+       "req_per_item": 19.03,
+       "mean_probes": 6.55,
+       "max_probes": 46,
+       "mean_segments": 11.48,
+       "p50_lat": 136.6,
+       "p90_lat": 734.4,
+       "p95_lat": 859.5,
+       "max_lat": 899.6,
+       "top_stragglers": [
+        {
+         "id": "math500_test_prealgebra_1139",
+         "lat": 899.6,
+         "tok": 9787,
+         "probes": 45,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_826",
+         "lat": 897.7,
+         "tok": 9715,
+         "probes": 42,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_65",
+         "lat": 895.6,
+         "tok": 9638,
+         "probes": 46,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 790.0,
+       "gen_tokens": 310524,
+       "tok_s": 393.1,
+       "requests": 1798,
+       "req_per_item": 14.38,
+       "mean_probes": 5.27,
+       "max_probes": 32,
+       "mean_segments": 8.11,
+       "p50_lat": 141.0,
+       "p90_lat": 550.2,
+       "p95_lat": 767.5,
+       "max_lat": 789.9,
+       "top_stragglers": [
+        {
+         "id": "math500_test_intermediate_algebra_2015",
+         "lat": 789.9,
+         "tok": 9475,
+         "probes": 32,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_counting_and_probability_731",
+         "lat": 787.9,
+         "tok": 9403,
+         "probes": 29,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_prealgebra_1003",
+         "lat": 786.7,
+         "tok": 9379,
+         "probes": 28,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    }
+   },
+   "MATH-B": {
+    "vanilla": {
+     "wall_max_s": 1332.8,
+     "wall_min_s": 1155.7,
+     "shard_imbalance_ratio": 1.15,
+     "total_requests": 500,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 1155.7,
+       "gen_tokens": 475964,
+       "tok_s": 411.8,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 343.8,
+       "p90_lat": 1130.7,
+       "p95_lat": 1151.3,
+       "max_lat": 1155.6,
+       "top_stragglers": [
+        {
+         "id": "math500_test_intermediate_algebra_1462",
+         "lat": 1155.6,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_207",
+         "lat": 1155.6,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_counting_and_probability_1003",
+         "lat": 1155.6,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 1332.8,
+       "gen_tokens": 492117,
+       "tok_s": 369.2,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 288.9,
+       "p90_lat": 1332.6,
+       "p95_lat": 1332.7,
+       "max_lat": 1332.7,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_1281",
+         "lat": 1332.7,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_1199",
+         "lat": 1332.7,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_1133",
+         "lat": 1332.7,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "deer": {
+     "wall_max_s": 1068.0,
+     "wall_min_s": 719.9,
+     "shard_imbalance_ratio": 1.48,
+     "total_requests": 4685,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 719.9,
+       "gen_tokens": 294069,
+       "tok_s": 408.5,
+       "requests": 2063,
+       "req_per_item": 16.5,
+       "mean_probes": 7.62,
+       "max_probes": 68,
+       "mean_segments": 7.89,
+       "p50_lat": 123.1,
+       "p90_lat": 418.1,
+       "p95_lat": 658.3,
+       "max_lat": 719.9,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_902",
+         "lat": 719.9,
+         "tok": 10339,
+         "probes": 68,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_counting_and_probability_1003",
+         "lat": 711.8,
+         "tok": 10051,
+         "probes": 56,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_561",
+         "lat": 707.0,
+         "tok": 9931,
+         "probes": 51,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 1068.0,
+       "gen_tokens": 353872,
+       "tok_s": 331.3,
+       "requests": 2622,
+       "req_per_item": 20.98,
+       "mean_probes": 9.82,
+       "max_probes": 91,
+       "mean_segments": 10.15,
+       "p50_lat": 123.3,
+       "p90_lat": 948.9,
+       "p95_lat": 1007.5,
+       "max_lat": 1068.0,
+       "top_stragglers": [
+        {
+         "id": "math500_test_counting_and_probability_181",
+         "lat": 1068.0,
+         "tok": 10891,
+         "probes": 91,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_880",
+         "lat": 1064.5,
+         "tok": 10771,
+         "probes": 86,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_711",
+         "lat": 1057.5,
+         "tok": 10591,
+         "probes": 82,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "nowait": {
+     "wall_max_s": 917.6,
+     "wall_min_s": 916.0,
+     "shard_imbalance_ratio": 1.0,
+     "total_requests": 500,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 917.6,
+       "gen_tokens": 385159,
+       "tok_s": 419.8,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 193.6,
+       "p90_lat": 892.5,
+       "p95_lat": 911.6,
+       "max_lat": 917.5,
+       "top_stragglers": [
+        {
+         "id": "math500_test_intermediate_algebra_1166",
+         "lat": 917.5,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_965",
+         "lat": 917.5,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_434",
+         "lat": 917.5,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 916.0,
+       "gen_tokens": 373446,
+       "tok_s": 407.7,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 196.5,
+       "p90_lat": 888.5,
+       "p95_lat": 915.9,
+       "max_lat": 915.9,
+       "top_stragglers": [
+        {
+         "id": "math500_test_intermediate_algebra_117",
+         "lat": 915.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_880",
+         "lat": 915.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_558",
+         "lat": 915.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    },
+    "ours:A": {
+     "wall_max_s": 877.0,
+     "wall_min_s": 657.6,
+     "shard_imbalance_ratio": 1.33,
+     "total_requests": 3879,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 657.6,
+       "gen_tokens": 275873,
+       "tok_s": 419.5,
+       "requests": 1813,
+       "req_per_item": 14.5,
+       "mean_probes": 5.02,
+       "max_probes": 46,
+       "mean_segments": 8.48,
+       "p50_lat": 121.2,
+       "p90_lat": 375.3,
+       "p95_lat": 606.2,
+       "max_lat": 657.5,
+       "top_stragglers": [
+        {
+         "id": "math500_test_counting_and_probability_1114",
+         "lat": 657.5,
+         "tok": 9636,
+         "probes": 46,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_1510",
+         "lat": 652.3,
+         "tok": 9525,
+         "probes": 40,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_902",
+         "lat": 649.8,
+         "tok": 9499,
+         "probes": 33,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 877.0,
+       "gen_tokens": 320948,
+       "tok_s": 365.9,
+       "requests": 2066,
+       "req_per_item": 16.53,
+       "mean_probes": 5.91,
+       "max_probes": 35,
+       "mean_segments": 9.62,
+       "p50_lat": 130.7,
+       "p90_lat": 784.3,
+       "p95_lat": 855.4,
+       "max_lat": 877.0,
+       "top_stragglers": [
+        {
+         "id": "math500_test_geometry_229",
+         "lat": 877.0,
+         "tok": 9547,
+         "probes": 35,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_880",
+         "lat": 875.2,
+         "tok": 9475,
+         "probes": 32,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_44",
+         "lat": 874.8,
+         "tok": 9475,
+         "probes": 32,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {}
+      }
+     }
+    }
+   }
+  }
+ },
+ "qwen3": {
+  "model": "Qwen3-1.7B",
+  "ours_method": "ours:D",
+  "verification": {
+   "vanilla": {
+    "local_acc": 84.5,
+    "official_acc": 84.5,
+    "abs_diff": 0.0
+   },
+   "deer": {
+    "local_acc": 86.5,
+    "official_acc": 86.5,
+    "abs_diff": 0.0
+   },
+   "nowait": {
+    "local_acc": 85.75,
+    "official_acc": 85.75,
+    "abs_diff": 0.0
+   },
+   "ours:D": {
+    "local_acc": 85.625,
+    "official_acc": 85.625,
+    "abs_diff": 0.0
+   }
+  },
+  "official_summary": {
+   "vanilla": {
+    "acc": 84.5,
+    "tok": 3599.0,
+    "tok_ratio": 1.0,
+    "wall_ratio": 1.0,
+    "budget": 11.8,
+    "probes": 0.0
+   },
+   "deer": {
+    "acc": 86.5,
+    "tok": 2057.0,
+    "tok_ratio": 0.571,
+    "wall_ratio": 1.029,
+    "budget": 4.8,
+    "probes": 6.49
+   },
+   "nowait": {
+    "acc": 85.75,
+    "tok": 3090.0,
+    "tok_ratio": 0.859,
+    "wall_ratio": 0.809,
+    "budget": 9.1,
+    "probes": 0.0
+   },
+   "ours:D": {
+    "acc": 85.62,
+    "tok": 1893.0,
+    "tok_ratio": 0.526,
+    "wall_ratio": 0.708,
+    "budget": 3.8,
+    "probes": 4.17
+   }
+  },
+  "by_level": {
+   "1": {
+    "n": 43,
+    "vanilla": {
+     "acc": 97.67,
+     "mean_tok": 2502.2,
+     "tok_ratio": 1.0,
+     "budget_pct": 4.7,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 90.7,
+     "mean_tok": 1115.7,
+     "tok_ratio": 0.446,
+     "budget_pct": 0.0,
+     "mean_probes": 2.84,
+     "delta_vs_vanilla": -6.98,
+     "delta_ci": [
+      -13.95,
+      0.0
+     ]
+    },
+    "nowait": {
+     "acc": 97.67,
+     "mean_tok": 2025.8,
+     "tok_ratio": 0.81,
+     "budget_pct": 0.0,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "ours:D": {
+     "acc": 93.02,
+     "mean_tok": 1157.2,
+     "tok_ratio": 0.462,
+     "budget_pct": 0.0,
+     "mean_probes": 2.77,
+     "delta_vs_vanilla": -4.65,
+     "delta_ci": [
+      -11.63,
+      0.0
+     ]
+    }
+   },
+   "2": {
+    "n": 90,
+    "vanilla": {
+     "acc": 94.44,
+     "mean_tok": 2990.1,
+     "tok_ratio": 1.0,
+     "budget_pct": 4.4,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 94.44,
+     "mean_tok": 1385.7,
+     "tok_ratio": 0.463,
+     "budget_pct": 1.1,
+     "mean_probes": 4.02,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": [
+      -3.33,
+      3.33
+     ]
+    },
+    "nowait": {
+     "acc": 96.67,
+     "mean_tok": 2419.3,
+     "tok_ratio": 0.809,
+     "budget_pct": 0.0,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 2.22,
+     "delta_ci": [
+      0.0,
+      5.56
+     ]
+    },
+    "ours:D": {
+     "acc": 91.11,
+     "mean_tok": 1310.9,
+     "tok_ratio": 0.438,
+     "budget_pct": 0.0,
+     "mean_probes": 2.68,
+     "delta_vs_vanilla": -3.33,
+     "delta_ci": [
+      -7.78,
+      1.11
+     ]
+    }
+   },
+   "3": {
+    "n": 105,
+    "vanilla": {
+     "acc": 89.52,
+     "mean_tok": 3871.5,
+     "tok_ratio": 1.0,
+     "budget_pct": 8.6,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 89.52,
+     "mean_tok": 1940.5,
+     "tok_ratio": 0.501,
+     "budget_pct": 2.9,
+     "mean_probes": 5.89,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": [
+      -6.67,
+      7.62
+     ]
+    },
+    "nowait": {
+     "acc": 89.52,
+     "mean_tok": 3264.2,
+     "tok_ratio": 0.843,
+     "budget_pct": 8.6,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": [
+      -6.67,
+      6.67
+     ]
+    },
+    "ours:D": {
+     "acc": 87.62,
+     "mean_tok": 1766.5,
+     "tok_ratio": 0.456,
+     "budget_pct": 1.9,
+     "mean_probes": 3.72,
+     "delta_vs_vanilla": -1.9,
+     "delta_ci": [
+      -8.57,
+      4.76
+     ]
+    }
+   },
+   "4": {
+    "n": 128,
+    "vanilla": {
+     "acc": 84.38,
+     "mean_tok": 4590.0,
+     "tok_ratio": 1.0,
+     "budget_pct": 18.0,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 85.94,
+     "mean_tok": 2847.8,
+     "tok_ratio": 0.62,
+     "budget_pct": 5.5,
+     "mean_probes": 9.09,
+     "delta_vs_vanilla": 1.56,
+     "delta_ci": [
+      -3.91,
+      7.81
+     ]
+    },
+    "nowait": {
+     "acc": 85.94,
+     "mean_tok": 4114.1,
+     "tok_ratio": 0.896,
+     "budget_pct": 14.1,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 1.56,
+     "delta_ci": [
+      -3.12,
+      6.25
+     ]
+    },
+    "ours:D": {
+     "acc": 84.38,
+     "mean_tok": 2574.0,
+     "tok_ratio": 0.561,
+     "budget_pct": 4.7,
+     "mean_probes": 5.45,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": [
+      -5.47,
+      5.47
+     ]
+    }
+   },
+   "5": {
+    "n": 134,
+    "vanilla": {
+     "acc": 58.21,
+     "mean_tok": 6354.7,
+     "tok_ratio": 1.0,
+     "budget_pct": 40.3,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 0.0,
+     "delta_ci": null
+    },
+    "deer": {
+     "acc": 70.15,
+     "mean_tok": 4624.4,
+     "tok_ratio": 0.728,
+     "budget_pct": 19.4,
+     "mean_probes": 14.79,
+     "delta_vs_vanilla": 11.94,
+     "delta_ci": [
+      4.48,
+      19.4
+     ]
+    },
+    "nowait": {
+     "acc": 61.94,
+     "mean_tok": 5775.4,
+     "tok_ratio": 0.909,
+     "budget_pct": 34.3,
+     "mean_probes": 0.0,
+     "delta_vs_vanilla": 3.73,
+     "delta_ci": [
+      -2.24,
+      9.7
+     ]
+    },
+    "ours:D": {
+     "acc": 67.91,
+     "mean_tok": 4158.9,
+     "tok_ratio": 0.654,
+     "budget_pct": 16.4,
+     "mean_probes": 8.53,
+     "delta_vs_vanilla": 9.7,
+     "delta_ci": [
+      1.49,
+      17.16
+     ]
+    }
+   }
+  },
+  "by_subject": {
+   "Algebra": {
+    "n": 124,
+    "vanilla": {
+     "acc": 97.58,
+     "mean_tok": 3028.2
+    },
+    "deer": {
+     "acc": 96.77,
+     "mean_tok": 1628.2
+    },
+    "nowait": {
+     "acc": 96.77,
+     "mean_tok": 2541.5
+    },
+    "ours:D": {
+     "acc": 94.35,
+     "mean_tok": 1510.3
+    }
+   },
+   "Counting & Probability": {
+    "n": 38,
+    "vanilla": {
+     "acc": 73.68,
+     "mean_tok": 4905.4
+    },
+    "deer": {
+     "acc": 84.21,
+     "mean_tok": 3036.0
+    },
+    "nowait": {
+     "acc": 76.32,
+     "mean_tok": 4295.3
+    },
+    "ours:D": {
+     "acc": 78.95,
+     "mean_tok": 2811.6
+    }
+   },
+   "Geometry": {
+    "n": 41,
+    "vanilla": {
+     "acc": 68.29,
+     "mean_tok": 5394.8
+    },
+    "deer": {
+     "acc": 75.61,
+     "mean_tok": 3301.2
+    },
+    "nowait": {
+     "acc": 70.73,
+     "mean_tok": 4948.3
+    },
+    "ours:D": {
+     "acc": 70.73,
+     "mean_tok": 2972.3
+    }
+   },
+   "Intermediate Algebra": {
+    "n": 97,
+    "vanilla": {
+     "acc": 63.92,
+     "mean_tok": 6138.4
+    },
+    "deer": {
+     "acc": 77.32,
+     "mean_tok": 4197.0
+    },
+    "nowait": {
+     "acc": 70.1,
+     "mean_tok": 5385.5
+    },
+    "ours:D": {
+     "acc": 74.23,
+     "mean_tok": 3821.1
+    }
+   },
+   "Number Theory": {
+    "n": 62,
+    "vanilla": {
+     "acc": 90.32,
+     "mean_tok": 4380.7
+    },
+    "deer": {
+     "acc": 88.71,
+     "mean_tok": 2030.3
+    },
+    "nowait": {
+     "acc": 95.16,
+     "mean_tok": 3598.2
+    },
+    "ours:D": {
+     "acc": 90.32,
+     "mean_tok": 1866.7
+    }
+   },
+   "Prealgebra": {
+    "n": 82,
+    "vanilla": {
+     "acc": 87.8,
+     "mean_tok": 3516.4
+    },
+    "deer": {
+     "acc": 89.02,
+     "mean_tok": 2006.2
+    },
+    "nowait": {
+     "acc": 89.02,
+     "mean_tok": 2999.0
+    },
+    "ours:D": {
+     "acc": 87.8,
+     "mean_tok": 1808.8
+    }
+   },
+   "Precalculus": {
+    "n": 56,
+    "vanilla": {
+     "acc": 71.43,
+     "mean_tok": 5068.1
+    },
+    "deer": {
+     "acc": 64.29,
+     "mean_tok": 3759.2
+    },
+    "nowait": {
+     "acc": 67.86,
+     "mean_tok": 4918.5
+    },
+    "ours:D": {
+     "acc": 66.07,
+     "mean_tok": 3380.6
+    }
+   }
+  },
+  "exit_cond": {
+   "vanilla": {
+    "budget": {
+     "n": 94,
+     "pct": 11.8,
+     "acc": 11.7,
+     "mean_tok": 8695.0,
+     "mean_probes": 0.0
+    },
+    "think_end": {
+     "n": 706,
+     "pct": 88.2,
+     "acc": 94.2,
+     "mean_tok": 2921.0,
+     "mean_probes": 0.0
+    }
+   },
+   "deer": {
+    "budget": {
+     "n": 38,
+     "pct": 4.8,
+     "acc": 0.0,
+     "mean_tok": 9439.0,
+     "mean_probes": 31.84
+    },
+    "probe_conf": {
+     "n": 712,
+     "pct": 89.0,
+     "acc": 90.9,
+     "mean_tok": 1562.0,
+     "mean_probes": 4.98
+    },
+    "think_end": {
+     "n": 50,
+     "pct": 6.2,
+     "acc": 90.0,
+     "mean_tok": 3496.0,
+     "mean_probes": 8.68
+    }
+   },
+   "nowait": {
+    "budget": {
+     "n": 73,
+     "pct": 9.1,
+     "acc": 5.5,
+     "mean_tok": 8705.0,
+     "mean_probes": 0.0
+    },
+    "think_end": {
+     "n": 727,
+     "pct": 90.9,
+     "acc": 93.8,
+     "mean_tok": 2526.0,
+     "mean_probes": 0.0
+    }
+   },
+   "ours:D": {
+    "budget": {
+     "n": 30,
+     "pct": 3.8,
+     "acc": 3.3,
+     "mean_tok": 9186.0,
+     "mean_probes": 20.03
+    },
+    "probe_agree": {
+     "n": 17,
+     "pct": 2.1,
+     "acc": 58.8,
+     "mean_tok": 3288.0,
+     "mean_probes": 8.94
+    },
+    "probe_conf": {
+     "n": 724,
+     "pct": 90.5,
+     "acc": 89.4,
+     "mean_tok": 1512.0,
+     "mean_probes": 3.39
+    },
+    "think_end": {
+     "n": 29,
+     "pct": 3.6,
+     "acc": 93.1,
+     "mean_tok": 3056.0,
+     "mean_probes": 4.52
+    }
+   }
+  },
+  "wl_analysis": {
+   "ours:D": {
+    "wins": 47,
+    "losses": 38,
+    "categories": {
+     "early_exit_avoided_overthink": 11,
+     "premature_probe_exit": 30,
+     "budget_rescue": 35,
+     "normal_sampling_flip": 3,
+     "method_budget_loss": 5,
+     "other_win": 1
+    },
+    "by_dataset": {
+     "GSM8K": {
+      "W": 12,
+      "L": 9
+     },
+     "MATH-500": {
+      "L": 29,
+      "W": 35
+     }
+    },
+    "by_math_level": {
+     "1": {
+      "W": 0,
+      "L": 2
+     },
+     "2": {
+      "W": 1,
+      "L": 4
+     },
+     "3": {
+      "W": 6,
+      "L": 8
+     },
+     "4": {
+      "W": 7,
+      "L": 7
+     },
+     "5": {
+      "W": 21,
+      "L": 8
+     }
+    },
+    "premature_probe_loss_median_think_tok": 1124.0,
+    "win_from_vanilla_budget_pct": 74.5
+   },
+   "deer": {
+    "wins": 48,
+    "losses": 32,
+    "categories": {
+     "early_exit_avoided_overthink": 12,
+     "premature_probe_exit": 25,
+     "budget_rescue": 35,
+     "normal_sampling_flip": 3,
+     "method_budget_loss": 4,
+     "other_win": 1
+    },
+    "by_dataset": {
+     "GSM8K": {
+      "W": 10,
+      "L": 9
+     },
+     "MATH-500": {
+      "L": 23,
+      "W": 38
+     }
+    },
+    "by_math_level": {
+     "1": {
+      "W": 0,
+      "L": 3
+     },
+     "2": {
+      "W": 1,
+      "L": 1
+     },
+     "3": {
+      "W": 7,
+      "L": 7
+     },
+     "4": {
+      "W": 9,
+      "L": 7
+     },
+     "5": {
+      "W": 21,
+      "L": 5
+     }
+    },
+    "premature_probe_loss_median_think_tok": 1106,
+    "win_from_vanilla_budget_pct": 72.9
+   },
+   "nowait": {
+    "wins": 32,
+    "losses": 22,
+    "categories": {
+     "other_win": 13,
+     "normal_sampling_flip": 9,
+     "budget_rescue": 19,
+     "method_budget_loss": 13
+    },
+    "by_dataset": {
+     "GSM8K": {
+      "W": 7,
+      "L": 6
+     },
+     "MATH-500": {
+      "L": 16,
+      "W": 25
+     }
+    },
+    "by_math_level": {
+     "2": {
+      "W": 2,
+      "L": 0
+     },
+     "3": {
+      "W": 6,
+      "L": 6
+     },
+     "4": {
+      "W": 6,
+      "L": 4
+     },
+     "5": {
+      "W": 11,
+      "L": 6
+     }
+    },
+    "premature_probe_loss_median_think_tok": null,
+    "win_from_vanilla_budget_pct": 65.6
+   }
+  },
+  "case_studies": {
+   "top_wins": [
+    {
+     "id": "math500_test_geometry_627",
+     "dataset": "MATH-500",
+     "level": 4,
+     "subject": "Geometry",
+     "gold": "17",
+     "vanilla_ans": null,
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8707,
+     "ours_ans": "17",
+     "ours_exit": "probe_conf",
+     "ours_tok": 1483,
+     "ours_probes": 2,
+     "ours_probe_hist": [
+      "12",
+      "17"
+     ],
+     "category": "budget_rescue"
+    },
+    {
+     "id": "math500_test_intermediate_algebra_754",
+     "dataset": "MATH-500",
+     "level": 2,
+     "subject": "Intermediate Algebra",
+     "gold": "\\text{(B)}",
+     "vanilla_ans": null,
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8707,
+     "ours_ans": "B",
+     "ours_exit": "probe_conf",
+     "ours_tok": 1561,
+     "ours_probes": 3,
+     "ours_probe_hist": [
+      "B",
+      "B",
+      "B"
+     ],
+     "category": "budget_rescue"
+    },
+    {
+     "id": "math500_test_intermediate_algebra_1111",
+     "dataset": "MATH-500",
+     "level": 5,
+     "subject": "Intermediate Algebra",
+     "gold": "\\frac{20000}{\\pi}",
+     "vanilla_ans": null,
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8707,
+     "ours_ans": "20000/\\pi",
+     "ours_exit": "probe_conf",
+     "ours_tok": 1820,
+     "ours_probes": 5,
+     "ours_probe_hist": [
+      "40000",
+      "400",
+      "5000",
+      "5000",
+      "20000"
+     ],
+     "category": "budget_rescue"
+    },
+    {
+     "id": "math500_test_intermediate_algebra_1300",
+     "dataset": "MATH-500",
+     "level": 3,
+     "subject": "Intermediate Algebra",
+     "gold": "16",
+     "vanilla_ans": null,
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8707,
+     "ours_ans": "16",
+     "ours_exit": "probe_conf",
+     "ours_tok": 2321,
+     "ours_probes": 1,
+     "ours_probe_hist": [
+      "16"
+     ],
+     "category": "budget_rescue"
+    },
+    {
+     "id": "math500_test_counting_and_probability_870",
+     "dataset": "MATH-500",
+     "level": 5,
+     "subject": "Counting & Probability",
+     "gold": "\\frac{1}{3}",
+     "vanilla_ans": null,
+     "vanilla_exit": "budget",
+     "vanilla_tok": 8707,
+     "ours_ans": "\\frac{1}{3}",
+     "ours_exit": "probe_conf",
+     "ours_tok": 2346,
+     "ours_probes": 6,
+     "ours_probe_hist": [
+      "0.333333",
+      "0.5",
+      "0.333333",
+      "0.333333",
+      "0.333333",
+      "0.333333"
+     ],
+     "category": "budget_rescue"
+    }
+   ],
+   "top_losses": [
+    {
+     "id": "gsm8k_official_0963",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "1000",
+     "vanilla_ans": "1000",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 1815,
+     "ours_ans": "600",
+     "ours_exit": "probe_conf",
+     "ours_tok": 385,
+     "ours_probes": 1,
+     "ours_probe_hist": [
+      "600"
+     ],
+     "category": "premature_probe_exit"
+    },
+    {
+     "id": "gsm8k_official_0384",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "2",
+     "vanilla_ans": "2",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 1241,
+     "ours_ans": "0.75",
+     "ours_exit": "probe_conf",
+     "ours_tok": 505,
+     "ours_probes": 1,
+     "ours_probe_hist": [
+      "18"
+     ],
+     "category": "premature_probe_exit"
+    },
+    {
+     "id": "gsm8k_official_1116",
+     "dataset": "GSM8K",
+     "level": null,
+     "subject": null,
+     "gold": "5",
+     "vanilla_ans": "5",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 1385,
+     "ours_ans": "7",
+     "ours_exit": "probe_conf",
+     "ours_tok": 543,
+     "ours_probes": 2,
+     "ours_probe_hist": [
+      "6",
+      "7"
+     ],
+     "category": "premature_probe_exit"
+    },
+    {
+     "id": "math500_test_geometry_967",
+     "dataset": "MATH-500",
+     "level": 3,
+     "subject": "Geometry",
+     "gold": "72",
+     "vanilla_ans": "72",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 1791,
+     "ours_ans": "360",
+     "ours_exit": "probe_conf",
+     "ours_tok": 746,
+     "ours_probes": 1,
+     "ours_probe_hist": [
+      "72"
+     ],
+     "category": "premature_probe_exit"
+    },
+    {
+     "id": "math500_test_number_theory_22",
+     "dataset": "MATH-500",
+     "level": 3,
+     "subject": "Number Theory",
+     "gold": "2",
+     "vanilla_ans": "2",
+     "vanilla_exit": "think_end",
+     "vanilla_tok": 6595,
+     "ours_ans": "6",
+     "ours_exit": "probe_conf",
+     "ours_tok": 855,
+     "ours_probes": 2,
+     "ours_probe_hist": [
+      "3",
+      "6"
+     ],
+     "category": "premature_probe_exit"
+    }
+   ]
+  },
+  "sys_chunks": {
+   "GSM8K300": {
+    "vanilla": {
+     "wall_max_s": 2238.4,
+     "wall_min_s": 1739.3,
+     "shard_imbalance_ratio": 1.29,
+     "total_requests": 600,
+     "shards": {
+      "shard0": {
+       "n": 150,
+       "wall_s": 2238.4,
+       "gen_tokens": 340168,
+       "tok_s": 152.0,
+       "requests": 300,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 552.9,
+       "p90_lat": 1707.4,
+       "p95_lat": 1876.3,
+       "max_lat": 2238.2,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_1307",
+         "lat": 2238.2,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_1250",
+         "lat": 2094.4,
+         "tok": 5251,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_0541",
+         "lat": 2053.3,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 37,
+        "mean_kv_pct": 80.27,
+        "pct_time_kv_ge_95": 62.2,
+        "max_kv_pct": 100.0,
+        "mean_running": 37.5,
+        "mean_waiting": 13.8,
+        "max_waiting": 45,
+        "mean_gen_tok_s": 152.5,
+        "min_gen_tok_s": 23.7,
+        "mean_prompt_tok_s": 88.9,
+        "mean_prefix_hit_pct": 14.9
+       }
+      },
+      "shard1": {
+       "n": 150,
+       "wall_s": 1739.3,
+       "gen_tokens": 316854,
+       "tok_s": 182.2,
+       "requests": 300,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 617.4,
+       "p90_lat": 1467.1,
+       "p95_lat": 1586.3,
+       "max_lat": 1739.2,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_1147",
+         "lat": 1739.2,
+         "tok": 6458,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_0814",
+         "lat": 1711.1,
+         "tok": 7933,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_1183",
+         "lat": 1644.3,
+         "tok": 4104,
+         "probes": 0,
+         "exit": "think_end"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 28,
+        "mean_kv_pct": 87.77,
+        "pct_time_kv_ge_95": 67.9,
+        "max_kv_pct": 100.0,
+        "mean_running": 44.9,
+        "mean_waiting": 17.0,
+        "max_waiting": 46,
+        "mean_gen_tok_s": 186.7,
+        "min_gen_tok_s": 44.6,
+        "mean_prompt_tok_s": 109.6,
+        "mean_prefix_hit_pct": 11.0
+       }
+      }
+     }
+    },
+    "deer": {
+     "wall_max_s": 678.4,
+     "wall_min_s": 440.3,
+     "shard_imbalance_ratio": 1.54,
+     "total_requests": 2194,
+     "shards": {
+      "shard0": {
+       "n": 150,
+       "wall_s": 678.4,
+       "gen_tokens": 153760,
+       "tok_s": 226.7,
+       "requests": 1239,
+       "req_per_item": 8.26,
+       "mean_probes": 3.62,
+       "max_probes": 56,
+       "mean_segments": 3.64,
+       "p50_lat": 137.4,
+       "p90_lat": 229.8,
+       "p95_lat": 325.6,
+       "max_lat": 678.4,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0541",
+         "lat": 678.4,
+         "tok": 9511,
+         "probes": 56,
+         "exit": "budget"
+        },
+        {
+         "id": "gsm8k_official_1307",
+         "lat": 577.0,
+         "tok": 7166,
+         "probes": 31,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_1177",
+         "lat": 454.9,
+         "tok": 4685,
+         "probes": 28,
+         "exit": "probe_conf"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 11,
+        "mean_kv_pct": 27.52,
+        "pct_time_kv_ge_95": 0.0,
+        "max_kv_pct": 76.7,
+        "mean_running": 31.9,
+        "mean_waiting": 0.0,
+        "max_waiting": 0,
+        "mean_gen_tok_s": 232.0,
+        "min_gen_tok_s": 24.2,
+        "mean_prompt_tok_s": 32.1,
+        "mean_prefix_hit_pct": 98.2
+       }
+      },
+      "shard1": {
+       "n": 150,
+       "wall_s": 440.3,
+       "gen_tokens": 131092,
+       "tok_s": 297.8,
+       "requests": 955,
+       "req_per_item": 6.37,
+       "mean_probes": 2.67,
+       "max_probes": 15,
+       "mean_segments": 2.7,
+       "p50_lat": 133.2,
+       "p90_lat": 197.5,
+       "p95_lat": 219.5,
+       "max_lat": 440.2,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0317",
+         "lat": 440.2,
+         "tok": 7321,
+         "probes": 12,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_0358",
+         "lat": 342.4,
+         "tok": 4620,
+         "probes": 3,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_0042",
+         "lat": 270.5,
+         "tok": 2731,
+         "probes": 13,
+         "exit": "probe_conf"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 8,
+        "mean_kv_pct": 27.34,
+        "pct_time_kv_ge_95": 0.0,
+        "max_kv_pct": 72.5,
+        "mean_running": 50.8,
+        "mean_waiting": 0.0,
+        "max_waiting": 0,
+        "mean_gen_tok_s": 281.3,
+        "min_gen_tok_s": 27.6,
+        "mean_prompt_tok_s": 33.9,
+        "mean_prefix_hit_pct": 96.5
+       }
+      }
+     }
+    },
+    "nowait": {
+     "wall_max_s": 1336.7,
+     "wall_min_s": 1131.7,
+     "shard_imbalance_ratio": 1.18,
+     "total_requests": 600,
+     "shards": {
+      "shard0": {
+       "n": 150,
+       "wall_s": 1336.7,
+       "gen_tokens": 270713,
+       "tok_s": 202.5,
+       "requests": 300,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 400.9,
+       "p90_lat": 889.9,
+       "p95_lat": 1092.2,
+       "max_lat": 1336.6,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0541",
+         "lat": 1336.6,
+         "tok": 7562,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_1177",
+         "lat": 1335.9,
+         "tok": 6845,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_0531",
+         "lat": 1303.2,
+         "tok": 6988,
+         "probes": 0,
+         "exit": "think_end"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 22,
+        "mean_kv_pct": 73.0,
+        "pct_time_kv_ge_95": 27.3,
+        "max_kv_pct": 100.0,
+        "mean_running": 48.7,
+        "mean_waiting": 5.9,
+        "max_waiting": 33,
+        "mean_gen_tok_s": 204.3,
+        "min_gen_tok_s": 46.7,
+        "mean_prompt_tok_s": 68.8,
+        "mean_prefix_hit_pct": 93.4
+       }
+      },
+      "shard1": {
+       "n": 150,
+       "wall_s": 1131.7,
+       "gen_tokens": 253361,
+       "tok_s": 223.9,
+       "requests": 300,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 388.2,
+       "p90_lat": 864.2,
+       "p95_lat": 974.6,
+       "max_lat": 1131.7,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0590",
+         "lat": 1131.7,
+         "tok": 7405,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_1118",
+         "lat": 1055.9,
+         "tok": 4891,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "gsm8k_official_0530",
+         "lat": 1052.3,
+         "tok": 5335,
+         "probes": 0,
+         "exit": "think_end"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 19,
+        "mean_kv_pct": 71.19,
+        "pct_time_kv_ge_95": 36.8,
+        "max_kv_pct": 99.9,
+        "mean_running": 50.5,
+        "mean_waiting": 5.4,
+        "max_waiting": 31,
+        "mean_gen_tok_s": 222.4,
+        "min_gen_tok_s": 26.2,
+        "mean_prompt_tok_s": 71.5,
+        "mean_prefix_hit_pct": 86.8
+       }
+      }
+     }
+    },
+    "ours:D": {
+     "wall_max_s": 537.1,
+     "wall_min_s": 295.6,
+     "shard_imbalance_ratio": 1.82,
+     "total_requests": 2082,
+     "shards": {
+      "shard0": {
+       "n": 150,
+       "wall_s": 537.1,
+       "gen_tokens": 145800,
+       "tok_s": 271.5,
+       "requests": 1173,
+       "req_per_item": 7.82,
+       "mean_probes": 2.81,
+       "max_probes": 31,
+       "mean_segments": 4.01,
+       "p50_lat": 138.2,
+       "p90_lat": 223.2,
+       "p95_lat": 300.4,
+       "max_lat": 537.0,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0991",
+         "lat": 537.0,
+         "tok": 6961,
+         "probes": 31,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_1307",
+         "lat": 500.9,
+         "tok": 6024,
+         "probes": 24,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_0816",
+         "lat": 452.0,
+         "tok": 4999,
+         "probes": 20,
+         "exit": "probe_conf"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 9,
+        "mean_kv_pct": 30.14,
+        "pct_time_kv_ge_95": 0.0,
+        "max_kv_pct": 77.5,
+        "mean_running": 38.4,
+        "mean_waiting": 0.0,
+        "max_waiting": 0,
+        "mean_gen_tok_s": 269.4,
+        "min_gen_tok_s": 36.5,
+        "mean_prompt_tok_s": 43.1,
+        "mean_prefix_hit_pct": 82.8
+       }
+      },
+      "shard1": {
+       "n": 150,
+       "wall_s": 295.6,
+       "gen_tokens": 128952,
+       "tok_s": 436.3,
+       "requests": 909,
+       "req_per_item": 6.06,
+       "mean_probes": 2.18,
+       "max_probes": 11,
+       "mean_segments": 2.88,
+       "p50_lat": 136.0,
+       "p90_lat": 226.2,
+       "p95_lat": 237.4,
+       "max_lat": 295.6,
+       "top_stragglers": [
+        {
+         "id": "gsm8k_official_0358",
+         "lat": 295.6,
+         "tok": 3110,
+         "probes": 2,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_0317",
+         "lat": 287.2,
+         "tok": 2774,
+         "probes": 7,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "gsm8k_official_0042",
+         "lat": 281.9,
+         "tok": 2611,
+         "probes": 8,
+         "exit": "probe_conf"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 5,
+        "mean_kv_pct": 41.26,
+        "pct_time_kv_ge_95": 0.0,
+        "max_kv_pct": 74.7,
+        "mean_running": 67.6,
+        "mean_waiting": 19.2,
+        "max_waiting": 96,
+        "mean_gen_tok_s": 419.7,
+        "min_gen_tok_s": 31.6,
+        "mean_prompt_tok_s": 68.1,
+        "mean_prefix_hit_pct": 59.2
+       }
+      }
+     }
+    }
+   },
+   "MATH-A": {
+    "vanilla": {
+     "wall_max_s": 6699.7,
+     "wall_min_s": 5459.1,
+     "shard_imbalance_ratio": 1.23,
+     "total_requests": 500,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 6699.7,
+       "gen_tokens": 600063,
+       "tok_s": 89.6,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 4044.2,
+       "p90_lat": 6128.3,
+       "p95_lat": 6458.7,
+       "max_lat": 6699.5,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_801",
+         "lat": 6699.5,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_703",
+         "lat": 6696.4,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_1201",
+         "lat": 6604.7,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 111,
+        "mean_kv_pct": 93.26,
+        "pct_time_kv_ge_95": 72.1,
+        "max_kv_pct": 99.9,
+        "mean_running": 22.0,
+        "mean_waiting": 41.2,
+        "max_waiting": 81,
+        "mean_gen_tok_s": 89.7,
+        "min_gen_tok_s": 10.5,
+        "mean_prompt_tok_s": 57.0,
+        "mean_prefix_hit_pct": 10.1
+       }
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 5459.1,
+       "gen_tokens": 530662,
+       "tok_s": 97.2,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 3006.2,
+       "p90_lat": 4663.3,
+       "p95_lat": 5082.6,
+       "max_lat": 5459.0,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_989",
+         "lat": 5459.0,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_920",
+         "lat": 5456.2,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_190",
+         "lat": 5397.1,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 90,
+        "mean_kv_pct": 89.45,
+        "pct_time_kv_ge_95": 72.2,
+        "max_kv_pct": 100.0,
+        "mean_running": 23.5,
+        "mean_waiting": 38.0,
+        "max_waiting": 74,
+        "mean_gen_tok_s": 97.7,
+        "min_gen_tok_s": 30.6,
+        "mean_prompt_tok_s": 59.4,
+        "mean_prefix_hit_pct": 13.9
+       }
+      }
+     }
+    },
+    "deer": {
+     "wall_max_s": 8972.0,
+     "wall_min_s": 3187.7,
+     "shard_imbalance_ratio": 2.81,
+     "total_requests": 4888,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 8972.0,
+       "gen_tokens": 403855,
+       "tok_s": 45.0,
+       "requests": 2937,
+       "req_per_item": 23.5,
+       "mean_probes": 11.16,
+       "max_probes": 76,
+       "mean_segments": 11.34,
+       "p50_lat": 676.9,
+       "p90_lat": 8460.4,
+       "p95_lat": 8619.8,
+       "max_lat": 8972.0,
+       "top_stragglers": [
+        {
+         "id": "math500_test_intermediate_algebra_345",
+         "lat": 8972.0,
+         "tok": 9677,
+         "probes": 42,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_2196",
+         "lat": 8832.7,
+         "tok": 6640,
+         "probes": 15,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "math500_test_geometry_183",
+         "lat": 8753.3,
+         "tok": 10511,
+         "probes": 76,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 150,
+        "mean_kv_pct": 89.21,
+        "pct_time_kv_ge_95": 45.3,
+        "max_kv_pct": 99.8,
+        "mean_running": 20.6,
+        "mean_waiting": 19.6,
+        "max_waiting": 54,
+        "mean_gen_tok_s": 44.9,
+        "min_gen_tok_s": 5.6,
+        "mean_prompt_tok_s": 743.7,
+        "mean_prefix_hit_pct": 6.0
+       }
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 3187.7,
+       "gen_tokens": 311370,
+       "tok_s": 97.7,
+       "requests": 1951,
+       "req_per_item": 15.61,
+       "mean_probes": 7.23,
+       "max_probes": 52,
+       "mean_segments": 7.38,
+       "p50_lat": 537.4,
+       "p90_lat": 2521.1,
+       "p95_lat": 2961.6,
+       "max_lat": 3187.6,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_989",
+         "lat": 3187.6,
+         "tok": 9019,
+         "probes": 13,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_768",
+         "lat": 3088.7,
+         "tok": 9882,
+         "probes": 52,
+         "exit": "think_end"
+        },
+        {
+         "id": "math500_test_counting_and_probability_731",
+         "lat": 3034.4,
+         "tok": 9403,
+         "probes": 29,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 54,
+        "mean_kv_pct": 83.81,
+        "pct_time_kv_ge_95": 55.6,
+        "max_kv_pct": 100.0,
+        "mean_running": 31.2,
+        "mean_waiting": 6.4,
+        "max_waiting": 94,
+        "mean_gen_tok_s": 96.6,
+        "min_gen_tok_s": 20.4,
+        "mean_prompt_tok_s": 626.1,
+        "mean_prefix_hit_pct": 29.3
+       }
+      }
+     }
+    },
+    "nowait": {
+     "wall_max_s": 5596.5,
+     "wall_min_s": 4245.9,
+     "shard_imbalance_ratio": 1.32,
+     "total_requests": 500,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 5596.5,
+       "gen_tokens": 524177,
+       "tok_s": 93.7,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 2825.9,
+       "p90_lat": 4806.9,
+       "p95_lat": 5209.2,
+       "max_lat": 5596.5,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_703",
+         "lat": 5596.5,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_263",
+         "lat": 5595.0,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_801",
+         "lat": 5595.0,
+         "tok": 8669,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 93,
+        "mean_kv_pct": 89.45,
+        "pct_time_kv_ge_95": 69.9,
+        "max_kv_pct": 99.9,
+        "mean_running": 22.8,
+        "mean_waiting": 33.6,
+        "max_waiting": 70,
+        "mean_gen_tok_s": 93.7,
+        "min_gen_tok_s": 12.0,
+        "mean_prompt_tok_s": 56.4,
+        "mean_prefix_hit_pct": 33.9
+       }
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 4245.9,
+       "gen_tokens": 461494,
+       "tok_s": 108.7,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 2402.3,
+       "p90_lat": 3575.2,
+       "p95_lat": 3940.2,
+       "max_lat": 4245.8,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_989",
+         "lat": 4245.8,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_190",
+         "lat": 4199.2,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_prealgebra_260",
+         "lat": 4180.5,
+         "tok": 8650,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 70,
+        "mean_kv_pct": 87.26,
+        "pct_time_kv_ge_95": 65.7,
+        "max_kv_pct": 99.9,
+        "mean_running": 25.5,
+        "mean_waiting": 35.6,
+        "max_waiting": 67,
+        "mean_gen_tok_s": 109.6,
+        "min_gen_tok_s": 34.3,
+        "mean_prompt_tok_s": 64.1,
+        "mean_prefix_hit_pct": 52.6
+       }
+      }
+     }
+    },
+    "ours:D": {
+     "wall_max_s": 5899.1,
+     "wall_min_s": 2580.4,
+     "shard_imbalance_ratio": 2.29,
+     "total_requests": 3832,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 5899.1,
+       "gen_tokens": 351400,
+       "tok_s": 59.6,
+       "requests": 2158,
+       "req_per_item": 17.26,
+       "mean_probes": 6.22,
+       "max_probes": 41,
+       "mean_segments": 10.04,
+       "p50_lat": 628.2,
+       "p90_lat": 5394.2,
+       "p95_lat": 5547.9,
+       "max_lat": 5899.0,
+       "top_stragglers": [
+        {
+         "id": "math500_test_intermediate_algebra_345",
+         "lat": 5899.0,
+         "tok": 9190,
+         "probes": 21,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_prealgebra_1139",
+         "lat": 5852.4,
+         "tok": 7800,
+         "probes": 21,
+         "exit": "probe_agree"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_2196",
+         "lat": 5768.6,
+         "tok": 6944,
+         "probes": 11,
+         "exit": "probe_conf"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 98,
+        "mean_kv_pct": 90.05,
+        "pct_time_kv_ge_95": 58.2,
+        "max_kv_pct": 100.0,
+        "mean_running": 24.7,
+        "mean_waiting": 11.2,
+        "max_waiting": 21,
+        "mean_gen_tok_s": 59.7,
+        "min_gen_tok_s": 11.0,
+        "mean_prompt_tok_s": 702.1,
+        "mean_prefix_hit_pct": 9.5
+       }
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 2580.4,
+       "gen_tokens": 296521,
+       "tok_s": 114.9,
+       "requests": 1674,
+       "req_per_item": 13.39,
+       "mean_probes": 4.7,
+       "max_probes": 30,
+       "mean_segments": 7.7,
+       "p50_lat": 513.7,
+       "p90_lat": 1980.9,
+       "p95_lat": 2451.2,
+       "max_lat": 2580.3,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_768",
+         "lat": 2580.3,
+         "tok": 9370,
+         "probes": 30,
+         "exit": "probe_conf"
+        },
+        {
+         "id": "math500_test_prealgebra_1003",
+         "lat": 2577.6,
+         "tok": 9355,
+         "probes": 27,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_2146",
+         "lat": 2548.2,
+         "tok": 9187,
+         "probes": 20,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 43,
+        "mean_kv_pct": 87.99,
+        "pct_time_kv_ge_95": 55.8,
+        "max_kv_pct": 100.0,
+        "mean_running": 33.6,
+        "mean_waiting": 5.0,
+        "max_waiting": 59,
+        "mean_gen_tok_s": 114.8,
+        "min_gen_tok_s": 30.8,
+        "mean_prompt_tok_s": 480.9,
+        "mean_prefix_hit_pct": 38.6
+       }
+      }
+     }
+    }
+   },
+   "MATH-B": {
+    "vanilla": {
+     "wall_max_s": 6033.8,
+     "wall_min_s": 5164.6,
+     "shard_imbalance_ratio": 1.17,
+     "total_requests": 500,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 5164.6,
+       "gen_tokens": 528630,
+       "tok_s": 102.4,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 2576.6,
+       "p90_lat": 4371.6,
+       "p95_lat": 4939.6,
+       "max_lat": 5164.5,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_986",
+         "lat": 5164.5,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_902",
+         "lat": 5144.5,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_681",
+         "lat": 5045.8,
+         "tok": 7985,
+         "probes": 0,
+         "exit": "think_end"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 86,
+        "mean_kv_pct": 89.51,
+        "pct_time_kv_ge_95": 69.8,
+        "max_kv_pct": 99.9,
+        "mean_running": 24.2,
+        "mean_waiting": 32.1,
+        "max_waiting": 76,
+        "mean_gen_tok_s": 102.1,
+        "min_gen_tok_s": 28.7,
+        "mean_prompt_tok_s": 61.7,
+        "mean_prefix_hit_pct": 14.3
+       }
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 6033.8,
+       "gen_tokens": 562913,
+       "tok_s": 93.3,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 3146.4,
+       "p90_lat": 5308.1,
+       "p95_lat": 5886.7,
+       "max_lat": 6033.7,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_1281",
+         "lat": 6033.7,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_1133",
+         "lat": 6032.4,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_prealgebra_1646",
+         "lat": 6018.5,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 100,
+        "mean_kv_pct": 92.19,
+        "pct_time_kv_ge_95": 66.0,
+        "max_kv_pct": 99.9,
+        "mean_running": 22.7,
+        "mean_waiting": 39.5,
+        "max_waiting": 77,
+        "mean_gen_tok_s": 93.4,
+        "min_gen_tok_s": 3.2,
+        "mean_prompt_tok_s": 49.1,
+        "mean_prefix_hit_pct": 18.5
+       }
+      }
+     }
+    },
+    "deer": {
+     "wall_max_s": 5753.5,
+     "wall_min_s": 2530.3,
+     "shard_imbalance_ratio": 2.27,
+     "total_requests": 4186,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 2530.3,
+       "gen_tokens": 309493,
+       "tok_s": 122.3,
+       "requests": 2047,
+       "req_per_item": 16.38,
+       "mean_probes": 7.62,
+       "max_probes": 80,
+       "mean_segments": 7.76,
+       "p50_lat": 515.6,
+       "p90_lat": 1855.4,
+       "p95_lat": 2362.0,
+       "max_lat": 2530.2,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_681",
+         "lat": 2530.2,
+         "tok": 10460,
+         "probes": 80,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_398",
+         "lat": 2490.0,
+         "tok": 9830,
+         "probes": 47,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_902",
+         "lat": 2475.9,
+         "tok": 9571,
+         "probes": 36,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 42,
+        "mean_kv_pct": 85.83,
+        "pct_time_kv_ge_95": 50.0,
+        "max_kv_pct": 99.8,
+        "mean_running": 32.5,
+        "mean_waiting": 3.2,
+        "max_waiting": 18,
+        "mean_gen_tok_s": 122.7,
+        "min_gen_tok_s": 30.7,
+        "mean_prompt_tok_s": 418.8,
+        "mean_prefix_hit_pct": 61.5
+       }
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 5753.5,
+       "gen_tokens": 335911,
+       "tok_s": 58.4,
+       "requests": 2139,
+       "req_per_item": 17.11,
+       "mean_probes": 7.97,
+       "max_probes": 60,
+       "mean_segments": 8.14,
+       "p50_lat": 504.0,
+       "p90_lat": 5007.2,
+       "p95_lat": 5426.4,
+       "max_lat": 5753.4,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_990",
+         "lat": 5753.4,
+         "tok": 9475,
+         "probes": 32,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_817",
+         "lat": 5547.6,
+         "tok": 9859,
+         "probes": 48,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_intermediate_algebra_1217",
+         "lat": 5544.5,
+         "tok": 9475,
+         "probes": 32,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 95,
+        "mean_kv_pct": 91.32,
+        "pct_time_kv_ge_95": 68.4,
+        "max_kv_pct": 99.9,
+        "mean_running": 23.1,
+        "mean_waiting": 4.2,
+        "max_waiting": 16,
+        "mean_gen_tok_s": 58.7,
+        "min_gen_tok_s": 7.6,
+        "mean_prompt_tok_s": 674.8,
+        "mean_prefix_hit_pct": 11.7
+       }
+      }
+     }
+    },
+    "nowait": {
+     "wall_max_s": 5178.7,
+     "wall_min_s": 4202.5,
+     "shard_imbalance_ratio": 1.23,
+     "total_requests": 500,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 4202.5,
+       "gen_tokens": 467713,
+       "tok_s": 111.3,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 2146.8,
+       "p90_lat": 3533.3,
+       "p95_lat": 3777.3,
+       "max_lat": 4202.4,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_986",
+         "lat": 4202.4,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_902",
+         "lat": 4199.9,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_681",
+         "lat": 4191.3,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 70,
+        "mean_kv_pct": 88.8,
+        "pct_time_kv_ge_95": 64.3,
+        "max_kv_pct": 100.0,
+        "mean_running": 25.8,
+        "mean_waiting": 29.5,
+        "max_waiting": 67,
+        "mean_gen_tok_s": 111.3,
+        "min_gen_tok_s": 13.2,
+        "mean_prompt_tok_s": 59.4,
+        "mean_prefix_hit_pct": 83.6
+       }
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 5178.7,
+       "gen_tokens": 494697,
+       "tok_s": 95.5,
+       "requests": 250,
+       "req_per_item": 2.0,
+       "mean_probes": 0.0,
+       "max_probes": 0,
+       "mean_segments": 1.0,
+       "p50_lat": 2418.0,
+       "p90_lat": 4551.0,
+       "p95_lat": 4850.7,
+       "max_lat": 5178.6,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_659",
+         "lat": 5178.6,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_826",
+         "lat": 5140.9,
+         "tok": 7759,
+         "probes": 0,
+         "exit": "think_end"
+        },
+        {
+         "id": "math500_test_precalculus_1281",
+         "lat": 5113.0,
+         "tok": 8707,
+         "probes": 0,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 87,
+        "mean_kv_pct": 86.14,
+        "pct_time_kv_ge_95": 69.0,
+        "max_kv_pct": 100.0,
+        "mean_running": 23.0,
+        "mean_waiting": 31.1,
+        "max_waiting": 69,
+        "mean_gen_tok_s": 94.9,
+        "min_gen_tok_s": 1.5,
+        "mean_prompt_tok_s": 62.1,
+        "mean_prefix_hit_pct": 26.0
+       }
+      }
+     }
+    },
+    "ours:D": {
+     "wall_max_s": 4168.5,
+     "wall_min_s": 1986.6,
+     "shard_imbalance_ratio": 2.1,
+     "total_requests": 3480,
+     "shards": {
+      "shard0": {
+       "n": 125,
+       "wall_s": 1986.6,
+       "gen_tokens": 284839,
+       "tok_s": 143.4,
+       "requests": 1631,
+       "req_per_item": 13.05,
+       "mean_probes": 4.53,
+       "max_probes": 31,
+       "mean_segments": 7.52,
+       "p50_lat": 496.5,
+       "p90_lat": 1436.5,
+       "p95_lat": 1637.6,
+       "max_lat": 1986.5,
+       "top_stragglers": [
+        {
+         "id": "math500_test_intermediate_algebra_1930",
+         "lat": 1986.5,
+         "tok": 9187,
+         "probes": 20,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_681",
+         "lat": 1983.3,
+         "tok": 9451,
+         "probes": 31,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_precalculus_398",
+         "lat": 1956.2,
+         "tok": 9187,
+         "probes": 20,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 33,
+        "mean_kv_pct": 80.93,
+        "pct_time_kv_ge_95": 30.3,
+        "max_kv_pct": 100.0,
+        "mean_running": 34.0,
+        "mean_waiting": 3.2,
+        "max_waiting": 19,
+        "mean_gen_tok_s": 143.6,
+        "min_gen_tok_s": 34.9,
+        "mean_prompt_tok_s": 308.0,
+        "mean_prefix_hit_pct": 57.2
+       }
+      },
+      "shard1": {
+       "n": 125,
+       "wall_s": 4168.5,
+       "gen_tokens": 307236,
+       "tok_s": 73.7,
+       "requests": 1849,
+       "req_per_item": 14.79,
+       "mean_probes": 5.29,
+       "max_probes": 34,
+       "mean_segments": 8.5,
+       "p50_lat": 470.6,
+       "p90_lat": 2985.7,
+       "p95_lat": 4107.3,
+       "max_lat": 4168.4,
+       "top_stragglers": [
+        {
+         "id": "math500_test_precalculus_1199",
+         "lat": 4168.4,
+         "tok": 9523,
+         "probes": 34,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_711",
+         "lat": 4153.3,
+         "tok": 9403,
+         "probes": 29,
+         "exit": "budget"
+        },
+        {
+         "id": "math500_test_geometry_817",
+         "lat": 4147.2,
+         "tok": 9283,
+         "probes": 24,
+         "exit": "budget"
+        }
+       ],
+       "vllm_telemetry": {
+        "samples": 70,
+        "mean_kv_pct": 92.65,
+        "pct_time_kv_ge_95": 58.6,
+        "max_kv_pct": 99.6,
+        "mean_running": 26.3,
+        "mean_waiting": 2.3,
+        "max_waiting": 13,
+        "mean_gen_tok_s": 73.3,
+        "min_gen_tok_s": 8.2,
+        "mean_prompt_tok_s": 580.1,
+        "mean_prefix_hit_pct": 33.0
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "qwen35_dev": {
+  "deer": {
+   "n": 300,
+   "acc": 76.0,
+   "mean_tok": 3657.0,
+   "budget_pct": 19.3,
+   "no_ans_pct": 18.3,
+   "by_exit": {
+    "budget": {
+     "n": 58,
+     "pct": 19.3,
+     "acc": 3.4,
+     "no_ans_pct": 91.4
+    },
+    "probe_conf": {
+     "n": 206,
+     "pct": 68.7,
+     "acc": 93.7,
+     "no_ans_pct": 0.0
+    },
+    "think_end": {
+     "n": 36,
+     "pct": 12.0,
+     "acc": 91.7,
+     "no_ans_pct": 5.6
+    }
+   }
+  },
+  "nowait": {
+   "n": 300,
+   "acc": 59.0,
+   "mean_tok": 6482.0,
+   "budget_pct": 60.0,
+   "no_ans_pct": 33.0,
+   "by_exit": {
+    "budget": {
+     "n": 180,
+     "pct": 60.0,
+     "acc": 40.0,
+     "no_ans_pct": 49.4
+    },
+    "think_end": {
+     "n": 120,
+     "pct": 40.0,
+     "acc": 87.5,
+     "no_ans_pct": 8.3
+    }
+   }
+  },
+  "ours:A": {
+   "n": 300,
+   "acc": 74.7,
+   "mean_tok": 3326.0,
+   "budget_pct": 14.7,
+   "no_ans_pct": 19.7,
+   "by_exit": {
+    "budget": {
+     "n": 44,
+     "pct": 14.7,
+     "acc": 6.8,
+     "no_ans_pct": 93.2
+    },
+    "loop": {
+     "n": 22,
+     "pct": 7.3,
+     "acc": 4.5,
+     "no_ans_pct": 81.8
+    },
+    "probe_conf": {
+     "n": 208,
+     "pct": 69.3,
+     "acc": 93.8,
+     "no_ans_pct": 0.0
+    },
+    "think_end": {
+     "n": 26,
+     "pct": 8.7,
+     "acc": 96.2,
+     "no_ans_pct": 0.0
+    }
+   }
+  },
+  "ours:B": {
+   "n": 300,
+   "acc": 77.0,
+   "mean_tok": 2276.0,
+   "budget_pct": 1.7,
+   "no_ans_pct": 3.0,
+   "by_exit": {
+    "budget": {
+     "n": 5,
+     "pct": 1.7,
+     "acc": 0.0,
+     "no_ans_pct": 100.0
+    },
+    "loop": {
+     "n": 4,
+     "pct": 1.3,
+     "acc": 0.0,
+     "no_ans_pct": 100.0
+    },
+    "probe_agree": {
+     "n": 75,
+     "pct": 25.0,
+     "acc": 34.7,
+     "no_ans_pct": 0.0
+    },
+    "probe_conf": {
+     "n": 186,
+     "pct": 62.0,
+     "acc": 94.6,
+     "no_ans_pct": 0.0
+    },
+    "think_end": {
+     "n": 30,
+     "pct": 10.0,
+     "acc": 96.7,
+     "no_ans_pct": 0.0
+    }
+   }
+  },
+  "ours:C": {
+   "n": 300,
+   "acc": 73.3,
+   "mean_tok": 1986.0,
+   "budget_pct": 1.3,
+   "no_ans_pct": 2.3,
+   "by_exit": {
+    "budget": {
+     "n": 4,
+     "pct": 1.3,
+     "acc": 0.0,
+     "no_ans_pct": 100.0
+    },
+    "loop": {
+     "n": 3,
+     "pct": 1.0,
+     "acc": 0.0,
+     "no_ans_pct": 100.0
+    },
+    "probe_agree": {
+     "n": 100,
+     "pct": 33.3,
+     "acc": 33.0,
+     "no_ans_pct": 0.0
+    },
+    "probe_conf": {
+     "n": 165,
+     "pct": 55.0,
+     "acc": 97.0,
+     "no_ans_pct": 0.0
+    },
+    "think_end": {
+     "n": 28,
+     "pct": 9.3,
+     "acc": 96.4,
+     "no_ans_pct": 0.0
+    }
+   }
+  },
+  "ours:D": {
+   "n": 300,
+   "acc": 75.7,
+   "mean_tok": 2139.0,
+   "budget_pct": 0.7,
+   "no_ans_pct": 1.3,
+   "by_exit": {
+    "budget": {
+     "n": 2,
+     "pct": 0.7,
+     "acc": 0.0,
+     "no_ans_pct": 100.0
+    },
+    "loop": {
+     "n": 2,
+     "pct": 0.7,
+     "acc": 0.0,
+     "no_ans_pct": 100.0
+    },
+    "probe_agree": {
+     "n": 65,
+     "pct": 21.7,
+     "acc": 20.0,
+     "no_ans_pct": 0.0
+    },
+    "probe_conf": {
+     "n": 204,
+     "pct": 68.0,
+     "acc": 92.2,
+     "no_ans_pct": 0.0
+    },
+    "think_end": {
+     "n": 27,
+     "pct": 9.0,
+     "acc": 96.3,
+     "no_ans_pct": 0.0
+    }
+   }
+  },
+  "vanilla": {
+   "n": 300,
+   "acc": 51.3,
+   "mean_tok": 7028.0,
+   "budget_pct": 70.7,
+   "no_ans_pct": 38.0,
+   "by_exit": {
+    "budget": {
+     "n": 212,
+     "pct": 70.7,
+     "acc": 35.8,
+     "no_ans_pct": 51.4
+    },
+    "think_end": {
+     "n": 88,
+     "pct": 29.3,
+     "acc": 88.6,
+     "no_ans_pct": 5.7
+    }
+   }
+  }
+ }
+}
