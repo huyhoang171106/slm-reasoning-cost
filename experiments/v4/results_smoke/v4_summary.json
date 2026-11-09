@@ -1,0 +1,97 @@
+{
+ "model": "Qwen3-1.7B",
+ "rows": {
+  "agent_vanilla": {
+   "n": 12,
+   "acc": 91.66666666666667,
+   "ci": [
+    75.0,
+    100.0
+   ],
+   "mean_tok": 1741.4166666666667,
+   "tok_ratio": 1.0,
+   "wall_s": 115.0544867515564,
+   "wall_ratio": 1.0,
+   "mean_turns": 1.4166666666666667,
+   "used_tool_pct": 41.666666666666664,
+   "mean_tool_calls": 0.4166666666666667,
+   "tool_exec_ok_pct": 100.0,
+   "err_items": 0,
+   "err_repaired_acc": 0.0,
+   "early_exit_item_pct": 0.0,
+   "mean_probes": 0.0,
+   "errors": 0
+  },
+  "agent_nowait": {
+   "n": 12,
+   "acc": 83.33333333333333,
+   "ci": [
+    58.333333333333336,
+    100.0
+   ],
+   "mean_tok": 1411.4166666666667,
+   "tok_ratio": 0.8104991147054601,
+   "wall_s": 77.95181798934937,
+   "wall_ratio": 0.6775208876267041,
+   "mean_turns": 1.4166666666666667,
+   "used_tool_pct": 25.0,
+   "mean_tool_calls": 0.4166666666666667,
+   "tool_exec_ok_pct": 100.0,
+   "err_items": 0,
+   "err_repaired_acc": 0.0,
+   "early_exit_item_pct": 0.0,
+   "mean_probes": 0.0,
+   "errors": 0,
+   "delta": [
+    -8.333333333333334,
+    -25.0,
+    0.0
+   ],
+   "wl": [
+    0,
+    1
+   ],
+   "noninf": false,
+   "p_holm": 1.0
+  },
+  "agent_ours:D": {
+   "n": 12,
+   "acc": 83.33333333333333,
+   "ci": [
+    58.333333333333336,
+    100.0
+   ],
+   "mean_tok": 959.8333333333334,
+   "tok_ratio": 0.5511795951571996,
+   "wall_s": 43.67222309112549,
+   "wall_ratio": 0.3795786181327232,
+   "mean_turns": 1.5833333333333333,
+   "used_tool_pct": 41.666666666666664,
+   "mean_tool_calls": 0.5833333333333334,
+   "tool_exec_ok_pct": 100.0,
+   "err_items": 0,
+   "err_repaired_acc": 0.0,
+   "early_exit_item_pct": 100.0,
+   "mean_probes": 2.25,
+   "errors": 0,
+   "delta": [
+    -8.333333333333334,
+    -25.0,
+    0.0
+   ],
+   "wl": [
+    0,
+    1
+   ],
+   "noninf": false,
+   "p_holm": 1.0
+  }
+ },
+ "by_stratum": {},
+ "v3_cmp": {},
+ "walls": {
+  "agent_vanilla": 115.0544867515564,
+  "agent_nowait": 77.95181798934937,
+  "agent_ours:D": 43.67222309112549
+ }
+}

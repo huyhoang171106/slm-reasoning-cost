@@ -78,6 +78,11 @@ elif stage == "devfix":
     plan = [dict(name="Qwen3-1.7B-devfix", model=QWEN3, tasks=DEV, out=f"{R}/Qwen3-1.7B-devfix", timeout_min=400,
                  args=dict(methods="deer,ours:A,ours:B,ours:C,ours:D", budget=8192, think_close=1))]
     evals = [DEV]
+elif stage == "ablation":
+    # Single-factor ablation on Qwen3 dev 300: toggle min_gap=96, lam=0.90, agree=3 independently vs deer baseline
+    plan = [dict(name="Qwen3-1.7B-ablation", model=QWEN3, tasks=DEV, out=f"{R}/Qwen3-1.7B-ablation", timeout_min=300,
+                 args=dict(methods="deer,ours:gap96,ours:lam90,ours:agree3", budget=8192, think_close=1))]
+    evals = [DEV]
 elif stage == "test":
     # docs/preregistration_v3.md: vanilla, nowait, deer, ours:<dev-selected>; all 4 methods per chunk in one
     # kernel (wall ratios within one session); dev settings unchanged

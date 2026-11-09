@@ -23,6 +23,10 @@ OURS_CFGS = {
     "B": dict(lam=0.95, lam_low=0.50, agree=3, min_gap=96, loop=True),
     "C": dict(lam=0.95, lam_low=0.50, agree=2, min_gap=96, loop=True),
     "D": dict(lam=0.90, lam_low=0.50, agree=3, min_gap=96, loop=True),
+    # Isolated single-factor ablations on top of deer (lam=0.95, agree=0, min_gap=0, loop=False):
+    "gap96": dict(lam=0.95, lam_low=1.01, agree=0, min_gap=96, loop=False),
+    "lam90": dict(lam=0.90, lam_low=1.01, agree=0, min_gap=0, loop=False),
+    "agree3": dict(lam=0.95, lam_low=0.50, agree=3, min_gap=0, loop=False),
 }
 REFLECT_WORDS = {"wait", "hmm", "alternatively"}
 
