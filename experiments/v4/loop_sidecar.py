@@ -22,7 +22,7 @@ import math
 
 __all__ = [
     "HAS_TORCH", "HAS_PEFT", "sigmoid", "alpha_from_logit", "compose_gate", "geometric_prior",
-    "halt_probs", "ponder_weights", "expected_depth", "halt_label",
+    "halt_probs", "ponder_weights", "expected_depth", "halt_label", "LoopConfig",
 ]
 
 
@@ -107,3 +107,39 @@ def halt_label(ce_without_pass, ce_with_pass, gain_delta=0.02):
 
 
 # ----------------------------------------------------------------------------- config
+
+class LoopConfig:
+    """Spans are [start, end) on the base decoder stack. Same shape as the reference recipe:
+    prelude runs once, core loops, coda runs once, the last layers and lm_head stay frozen."""
+
+    def __init__(self, n_layers=28, prelude_end=10, core_end=22, t_max=3, halt_tau=0.50,
+                 rank=16, lora_alpha=32, lora_dropout=0.05, alpha_logit_init=-2.90,
+                 pass_emb_scale=0.1, beta=0.05, halt_gain_delta=0.02,
+                 freeze_last=2):
+        assert 0 < prelude_end < core_end <= n_layers, "need prelude < core <= end"
+        self.n_layers = n_layers
+        self.prelude_end = prelude_end
+        self.core_end = core_end
+        self.t_max = t_max
+        self.halt_tau = halt_tau
+        self.rank = rank
+        self.lora_alpha = lora_alpha
+        self.lora_dropout = lora_dropout
+        self.alpha_logit_init = alpha_logit_init
+        self.pass_emb_scale = pass_emb_scale
+        self.beta = beta
+        self.halt_gain_delta = halt_gain_delta
+        self.freeze_last = freeze_last
+
+    @property
+    def core_span(self):
+        return (self.prelude_end, self.core_end)
+
+    @property
+    def coda_span(self):
+        return (self.core_end, self.n_layers)
+
+    def describe(self):
+        return (f"prelude L0-{self.prelude_end - 1} | core L{self.prelude_end}-{self.core_end - 1} "
+                f"(T<={self.t_max}) | coda L{self.core_end}-{self.n_layers - 1}")
+
