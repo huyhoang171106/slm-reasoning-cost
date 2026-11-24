@@ -22,7 +22,7 @@ import math
 
 __all__ = [
     "HAS_TORCH", "HAS_PEFT", "sigmoid", "alpha_from_logit", "compose_gate", "geometric_prior",
-    "halt_probs", "ponder_weights", "expected_depth", "halt_label", "LoopConfig",
+    "halt_probs", "ponder_weights", "expected_depth", "halt_label", "LoopConfig", "LoopSidecar",
 ]
 
 
@@ -143,3 +143,120 @@ class LoopConfig:
         return (f"prelude L0-{self.prelude_end - 1} | core L{self.prelude_end}-{self.core_end - 1} "
                 f"(T<={self.t_max}) | coda L{self.core_end}-{self.n_layers - 1}")
 
+
+if HAS_TORCH:
+
+    try:
+        from transformers.cache_utils import DynamicCache
+    except Exception:  # older transformers
+        DynamicCache = None
+    try:
+        from transformers.masking_utils import create_causal_mask as _lib_create_causal_mask
+    except Exception:
+        _lib_create_causal_mask = None
+
+    def scale_to_rms(x, ref):
+        """Rescale x so its RMS matches ref. Keeps a returning state comparable to the anchor
+        without changing the residual stream's own scale (which would break pass-0 parity)."""
+        rms_x = x.pow(2).mean(-1, keepdim=True).add(1e-6).sqrt()
+        rms_r = ref.pow(2).mean(-1, keepdim=True).add(1e-6).sqrt()
+        return x * (rms_r / rms_x)
+
+    class WorkspaceGate(nn.Module):
+        """alpha is learned per pass; pass 0 is pinned to 0 so it is exactly the anchor."""
+
+        def __init__(self, cfg):
+            super().__init__()
+            self.cfg = cfg
+            self.alpha_logit = nn.Parameter(torch.full((cfg.t_max,), float(cfg.alpha_logit_init)))
+
+        def alpha(self, t):
+            if t == 0:
+                return torch.zeros((), device=self.alpha_logit.device, dtype=self.alpha_logit.dtype)
+            return torch.sigmoid(self.alpha_logit[t - 1])
+
+        def forward(self, h_prev, h_anchor, t):
+            if t == 0:
+                return h_anchor
+            a = self.alpha(t)
+            return (1.0 - a) * h_anchor + a * scale_to_rms(h_prev, h_anchor)
+
+    class PassEmbedding(nn.Module):
+        """Zero-initialised, and never applied at pass 0, so it cannot move pass-0 logits."""
+
+        def __init__(self, cfg, hidden):
+            super().__init__()
+            self.scale = cfg.pass_emb_scale
+            self.emb = nn.Embedding(max(cfg.t_max - 1, 1), hidden)
+            nn.init.zeros_(self.emb.weight)  # T=1 parity depends on this being a true no-op at init
+
+        def forward(self, t):
+            if t == 0:
+                return None
+            idx = torch.tensor(t - 1, device=self.emb.weight.device)
+            return self.emb(idx) * self.scale
+
+    class HaltingHead(nn.Module):
+        """Reads the collapsed core exit state; no need to run the next pass to decide."""
+
+        def __init__(self, hidden):
+            super().__init__()
+            self.proj = nn.Linear(hidden, 1)
+            nn.init.zeros_(self.proj.weight)
+            nn.init.constant_(self.proj.bias, -2.0)  # starts at p ~0.12: keep looping, let data move it
+
+        def forward(self, h):
+            return torch.sigmoid(self.proj(h).squeeze(-1))
+
+    class LoRALinear(nn.Module):
+        """Drop-in replacement for a frozen nn.Linear with a low-rank delta that can be switched off.
+
+        Written by hand instead of using peft: the adapter must be OFF for pass 0 and ON for pass >= 1
+        on the *same* module, and `layers_to_transform` behaves differently across peft/transformers
+        versions. A flag on our own module is one line and cannot drift.
+        """
+
+        def __init__(self, base, rank=16, alpha=32, dropout=0.05):
+            super().__init__()
+            self.base = base
+            for p in self.base.parameters():
+                p.requires_grad_(False)
+            in_f, out_f = base.in_features, base.out_features
+            self.A = nn.Parameter(torch.zeros(rank, in_f))
+            self.B = nn.Parameter(torch.zeros(out_f, rank))
+            nn.init.kaiming_uniform_(self.A, a=math.sqrt(5))
+            self.scale = alpha / rank
+            self.drop = nn.Dropout(dropout)
+            self.enabled = True
+
+        def forward(self, x):
+            out = self.base(x)
+            if not self.enabled:
+                return out
+            return out + self.drop(self.B @ (self.A @ x.transpose(-1, -2))).transpose(-1, -2) * self.scale
+
+        def extra_repr(self):
+            return f"r={self.A.shape[0]}, scale={self.scale}, enabled={self.enabled}"
+
+    def inject_lora(model, start, end, rank, alpha, dropout):
+        """Wrap q/k/v/o and the MLP projections of layers [start, end) only. Returns the new modules."""
+        made = []
+        for i in range(start, end):
+            layer = model.layers[i]
+            for parent, attr in [(layer.self_attn, "q_proj"), (layer.self_attn, "k_proj"),
+                                 (layer.self_attn, "v_proj"), (layer.self_attn, "o_proj"),
+                                 (layer.mlp, "gate_proj"), (layer.mlp, "up_proj"), (layer.mlp, "down_proj")]:
+                cur = getattr(parent, attr, None)
+                if isinstance(cur, nn.Linear):
+                    new = LoRALinear(cur, rank, alpha, dropout)
+                    setattr(parent, attr, new)
+                    made.append(new)
+        return made
+
+    class LoopSidecar(nn.Module):
+        def __init__(self, cfg, hidden):
+            super().__init__()
+            self.cfg = cfg
+            self.gate = WorkspaceGate(cfg)
+            self.pass_emb = PassEmbedding(cfg, hidden)
+            self.halt = HaltingHead(hidden)
