@@ -23,6 +23,7 @@ import math
 __all__ = [
     "HAS_TORCH", "HAS_PEFT", "sigmoid", "alpha_from_logit", "compose_gate", "geometric_prior",
     "halt_probs", "ponder_weights", "expected_depth", "halt_label", "LoopConfig", "LoopSidecar",
+    "LoopedQwen3",
 ]
 
 
@@ -260,3 +261,151 @@ if HAS_TORCH:
             self.gate = WorkspaceGate(cfg)
             self.pass_emb = PassEmbedding(cfg, hidden)
             self.halt = HaltingHead(hidden)
+
+
+    class LoopedQwen3(nn.Module):
+        """Frozen Qwen3 stack with a looped core. forward(depth=T) always runs exactly T passes;
+        adaptive exit is decided by the caller from `info['halt_p']` (see `halt_probs`)."""
+
+        def __init__(self, base, cfg, core_lora=True):
+            super().__init__()
+            self.cfg = cfg
+            self.model = getattr(base, "model", base)
+            self.lm_head = base.lm_head
+            for p in self.parameters():
+                p.requires_grad_(False)
+            hidden = self.model.config.hidden_size
+            self.sidecar = LoopSidecar(cfg, hidden)
+            # The sidecar is a float32 island on purpose: the base may be fp16 (T4), and AdamW on
+            # fp16 params is unstable. Weights stay fp32; the residual stream is upcast inside the
+            # gate/halt and downcast on the way back, so pass-0 parity is preserved.
+            try:
+                self.sidecar.to(next(self.lm_head.parameters()).device)
+            except StopIteration:
+                pass
+            self._sigs = {}
+            self._lora = []
+            self.grad_ckpt = False
+            if core_lora:
+                start, end = cfg.core_span
+                self._lora = inject_lora(self.model, start, end, cfg.rank, cfg.lora_alpha, cfg.lora_dropout)
+                for m in self._lora:
+                    m.enabled = False
+                self._co_lora = inject_lora(self.model, end, min(end + 2, cfg.n_layers), cfg.rank // 2,
+                                            cfg.lora_alpha, cfg.lora_dropout)
+                for m in self._co_lora:
+                    m.enabled = False
+
+        def set_loop_adapter(self, on):
+            """OFF for pass 0 keeps one-pass behaviour identical to the base model."""
+            for m in self._lora:
+                m.enabled = on
+            for m in getattr(self, "_co_lora", []):
+                m.enabled = on
+
+        def trainable_parameters(self):
+            ps = list(self.sidecar.parameters())
+            for m in self._lora + getattr(self, "_co_lora", []):
+                ps += [m.A, m.B]
+            return [p for p in ps if p.requires_grad]
+
+        # -- core plumbing ----------------------------------------------------------------------
+        def _kwargs(self, layer, layer_id):
+            if layer_id not in self._sigs:
+                self._sigs[layer_id] = set(inspect.signature(layer.forward).parameters)
+            return self._sigs[layer_id]
+
+        def _run_layer(self, layer, layer_id, h, **kw):
+            allowed = self._kwargs(layer, layer_id)
+            kwargs = {k: v for k, v in kw.items() if k in allowed}
+            if getattr(self, "grad_ckpt", False) and self.training:
+                from torch.utils.checkpoint import checkpoint
+                return checkpoint(layer, h, use_reentrant=False, **kwargs)
+            return layer(h, **kwargs)
+
+        @staticmethod
+        def _position_ids(attention_mask, b, L, dev, past_len=0):
+            """Positions = cache_position, i.e. plain arange. This is what the base model uses: padding
+            is handled by the mask, not by shifting RoPE. Verified by the left-padded parity test, which
+            is the case that exposed a max|delta| of 22.2 against the real 1.7B."""
+            return torch.arange(past_len, past_len + L, device=dev).unsqueeze(0).expand(b, L)
+
+        def _make_mask(self, attention_mask, h, q_len, past_len=0, cache_position=None):
+            """Additive mask (b, 1, q_len, past_len + q_len), built here instead of delegating to the
+            model's private `_update_causal_mask`, whose signature moves between transformers versions.
+
+            Two failures this encodes, both found by the left-padded parity test:
+              - returning the bare 2D attention_mask lets every token attend to the future;
+              - forgetting the padding term lets a real token attend to left-pad tokens (max|delta| 0.62).
+
+            A fully-masked query row gets all-min values, which is what the base model produces too;
+            those rows are excluded from the parity comparison rather than special-cased here.
+            """
+            b = h.shape[0]
+            total = past_len + q_len
+            mask = torch.zeros(b, 1, q_len, total, device=h.device, dtype=h.dtype)
+            finfo = torch.finfo(h.dtype)
+            if q_len > 1:
+                future = torch.triu(torch.ones(q_len, q_len, device=h.device, dtype=torch.bool), diagonal=1)
+                block = mask[:, :, :, past_len:]
+                mask[:, :, :, past_len:] = block.masked_fill(future, finfo.min)
+            if attention_mask is not None:
+                am = attention_mask.to(torch.bool)
+                if am.shape[1] < total:                      # left-pad not represented: extend with True
+                    am = torch.cat([torch.ones(b, total - am.shape[1], dtype=torch.bool, device=am.device), am], 1)
+                am = am[:, total - total:][:, -total:]
+                mask = mask.masked_fill(~am[:, None, None, :], finfo.min)
+            return mask
+
+        def forward(self, input_ids, attention_mask=None, position_ids=None, depth=None, labels=None):
+            m = self.model
+            cfg = self.cfg
+            T = depth or cfg.t_max
+            b, L = input_ids.shape
+            dev = input_ids.device
+            use_cache = False
+
+            h = m.embed_tokens(input_ids)
+            if position_ids is None:
+                position_ids = self._position_ids(attention_mask, b, L, dev)
+            mask = self._make_mask(attention_mask, h, L, 0,
+                                   cache_position=torch.arange(L, device=h.device))
+            pos_emb = m.rotary_emb(h, position_ids) if hasattr(m, "rotary_emb") else None
+
+            for i in range(0, cfg.prelude_end):
+                h = self._run_layer(m.layers[i], i, h, attention_mask=mask, position_ids=position_ids,
+                                    position_embeddings=pos_emb, use_cache=use_cache)
+
+            h_anchor = h  # raw prelude exit state: the workspace anchor, never renormalised
+            info = {"alpha": [], "halt_p": [], "core_hidden": []}
+            h_cur = h
+            want = h_cur.dtype
+            for t in range(T):
+                self.set_loop_adapter(t >= 1)
+                if t == 0:
+                    h_in = h_anchor                      # exactly the prelude exit state
+                else:
+                    a32 = self.sidecar.gate.alpha(t).float()
+                    hp = h_cur.float()
+                    rms_x = hp.pow(2).mean(-1, keepdim=True).add(1e-6).sqrt()
+                    rms_a = h_anchor.float().pow(2).mean(-1, keepdim=True).add(1e-6).sqrt()
+                    h_in = ((1.0 - a32) * h_anchor.float() + a32 * (hp * (rms_a / rms_x)))
+                    h_in = (h_in + self.sidecar.pass_emb(t).float()).to(want)
+                info["alpha"].append(float(self.sidecar.gate.alpha(t)))
+                h_cur = h_in
+                for i in range(cfg.prelude_end, cfg.core_end):
+                    h_cur = self._run_layer(m.layers[i], i, h_cur, attention_mask=mask,
+                                            position_ids=position_ids, position_embeddings=pos_emb,
+                                            use_cache=use_cache)
+                info["core_hidden"].append(h_cur)
+                if t < T - 1:
+                    info["halt_p"].append(self.sidecar.halt(m.norm(h_cur).float()))
+            self.set_loop_adapter(False)
+
+            self.set_loop_adapter(False)  # coda runs base-exact
+            for i in range(cfg.core_end, cfg.n_layers):
+                h_cur = self._run_layer(m.layers[i], i, h_cur, attention_mask=mask,
+                                        position_ids=position_ids, position_embeddings=pos_emb,
+                                        use_cache=use_cache)
+            logits = self.lm_head(m.norm(h_cur))
+            return logits, info
