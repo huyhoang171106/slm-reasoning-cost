@@ -21,11 +21,11 @@ import inspect
 import math
 
 __all__ = [
-    "HAS_TORCH", "HAS_PEFT", "sigmoid", "alpha_from_logit", "compose_gate", "geometric_prior",
-    "halt_probs", "ponder_weights", "expected_depth", "halt_label", "LoopConfig", "LoopSidecar",
-    "LoopedQwen3",
+    "LoopConfig", "HAS_TORCH", "HAS_PEFT",
+    "sigmoid", "alpha_from_logit", "compose_gate", "geometric_prior",
+    "halt_probs", "ponder_weights", "expected_depth", "halt_label",
+    "LoopSidecar", "LoopedQwen3",
 ]
-
 
 try:
     import torch
@@ -262,7 +262,6 @@ if HAS_TORCH:
             self.pass_emb = PassEmbedding(cfg, hidden)
             self.halt = HaltingHead(hidden)
 
-
     class LoopedQwen3(nn.Module):
         """Frozen Qwen3 stack with a looped core. forward(depth=T) always runs exactly T passes;
         adaptive exit is decided by the caller from `info['halt_p']` (see `halt_probs`)."""
@@ -409,3 +408,114 @@ if HAS_TORCH:
                                         use_cache=use_cache)
             logits = self.lm_head(m.norm(h_cur))
             return logits, info
+
+        # -- decode ---------------------------------------------------------------------------
+        def generate_looped(self, input_ids, attention_mask=None, depth=3, max_new_tokens=512,
+                            temperature=0.6, top_p=0.95, top_k=20, halt_tau=None, eos_id=None):
+            """Looped decode with one KV slot per token, not one per pass.
+
+            The cache is layer-indexed, so a decode step can append a candidate KV, then crop it back
+            if a later pass should own that position instead. Only the last executed core pass commits
+            its KV, so depth costs compute but not cache memory: a 1.7B model stays well inside one T4.
+
+            Gate: `parity --decode` requires depth=1 greedy output to equal `base.generate` token for
+            token before this path is used for any number. If it fails, eval falls back to the
+            recompute path (`generate_recompute`), which is slower but obviously correct.
+            """
+            import torch as _t
+            cfg = self.cfg
+            m = self.model
+            halt_tau = cfg.halt_tau if halt_tau is None else halt_tau
+            b, L = input_ids.shape
+            dev = input_ids.device
+            cache = DynamicCache()
+            ids = input_ids
+            pos = 0
+            generated = []
+
+            for step in range(max_new_tokens):
+                cur = ids if step == 0 else ids[:, -1:]
+                n = cur.shape[1]
+                cpos = _t.arange(pos, pos + n, device=dev)
+                pos += n
+                x = m.embed_tokens(cur)
+                dmask = self._make_mask(None, x, n, pos - n, cache_position=cpos) if n > 1 else None
+                pos_emb = m.rotary_emb(x, cpos.unsqueeze(0)) if hasattr(m, "rotary_emb") else None
+                # q_len == 1 on every step but the first: every cached key is in the past, so the only
+                # mask needed is the prefill's causal one. Single request, so no padding to model.
+                for i in range(0, cfg.prelude_end):
+                    x = self._run_layer(m.layers[i], i, x, attention_mask=dmask, position_ids=cpos.unsqueeze(0),
+                                        past_key_value=cache, position_embeddings=pos_emb, use_cache=True,
+                                        cache_position=cpos)
+                h_anchor = x
+                base_len = cache.get_seq_length()
+                for t in range(depth):
+                    self.set_loop_adapter(t >= 1)
+                    if t == 0:
+                        h_in = h_anchor
+                    else:
+                        a32 = self.sidecar.gate.alpha(t).float()
+                        xf = x.float()
+                        rms_x = xf.pow(2).mean(-1, keepdim=True).add(1e-6).sqrt()
+                        rms_a = h_anchor.float().pow(2).mean(-1, keepdim=True).add(1e-6).sqrt()
+                        h_in = (((1.0 - a32) * h_anchor.float() + a32 * (xf * (rms_a / rms_x)))
+                                + self.sidecar.pass_emb(t).float()).to(x.dtype)
+                    x = h_in
+                    for i in range(cfg.prelude_end, cfg.core_end):
+                        x = self._run_layer(m.layers[i], i, x, attention_mask=dmask,
+                                            position_ids=cpos.unsqueeze(0), past_key_value=cache,
+                                            position_embeddings=pos_emb, use_cache=True, cache_position=cpos)
+                    if t < depth - 1:
+                        stop = halt_tau > 0 and float(self.sidecar.halt(m.norm(x).float()).mean()) >= halt_tau
+                        if stop:
+                            break
+                        self._crop(cache, base_len)  # this pass loses the slot to the next pass
+                self.set_loop_adapter(False)
+                for i in range(cfg.core_end, cfg.n_layers):
+                    x = self._run_layer(m.layers[i], i, x, attention_mask=dmask,
+                                        position_ids=cpos.unsqueeze(0), past_key_value=cache,
+                                        position_embeddings=pos_emb, use_cache=True, cache_position=cpos)
+                lg = self.lm_head(m.norm(x))[:, -1].float()
+                if temperature and temperature > 0:
+                    lg = lg / temperature
+                    if top_k:
+                        v, _ = _t.topk(lg, min(top_k, lg.size(-1)))
+                        lg[lg < v[:, [-1]]] = float("-inf")
+                    nxt = _t.multinomial(_t.softmax(lg, dim=-1), 1)
+                else:
+                    nxt = lg.argmax(-1, keepdim=True)
+                ids = _t.cat([ids, nxt], dim=1)
+                generated.append(nxt)
+                if eos_id is not None and bool((nxt == eos_id).all()):
+                    break
+            return _t.cat(generated, dim=1) if generated else ids[:, 0:0]
+
+        @staticmethod
+        def _crop(cache, length):
+            if hasattr(cache, "crop"):
+                cache.crop(length)
+                return
+            for layer in cache.layers:
+                for attr in ("keys", "values"):
+                    v = getattr(layer, attr, None)
+                    if v is not None:
+                        setattr(layer, attr, v[..., :length, :])
+
+        def generate_recompute(self, input_ids, depth=3, max_new_tokens=512, temperature=0.6,
+                               top_k=20, eos_id=None):
+            """Fallback: no cache, full recompute each token. Obviously correct, O(L) per token."""
+            import torch as _t
+            ids = input_ids
+            generated = []
+            for _ in range(max_new_tokens):
+                logits, _info = self.forward(ids, depth=depth)
+                lg = logits[:, -1].float() / (temperature or 1.0)
+                if top_k:
+                    v, _i = _t.topk(lg, min(top_k, lg.size(-1)))
+                    lg[lg < v[:, [-1]]] = float("-inf")
+                nxt = _t.multinomial(_t.softmax(lg, dim=-1), 1) if temperature else lg.argmax(-1, keepdim=True)
+                ids = _t.cat([ids, nxt], dim=1)
+                generated.append(nxt)
+                if eos_id is not None and bool((nxt == eos_id).all()):
+                    break
+            return _t.cat(generated, dim=1) if generated else ids[:, 0:0]
