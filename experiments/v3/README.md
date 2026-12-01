@@ -40,6 +40,8 @@ All methods share a thinking budget of 8192 tokens with budget forcing and a con
 | `raw/v3_raw_outputs.tar.gz` | every per-item output (`*.jsonl.gz`), plus `timings.jsonl` and `driver.log` |
 
 ## Reproduce the analysis (CPU only)
+Use Linux and install the root `requirements.txt` first. The full test suite (`python ../../run_tests.py` from this directory) needs network access on the first run to fetch the Qwen3 tokenizer; analysis of the included raw outputs does not. The dependencies are not fully pinned, so record `python --version` and `pip freeze` alongside any independently reproduced results. On Windows with Python 3.14, the grader test currently fails in math-verify's multiprocessing; use Linux for v3 grading.
+
 ```bash
 cd experiments/v3
 tar xzf raw/v3_raw_outputs.tar.gz            # -> kaggle_out/...
