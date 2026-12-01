@@ -54,9 +54,10 @@ python report_test_v3.py kaggle_out/test-r1/results_v3 DeepSeek-R1-Distill-Qwen-
 
 ## Re-run on Kaggle (needs GPU quota)
 ```bash
-python build_kaggle_v3.py test <slug> model=qwen3 chunks=MATH-A,GSM8K300 report=results_devfix/report.json
+python build_kaggle_v3.py test <slug> owner=<your-kaggle-username> model=qwen3 chunks=MATH-A,GSM8K300 report=results_devfix/report.json
 cd kaggle/<slug> && kaggle kernels push -p .
 ```
+`owner` defaults to the original author's `hoang1711`; set it to the account that will own the notebook. Check the generated `kernel-metadata.json` before pushing. The `dev2` stage additionally references an original private dataset and requires access to it.
 Estimated cost:
 - Qwen3 test: about 6–7 GPU-hours. Use two kernels: [MATH-A, GSM8K300] and [MATH-B].
 - R1 test: about 3 GPU-hours.
