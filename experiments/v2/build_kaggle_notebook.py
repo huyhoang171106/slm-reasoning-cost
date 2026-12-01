@@ -12,6 +12,8 @@ MODELS = ["Qwen/Qwen2.5-Coder-1.5B-Instruct", "HuggingFaceTB/SmolLM2-1.7B-Instru
 
 cells = []
 cells.append("""import os, sys, subprocess, time
+if os.environ.get("SLM_POT_TRUSTED_LOCAL") != "1":
+    raise RuntimeError("PoT executes generated code with notebook permissions. Only in an isolated, disposable environment, set SLM_POT_TRUSTED_LOCAL=1 before running this notebook.")
 os.environ["PYTHONUNBUFFERED"] = "1"; os.environ["TOKENIZERS_PARALLELISM"] = "false"
 os.environ["VLLM_WORKER_MULTIPROC_METHOD"] = "spawn"
 t0 = time.time()
