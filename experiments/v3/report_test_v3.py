@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 tasks = {json.loads(l)["id"]: json.loads(l) for l in open(os.path.join(HERE, "data", "test_small_v3.jsonl"))}
 
 recs = defaultdict(dict)            # method -> id -> record
-walls = defaultdict(dict)           # chunk -> method -> wall (max over shards)
+shard_walls = defaultdict(dict)     # chunk -> shard -> method -> wall
 jobs = sorted(glob.glob(os.path.join(a.root, f"{a.model}-test-*")))
 assert jobs, "no test jobs found"
 for job in jobs:
@@ -33,15 +33,19 @@ for job in jobs:
             assert r["id"] not in recs[r["method"]], f"duplicate {r['id']} {r['method']}"
             recs[r["method"]][r["id"]] = r
     for tf in glob.glob(os.path.join(job, "shard*", "timings.jsonl")):
+        shard = os.path.basename(os.path.dirname(tf))
+        timings = shard_walls[chunk].setdefault(shard, {})
         for l in open(tf):
             t = json.loads(l)
-            walls[chunk][t["method"]] = max(walls[chunk].get(t["method"], 0), t["wall_s"])
+            if t["method"] in timings:
+                raise ValueError(f"duplicate timing for {chunk}/{shard}/{t['method']}")
+            timings[t["method"]] = t["wall_s"]
 
 ids = sorted(tasks)
 methods = ["vanilla"] + sorted(m for m in recs if m != "vanilla")
 if not {"vanilla", "deer", "nowait"} <= recs.keys() or len([m for m in recs if m.startswith("ours:")]) != 1 or len(recs) != 4:
     raise ValueError(f"expected vanilla, deer, nowait and one ours configuration; got {sorted(recs)}")
-validate_test_walls(walls, methods)
+walls = validate_test_walls(shard_walls, methods)
 for m in methods:
     miss = [i for i in ids if i not in recs[m]]
     assert not miss, f"{m}: {len(miss)} missing ids (e.g. {miss[:3]})"

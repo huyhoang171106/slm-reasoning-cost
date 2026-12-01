@@ -3,14 +3,22 @@ from statistics import median
 
 
 def validate_test_walls(walls, methods):
-    """Reject missing test chunks or method timings before pooling walls."""
+    """Validate per-shard timings, then return each chunk's maximum wall."""
     expected = {"MATH-A", "MATH-B", "GSM8K300"}
     if set(walls) != expected:
         raise ValueError(f"expected timing chunks {sorted(expected)}, got {sorted(walls)}")
-    for chunk, timings in walls.items():
-        missing = set(methods) - timings.keys()
-        if missing:
-            raise ValueError(f"{chunk} missing timings for {sorted(missing)}")
+    result = {}
+    for chunk, shards in walls.items():
+        if set(shards) != {"shard0", "shard1"}:
+            raise ValueError(f"{chunk}: expected shard0 and shard1, got {sorted(shards)}")
+        for shard, timings in shards.items():
+            missing = set(methods) - timings.keys()
+            if missing:
+                raise ValueError(f"{chunk}/{shard} missing timings for {sorted(missing)}")
+            if any(timings[m] <= 0 for m in methods):
+                raise ValueError(f"{chunk}/{shard} has non-positive wall time")
+        result[chunk] = {m: max(shards[s][m] for s in shards) for m in methods}
+    return result
 
 
 def performance(records, chunk_walls):
