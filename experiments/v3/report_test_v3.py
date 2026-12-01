@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from grader_v3 import is_correct
 from analyze_v3 import boot_ci, paired_ci, mcnemar
-from performance_v3 import performance
+from performance_v3 import performance, validate_test_walls
 
 ap = argparse.ArgumentParser()
 ap.add_argument("root")
@@ -39,6 +39,9 @@ for job in jobs:
 
 ids = sorted(tasks)
 methods = ["vanilla"] + sorted(m for m in recs if m != "vanilla")
+if not {"vanilla", "deer", "nowait"} <= recs.keys() or len([m for m in recs if m.startswith("ours:")]) != 1 or len(recs) != 4:
+    raise ValueError(f"expected vanilla, deer, nowait and one ours configuration; got {sorted(recs)}")
+validate_test_walls(walls, methods)
 for m in methods:
     miss = [i for i in ids if i not in recs[m]]
     assert not miss, f"{m}: {len(miss)} missing ids (e.g. {miss[:3]})"
