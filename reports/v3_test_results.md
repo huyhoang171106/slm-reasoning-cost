@@ -99,7 +99,7 @@ Both runs used notebook version 1. The archives under `experiments/v3/raw/` are 
 | Chunks | Kaggle notebook | Local archive | SHA-256 |
 |---|---|---|---|
 | MATH-A, GSM8K300 | [reasoning-v3-qwen3-test-ag](https://www.kaggle.com/code/anphmththi/reasoning-v3-qwen3-test-ag) | `v3_qwen3_test_ag.tar.gz` | `c36751b1cb7b9130fa3c3468a1cd4bc97242eb3ffef6ae7eda9ee3437eb0eca0` |
-| MATH-B | [reasoning-v3-qwen3-test-b](https://www.kaggle.com/code/anphmththi/reasoning-v3-qwen3-test-b) | `v3_qwen3_test_b.tar.gz` | `9e8826d0e510379329baad60c5f10b17224ed746bc7cafe710d8adfe23f1ec9e` |
+| MATH-B | [reasoning-v3-qwen3-test-b](https://www.kaggle.com/code/anphmththi/reasoning-v3-qwen3-test-b) | `v3_qwen3_test_b.tar.gz` | `9e8826d0e510379329baad60c5f10b17224ed746bc7fcae710d8adfe23f1ec9e` |
 
 ## Qwen3-1.7B dev re-run with the official DEER-Qwen3 exit rule (Amendment 1)
 Vanilla and nowait are reused from dev2. Wall ratios compare different Kaggle sessions.
