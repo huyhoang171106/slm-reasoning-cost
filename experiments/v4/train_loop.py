@@ -100,6 +100,69 @@ def cmd_parity(a):
     log("PARITY GATE PASSED")
 
 
+# --------------------------------------------------------------------------- trace mining
+
+def cmd_trace(a):
+    """Sample thinking traces with the base model. On-policy only: same model, same sampling settings
+    as dev/test in v3, so the sidecar never sees a foreign distribution."""
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from grader_v3 import build_prompt
+
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    m = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float16, attn_implementation="sdpa").eval().cuda()
+    rows = [json.loads(l) for l in open(a.tasks)]
+    random.Random(a.seed).shuffle(rows)
+    rows = rows[: a.limit]
+    out = open(a.out, "w")
+    t0 = time.time()
+    for i, r in enumerate(rows):
+        text = tok.apply_chat_template([{"role": "user", "content": build_prompt(r)}], tokenize=False,
+                                       add_generation_prompt=True, enable_thinking=True)
+        ids = tok(text, return_tensors="pt").to("cuda")
+        with torch.no_grad():
+            gen = m.generate(**ids, max_new_tokens=a.budget, do_sample=True, temperature=0.6, top_p=0.95, top_k=20,
+                             pad_token_id=tok.pad_token_id or tok.eos_token_id)
+        trace = tok.decode(gen[0][ids["input_ids"].shape[1]:], skip_special_tokens=True)
+        out.write(json.dumps({"id": r["id"], "question": r["question"], "gold": r.get("gold"),
+                              "trace": trace}) + "\n")
+        out.flush()
+        if (i + 1) % 25 == 0:
+            log(f"trace {i+1}/{len(rows)}  {(time.time()-t0)/ (i+1):.1f}s/item")
+    log(f"wrote {a.out}")
+
+
+# --------------------------------------------------------------------------- decontamination
+
+def ngrams(text, n=13):
+    w = text.split()
+    return {tuple(w[i:i + n]) for i in range(max(len(w) - n + 1, 0))}
+
+
+def cmd_decon(a):
+    held = a.held.split(",")
+    held_grams = set()
+    for p in held:
+        for line in open(p):
+            r = json.loads(line)
+            held_grams |= ngrams(r.get("question", "") + " " + str(r.get("gold", "")))
+    kept, dropped = [], 0
+    for line in open(a.trace):
+        r = json.loads(line)
+        t = r["trace"]
+        if not (a.min_tok <= len(t.split()) <= a.max_tok):
+            dropped += 1
+            continue
+        if ngrams(r["question"] + " " + t) & held_grams:
+            dropped += 1
+            continue
+        kept.append(r)
+    with open(a.out, "w") as f:
+        for r in kept:
+            f.write(json.dumps(r) + "\n")
+    log(f"decon: kept {len(kept)}, n_dropped={dropped} (excluding length filter)")
+
+
 # --------------------------------------------------------------------------- cli
 
 def main():
@@ -108,6 +171,18 @@ def main():
     common = dict(n_layers=28, prelude_end=10, core_end=22, t_max=3)
 
     q = sub.add_parser("parity"); q.set_defaults(fn=cmd_parity, **common)
+
+    t = sub.add_parser("trace")
+    t.add_argument("--tasks", default=os.path.join(V3, "data", "dev_v3.jsonl")); t.add_argument("--limit", type=int, default=800)
+    t.add_argument("--budget", type=int, default=2048); t.add_argument("--seed", type=int, default=2026)
+    t.add_argument("--out", default="/kaggle/working/v4/traces.jsonl"); t.set_defaults(fn=cmd_trace)
+
+    d = sub.add_parser("decon")
+    d.add_argument("--trace", default="/kaggle/working/v4/traces.jsonl")
+    d.add_argument("--held", default="data/test_small_v3.jsonl,data/test_MATH-A.jsonl,data/test_MATH-B.jsonl,"
+                                    "data/test_GSM8K300.jsonl")
+    d.add_argument("--min-tok", type=int, default=400); d.add_argument("--max-tok", type=int, default=2500)
+    d.add_argument("--out", default="/kaggle/working/v4/train_clean.jsonl"); d.set_defaults(fn=cmd_decon)
 
 
     a = p.parse_args()
