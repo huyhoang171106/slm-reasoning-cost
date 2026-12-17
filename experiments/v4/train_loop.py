@@ -163,6 +163,103 @@ def cmd_decon(a):
     log(f"decon: kept {len(kept)}, n_dropped={dropped} (excluding length filter)")
 
 
+# --------------------------------------------------------------------------- train
+
+def cmd_train(a):
+    import torch
+    import torch.nn.functional as F
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from loop_sidecar import LoopConfig, LoopedQwen3, expected_depth, geometric_prior, halt_label, ponder_weights
+
+    torch.manual_seed(a.seed)
+    cfg = LoopConfig(n_layers=28, prelude_end=a.prelude_end, core_end=a.core_end, t_max=a.t_max,
+                     halt_tau=a.halt_tau, rank=a.rank, beta=a.beta)
+    log(cfg.describe())
+
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    base = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float16, attn_implementation="sdpa")
+    model = LoopedQwen3(base, cfg).cuda()
+    model.grad_ckpt = bool(a.grad_ckpt)
+    if model.grad_ckpt:
+        log("gradient checkpointing on (one graph per layer call, use_reentrant=False)")
+    model.model.config.use_cache = False
+
+    rows = [json.loads(l) for l in open(a.train)]
+    val = rows[-56:]
+    train = rows[:-56]
+    log(f"train {len(train)} / val {len(val)}")
+
+    params = model.trainable_parameters()
+    n_tr = sum(p.numel() for p in params)
+    log(f"trainable {n_tr/1e6:.2f} M params")
+    if not n_tr:
+        raise SystemExit("no trainable parameters - PEFT missing, refusing to 'train' a frozen model")
+
+    opt = torch.optim.AdamW([{"params": params, "lr": a.lr}], betas=(0.9, 0.95), weight_decay=0.0)
+    step = 0
+    t0 = time.time()
+    model.train()
+    for ep in range(a.epochs):
+        random.Random(a.seed + ep).shuffle(train)
+        for r in train:
+            text = r["trace"]
+            ids = tok(text, return_tensors="pt", truncation=True, max_length=a.seq).to("cuda")
+            labels = ids["input_ids"].clone()
+            logits, info = model(ids["input_ids"], depth=a.depth)
+            ce_shift = logits[:, :-1].float()
+            tgt = labels[:, 1:]
+            ce = F.cross_entropy(ce_shift.reshape(-1, ce_shift.size(-1)), tgt.reshape(-1))
+            if a.halt:
+                lams = [float(x.mean()) for x in info["halt_p"]]
+                w, kl = ponder_weights(lams, beta=cfg.beta)
+                loss = ce * (sum(wi * (i + 1) for i, wi in enumerate(w)) / sum(w)) + cfg.beta * kl
+            else:
+                loss = ce
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(params, 1.0)
+            opt.step()
+            step += 1
+            if step % 10 == 0:
+                log(f"step {step} loss {loss.item():.4f} ce {ce.item():.4f} "
+                    f"{(time.time()-t0)/step:.2f}s/step")
+            if step % a.save_every == 0:
+                save(model, a.out, step)
+            if step >= a.steps:
+                break
+        if step >= a.steps:
+            break
+
+    # validation: does another pass actually reduce NLL?
+    nll = {}
+    with torch.no_grad():
+        for T in range(1, cfg.t_max + 1):
+            tot, n = 0.0, 0
+            for r in val[:16]:
+                ids = tok(r["trace"], return_tensors="pt", truncation=True, max_length=a.seq).to("cuda")
+                lg, _ = model(ids["input_ids"], depth=T)
+                tot += F.cross_entropy(lg[:, :-1].float().reshape(-1, lg.size(-1)),
+                                       ids["input_ids"][:, 1:].reshape(-1)).item()
+                n += 1
+            nll[T] = tot / max(n, 1)
+            log(f"val NLL T={T}: {nll[T]:.6f}")
+    save(model, a.out, step)
+    json.dump({"nll": nll, "trainable": n_tr, "steps": step},
+              open(os.path.join(a.out, "val_nll.json"), "w"), indent=2)
+    log(f"VAL GATE: T={a.depth} vs T=1 improvement "
+        f"{(1 - nll[a.depth] / nll[1]) * 100:.2f}% (plan requires >= 2% to continue)")
+
+
+def save(model, out, step):
+    os.makedirs(out, exist_ok=True)
+    import torch
+    torch.save({"sidecar": model.sidecar.state_dict(),
+                "cfg": vars(model.cfg)}, os.path.join(out, f"sidecar-{step:06d}.pt"))
+    torch.save({"lora": [{"A": m.A.detach().cpu(), "B": m.B.detach().cpu()} for m in model._lora]},
+               os.path.join(out, f"lora-{step:06d}.pt"))
+    log(f"saved step {step} -> {out}")
+
+
 # --------------------------------------------------------------------------- cli
 
 def main():
@@ -183,6 +280,17 @@ def main():
                                     "data/test_GSM8K300.jsonl")
     d.add_argument("--min-tok", type=int, default=400); d.add_argument("--max-tok", type=int, default=2500)
     d.add_argument("--out", default="/kaggle/working/v4/train_clean.jsonl"); d.set_defaults(fn=cmd_decon)
+
+    tr = sub.add_parser("train"); tr.set_defaults(fn=cmd_train, **common)
+    tr.add_argument("--train", default="/kaggle/working/v4/train_clean.jsonl")
+    tr.add_argument("--out", default="/kaggle/working/v4/ckpt")
+    tr.add_argument("--depth", type=int, default=2); tr.add_argument("--steps", type=int, default=300)
+    tr.add_argument("--epochs", type=int, default=1); tr.add_argument("--seq", type=int, default=2048)
+    tr.add_argument("--lr", type=float, default=1e-4); tr.add_argument("--rank", type=int, default=16)
+    tr.add_argument("--beta", type=float, default=0.05); tr.add_argument("--halt-tau", type=float, default=0.5)
+    tr.add_argument("--halt", type=int, default=0); tr.add_argument("--seed", type=int, default=0)
+    tr.add_argument("--save-every", type=int, default=50)
+    tr.add_argument("--grad-ckpt", type=int, default=1)
 
 
     a = p.parse_args()
