@@ -260,6 +260,48 @@ def save(model, out, step):
     log(f"saved step {step} -> {out}")
 
 
+# --------------------------------------------------------------------------- eval
+
+def cmd_eval(a):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from loop_sidecar import LoopConfig, LoopedQwen3
+    from grader_v3 import build_prompt, answer_key
+
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    base = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float16, attn_implementation="sdpa")
+    model = LoopedQwen3(base, LoopConfig(n_layers=28, prelude_end=a.prelude_end, core_end=a.core_end,
+                                        t_max=a.t_max), core_lora=False).eval().cuda()
+    if a.sidecar:
+        sd = torch.load(a.sidecar, map_location="cuda")
+        model.sidecar.load_state_dict(sd["sidecar"])
+        log(f"loaded sidecar {a.sidecar}")
+
+    if a.recompute:
+        model.generate_looped = model.generate_recompute
+        log("using generate_recompute (no KV cache, slower but obviously correct)")
+    else:
+        log("using the cached decode path (only valid if DECODE PARITY (cached) passed)")
+    rows = [json.loads(l) for l in open(a.tasks)][: a.limit]
+    out = open(a.out, "w")
+    t0 = time.time()
+    for i, r in enumerate(rows):
+        text = tok.apply_chat_template([{"role": "user", "content": build_prompt(r)}], tokenize=False,
+                                       add_generation_prompt=True, enable_thinking=True)
+        ids = tok(text, return_tensors="pt", add_special_tokens=False).to("cuda")
+        t1 = time.time()
+        with torch.no_grad():
+            gen = model.generate_looped(ids["input_ids"], attention_mask=ids.get("attention_mask"), depth=a.depth,
+                                       max_new_tokens=a.budget, temperature=0.6, top_p=0.95, top_k=20,
+                                       eos_id=tok.eos_token_id)
+        txt = tok.decode(gen[0], skip_special_tokens=True)
+        out.write(json.dumps({"id": r["id"], "out": txt, "depth": a.depth, "sec": round(time.time() - t1, 2)}) + "\n")
+        out.flush()
+        if (i + 1) % 20 == 0:
+            log(f"eval {i+1}/{len(rows)} {(time.time()-t0)/(i+1):.1f}s/item")
+    log(f"wrote {a.out} (grade with v3 grader -> reports/)")
+
+
 # --------------------------------------------------------------------------- cli
 
 def main():
@@ -268,7 +310,6 @@ def main():
     common = dict(n_layers=28, prelude_end=10, core_end=22, t_max=3)
 
     q = sub.add_parser("parity"); q.set_defaults(fn=cmd_parity, **common)
-
     t = sub.add_parser("trace")
     t.add_argument("--tasks", default=os.path.join(V3, "data", "dev_v3.jsonl")); t.add_argument("--limit", type=int, default=800)
     t.add_argument("--budget", type=int, default=2048); t.add_argument("--seed", type=int, default=2026)
@@ -292,6 +333,12 @@ def main():
     tr.add_argument("--save-every", type=int, default=50)
     tr.add_argument("--grad-ckpt", type=int, default=1)
 
+    e = sub.add_parser("eval"); e.set_defaults(fn=cmd_eval, **common)
+    e.add_argument("--tasks", default=os.path.join(V3, "data", "test_small_v3.jsonl")); e.add_argument("--limit", type=int, default=0)
+    e.add_argument("--depth", type=int, default=3); e.add_argument("--sidecar", default="")
+    e.add_argument("--budget", type=int, default=8192)
+    e.add_argument("--out", default="/kaggle/working/v4/eval.jsonl")
+    e.add_argument("--recompute", type=int, default=1)
 
     a = p.parse_args()
     if getattr(a, "limit", None) == 0:
